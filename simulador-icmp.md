@@ -16,6 +16,119 @@ ping, traceroute, tracert e hping3 em uma rede simulada: Echo, Time Exceeded, De
 | Traceroute e tracert | traceroute (UDP) |
 | Scan UDP (hping3) | Porta inalcançável |
 
+## Topologia
+
+Diagramas gerados a partir da mesma definição de topologia que a bancada usa. O Mermaid reorganiza o layout automaticamente, então as posições diferem do simulador.
+
+### Ping
+
+**Cenários: Echo (ping); TTL expirado; Rede inalcançável; Host inalcançável; Proibido (3/13)**
+
+```mermaid
+flowchart LR
+  n_pc["PC-A<br/>10.0.1.10"]
+  n_r1("R1<br/>10.0.1.1")
+  n_r2("R2<br/>10.0.12.2")
+  n_r3("R3<br/>10.0.23.2")
+  n_sw2{{"SW2<br/>switch L2"}}
+  n_srv["SRV<br/>10.0.4.20"]
+  n_ghost(["10.0.4.99<br/>sem host"])
+  n_net(["192.168.50.0/24<br/>sem rota em R2"])
+  n_pc -- "MTU 1500" --- n_r1
+  n_r1 -- "MTU 1500" --- n_r2
+  n_r2 -- "MTU 1500" --- n_r3
+  n_r3 -- "MTU 1500" --- n_sw2
+  n_sw2 --- n_srv
+  n_sw2 -.- n_ghost
+  n_r2 -.- n_net
+```
+
+**Cenários: Fragmentação; PMTUD (DF); Buraco negro PMTUD**
+
+```mermaid
+flowchart LR
+  n_pc["PC-A<br/>10.0.1.10"]
+  n_r1("R1<br/>10.0.1.1")
+  n_r2("R2<br/>10.0.12.2")
+  n_r3("R3<br/>10.0.23.2")
+  n_sw2{{"SW2<br/>switch L2"}}
+  n_srv["SRV<br/>10.0.4.20"]
+  n_ghost(["10.0.4.99<br/>sem host"])
+  n_net(["192.168.50.0/24<br/>sem rota em R2"])
+  n_pc -- "MTU 1500" --- n_r1
+  n_r1 -- "MTU 1500" --- n_r2
+  n_r2 -- "MTU 1400" --- n_r3
+  n_r3 -- "MTU 1500" --- n_sw2
+  n_sw2 --- n_srv
+  n_sw2 -.- n_ghost
+  n_r2 -.- n_net
+```
+
+**Cenários: Loop de roteamento**
+
+```mermaid
+flowchart LR
+  n_pc["PC-A<br/>10.0.1.10"]
+  n_r1("R1<br/>10.0.1.1")
+  n_r2("R2<br/>10.0.12.2")
+  n_r3("R3<br/>10.0.23.2")
+  n_sw2{{"SW2<br/>switch L2"}}
+  n_srv["SRV<br/>10.0.4.20"]
+  n_ghost(["10.0.4.99<br/>sem host"])
+  n_net(["192.168.50.0/24<br/>sem rota em R2"])
+  n_pc -- "MTU 1500" --- n_r1
+  n_r1 -- "MTU 1500" --- n_r2
+  n_r2 -- "MTU 1500" --- n_r3
+  n_r3 -. "caído" .- n_sw2
+  n_sw2 -. "caído" .- n_srv
+  n_sw2 -.- n_ghost
+  n_r2 -.- n_net
+```
+
+### Traceroute e tracert
+
+
+```mermaid
+flowchart LR
+  n_pc["PC-A<br/>10.0.1.10"]
+  n_r1("R1<br/>10.0.1.1")
+  n_r2("R2<br/>10.0.12.2")
+  n_r3("R3<br/>10.0.23.2")
+  n_sw2{{"SW2<br/>switch L2"}}
+  n_srv["SRV<br/>10.0.4.20"]
+  n_ghost(["10.0.4.99<br/>sem host"])
+  n_net(["192.168.50.0/24<br/>sem rota em R2"])
+  n_pc -- "MTU 1500" --- n_r1
+  n_r1 -- "MTU 1500" --- n_r2
+  n_r2 -- "MTU 1500" --- n_r3
+  n_r3 -- "MTU 1500" --- n_sw2
+  n_sw2 --- n_srv
+  n_sw2 -.- n_ghost
+  n_r2 -.- n_net
+```
+
+### Scan UDP (hping3)
+
+
+```mermaid
+flowchart LR
+  n_pc["PC-A<br/>10.0.1.10"]
+  n_r1("R1<br/>10.0.1.1")
+  n_r2("R2<br/>10.0.12.2")
+  n_r3("R3<br/>10.0.23.2")
+  n_sw2{{"SW2<br/>switch L2"}}
+  n_srv["SRV<br/>10.0.4.20"]
+  n_ghost(["10.0.4.99<br/>sem host"])
+  n_net(["192.168.50.0/24<br/>sem rota em R2"])
+  n_pc -- "MTU 1500" --- n_r1
+  n_r1 -- "MTU 1500" --- n_r2
+  n_r2 -- "MTU 1500" --- n_r3
+  n_r3 -- "MTU 1500" --- n_sw2
+  n_sw2 --- n_srv
+  n_sw2 -.- n_ghost
+  n_r2 -.- n_net
+```
+
 ## Abas da bancada
 
 Cenário, Captura, Mensagem, Terminal, Comando, Rotas, Experimento, Referência e Log.

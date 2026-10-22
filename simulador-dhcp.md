@@ -15,6 +15,56 @@ Simulação interativa do DHCP: Discover, Offer, Request e Acknowledge, com gest
 | Concessão (DORA) | DORA básico |
 | Ciclo do lease | Renovação (T1) |
 
+## Topologia
+
+Diagramas gerados a partir da mesma definição de topologia que a bancada usa. O Mermaid reorganiza o layout automaticamente, então as posições diferem do simulador.
+
+### Concessão (DORA)
+
+**Cenários: Dois servidores; DORA básico; Lease curto; Conflito de IP**
+
+```mermaid
+flowchart LR
+  n_pc["PC-A<br/>cliente DHCP"]
+  n_sw{{"SW1<br/>switch L2"}}
+  n_pcb["PC-B<br/>IP estático"]
+  n_s1("DHCP-1<br/>192.168.10.1")
+  n_s2("DHCP-2<br/>192.168.10.2")
+  n_pc -- "Fa0/1" --- n_sw
+  n_sw -- "Fa0/2" --- n_pcb
+  n_sw -- "Gi0/1" --- n_s1
+  n_sw -- "Gi0/2" --- n_s2
+```
+
+**Cenários: Servidor indisponível**
+
+```mermaid
+flowchart LR
+  n_pc["PC-A<br/>cliente DHCP"]
+  n_sw{{"SW1<br/>switch L2"}}
+  n_pcb["PC-B<br/>IP estático"]
+  n_s1("DHCP-1<br/>192.168.10.1")
+  n_pc -- "Fa0/1" --- n_sw
+  n_sw -- "Fa0/2" --- n_pcb
+  n_sw -. "Gi0/1" .- n_s1
+```
+
+*Em alguns cenários, parte dos elementos do desenho não existe ou não participa da troca (por exemplo, o segundo host ou o segundo servidor).*
+
+### Ciclo do lease
+
+
+```mermaid
+flowchart LR
+  n_pc["PC-A<br/>cliente DHCP"]
+  n_sw{{"SW1<br/>switch L2"}}
+  n_pcb["PC-B<br/>IP estático"]
+  n_s1("DHCP-1<br/>192.168.10.1")
+  n_pc -- "Fa0/1" --- n_sw
+  n_sw -- "Fa0/2" --- n_pcb
+  n_sw -- "Gi0/1" --- n_s1
+```
+
 ## Abas da bancada
 
 Cenário, Captura, Mensagem, Leases, Experimento, Referência e Log.

@@ -18,6 +18,88 @@ Resolução de nomes por dentro: raiz, TLD e autoritativo, cache e TTL, tipos de
 | Amplificação | Resolvedor aberto (ANY) |
 | DoT e DoH | DNS puro (UDP 53) |
 
+## Topologia
+
+Diagramas gerados a partir da mesma definição de topologia que a bancada usa. O Mermaid reorganiza o layout automaticamente, então as posições diferem do simulador.
+
+### Resolução
+
+
+```mermaid
+flowchart LR
+  n_cl["Cliente<br/>192.168.1.10"]
+  n_rs("Resolvedor<br/>203.0.113.53")
+  n_rt(["Raiz<br/>198.51.100.1"])
+  n_tl([".com<br/>198.51.100.2"])
+  n_au(["ns1<br/>192.0.2.53"])
+  n_a2(["ns2<br/>192.0.2.54"])
+  n_cl -- "UDP 53" --- n_rs
+  n_rs --- n_rt
+  n_rs --- n_tl
+  n_rs --- n_au
+  n_au -.- n_a2
+```
+
+*Em alguns cenários, parte dos elementos do desenho não existe ou não participa da troca (por exemplo, o segundo host ou o segundo servidor).*
+
+### DNSSEC
+
+
+```mermaid
+flowchart LR
+  n_cl["Cliente<br/>192.168.1.10"]
+  n_rs("Resolvedor<br/>203.0.113.53")
+  n_rt(["Raiz<br/>198.51.100.1"])
+  n_tl([".com<br/>198.51.100.2"])
+  n_au(["ns1<br/>192.0.2.53"])
+  n_cl -- "UDP 53" --- n_rs
+  n_rs --- n_rt
+  n_rs --- n_tl
+  n_rs --- n_au
+```
+
+### Envenenamento de cache
+
+
+```mermaid
+flowchart LR
+  n_cl["Cliente<br/>192.168.1.10"]
+  n_rs("Resolvedor<br/>203.0.113.53")
+  n_au(["ns1<br/>192.0.2.53"])
+  n_at["Atacante<br/>198.51.100.66"]
+  n_cl --- n_rs
+  n_rs --- n_au
+  n_at -. "forjado" .- n_rs
+  classDef atacante fill:#fde2e2,stroke:#b42318,color:#111
+  class n_at atacante
+```
+
+### Amplificação
+
+
+```mermaid
+flowchart LR
+  n_at["Atacante<br/>198.51.100.66"]
+  n_rs("Resolvedor<br/>203.0.113.53")
+  n_vi["Vítima<br/>192.0.2.200"]
+  n_at -- "origem forjada" --- n_rs
+  n_rs -- "respostas" --- n_vi
+  classDef atacante fill:#fde2e2,stroke:#b42318,color:#111
+  class n_at atacante
+```
+
+### DoT e DoH
+
+
+```mermaid
+flowchart LR
+  n_cl["Cliente<br/>192.168.1.10"]
+  n_ob{{"Rede<br/>observador"}}
+  n_rs("Resolvedor<br/>203.0.113.53")
+  n_cl --- n_ob
+  n_ob --- n_rs
+```
+
 ## Abas da bancada
 
 Cenário, Captura, Mensagem, Cache (modos: Resolução; DNSSEC; Envenenamento de cache), Zonas (modos: Resolução; DNSSEC), Cadeia (modos: DNSSEC), Experimento, Referência e Log.

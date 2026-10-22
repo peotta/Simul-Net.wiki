@@ -16,6 +16,106 @@ Resolução de endereços na rede local: requisição em broadcast e resposta un
 | ARP gratuito e conflito | Endereço novo: Probe e Announce |
 | Envenenamento de cache | Sem ataque (referência) |
 
+## Topologia
+
+Diagramas gerados a partir da mesma definição de topologia que a bancada usa. O Mermaid reorganiza o layout automaticamente, então as posições diferem do simulador.
+
+### Resolução
+
+
+```mermaid
+flowchart LR
+  n_a["Host A<br/>192.168.1.10"]
+  n_sw{{"Switch<br/>camada 2"}}
+  n_g("Gateway<br/>192.168.1.1")
+  n_b["Host B<br/>192.168.1.20"]
+  n_net(["Outras redes<br/>192.0.2.0/24"])
+  n_a --- n_sw
+  n_sw --- n_g
+  n_sw --- n_b
+  n_g --- n_net
+```
+
+### ARP gratuito e conflito
+
+**Cenários: Endereço novo: Probe e Announce; Anúncio sem entradas antigas**
+
+```mermaid
+flowchart LR
+  n_a["Host A<br/>192.168.1.50"]
+  n_sw{{"Switch<br/>camada 2"}}
+  n_g("Gateway<br/>192.168.1.1")
+  n_b["Host B<br/>192.168.1.20"]
+  n_net(["Outras redes<br/>192.0.2.0/24"])
+  n_a --- n_sw
+  n_sw --- n_g
+  n_sw --- n_b
+  n_g --- n_net
+```
+
+**Cenários: Endereço já em uso (Probe)**
+
+```mermaid
+flowchart LR
+  n_a["Host A<br/>192.168.1.20 (pretendido)"]
+  n_sw{{"Switch<br/>camada 2"}}
+  n_g("Gateway<br/>192.168.1.1")
+  n_b["Host B<br/>192.168.1.20"]
+  n_net(["Outras redes<br/>192.0.2.0/24"])
+  n_a --- n_sw
+  n_sw --- n_g
+  n_sw --- n_b
+  n_g --- n_net
+```
+
+**Cenários: Disputa: o recém-chegado cede; Disputa: os dois defendem**
+
+```mermaid
+flowchart LR
+  n_a["Host A<br/>192.168.1.50"]
+  n_sw{{"Switch<br/>camada 2"}}
+  n_g("Gateway<br/>192.168.1.1")
+  n_b["Host B<br/>192.168.1.50"]
+  n_net(["Outras redes<br/>192.0.2.0/24"])
+  n_a --- n_sw
+  n_sw --- n_g
+  n_sw --- n_b
+  n_g --- n_net
+```
+
+**Cenários: Failover com ARP gratuito; Failover sem ARP gratuito**
+
+```mermaid
+flowchart LR
+  n_a["Host A<br/>192.168.1.20 (assume)"]
+  n_sw{{"Switch<br/>camada 2"}}
+  n_g("Gateway<br/>192.168.1.1")
+  n_b["Host B<br/>192.168.1.20"]
+  n_net(["Outras redes<br/>192.0.2.0/24"])
+  n_a --- n_sw
+  n_sw --- n_g
+  n_sw --- n_b
+  n_g --- n_net
+```
+
+### Envenenamento de cache
+
+
+```mermaid
+flowchart LR
+  n_a["Host A<br/>192.168.1.10"]
+  n_sw{{"Switch<br/>camada 2"}}
+  n_g("Gateway<br/>192.168.1.1")
+  n_m["Host M<br/>192.168.1.66"]
+  n_net(["Servidor<br/>192.0.2.50"])
+  n_a --- n_sw
+  n_sw --- n_g
+  n_sw --- n_m
+  n_g --- n_net
+  classDef atacante fill:#fde2e2,stroke:#b42318,color:#111
+  class n_m atacante
+```
+
 ## Abas da bancada
 
 Cenário, Captura, Mensagem, Tabela ARP, Experimento, Referência e Log.

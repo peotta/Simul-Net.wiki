@@ -16,6 +16,104 @@ O carregamento de uma página em HTTP/1.1, HTTP/2 e HTTP/3: conexões paralelas 
 | HTTP/2 | Uma conexão, vários fluxos |
 | HTTP/3 | Handshake de 1 RTT |
 
+## Topologia
+
+Diagramas gerados a partir da mesma definição de topologia que a bancada usa. O Mermaid reorganiza o layout automaticamente, então as posições diferem do simulador.
+
+### HTTP/1.1
+
+**Cenários: Seis conexões paralelas; Uma conexão, pedidos em fila; Imagem grande ocupa a conexão**
+
+```mermaid
+flowchart LR
+  n_cli["Navegador<br/>cliente"]
+  n_net(["Internet<br/>RTT de 80 ms"])
+  n_srv("www.example.com<br/>HTTP/1.1")
+  n_cli -- "TCP" --- n_net
+  n_net -- "porta 443" --- n_srv
+```
+
+**Cenários: HTTP sem TLS**
+
+```mermaid
+flowchart LR
+  n_cli["Navegador<br/>cliente"]
+  n_net(["Internet<br/>RTT de 80 ms"])
+  n_srv("www.example.com<br/>HTTP/1.1")
+  n_cli -- "TCP" --- n_net
+  n_net -- "porta 80" --- n_srv
+```
+
+**Cenários: Perda de um pacote**
+
+```mermaid
+flowchart LR
+  n_cli["Navegador<br/>cliente"]
+  n_net(["Internet<br/>RTT de 200 ms"])
+  n_srv("www.example.com<br/>HTTP/1.1")
+  n_cli -- "TCP" --- n_net
+  n_net -- "porta 443" --- n_srv
+```
+
+### HTTP/2
+
+**Cenários: Uma conexão, vários fluxos; Muitos recursos; Imagem grande sem bloquear**
+
+```mermaid
+flowchart LR
+  n_cli["Navegador<br/>cliente"]
+  n_net(["Internet<br/>RTT de 80 ms"])
+  n_srv("www.example.com<br/>HTTP/2")
+  n_cli -- "TCP" --- n_net
+  n_net -- "porta 443" --- n_srv
+```
+
+**Cenários: Rede de alta latência; Perda: bloqueio no TCP**
+
+```mermaid
+flowchart LR
+  n_cli["Navegador<br/>cliente"]
+  n_net(["Internet<br/>RTT de 200 ms"])
+  n_srv("www.example.com<br/>HTTP/2")
+  n_cli -- "TCP" --- n_net
+  n_net -- "porta 443" --- n_srv
+```
+
+### HTTP/3
+
+**Cenários: Handshake de 1 RTT; Retomada com 0-RTT**
+
+```mermaid
+flowchart LR
+  n_cli["Navegador<br/>cliente"]
+  n_net(["Internet<br/>RTT de 80 ms"])
+  n_srv("www.example.com<br/>HTTP/3")
+  n_cli -- "UDP 443" --- n_net
+  n_net -- "QUIC" --- n_srv
+```
+
+**Cenários: Rede de alta latência; Perda: só um fluxo espera**
+
+```mermaid
+flowchart LR
+  n_cli["Navegador<br/>cliente"]
+  n_net(["Internet<br/>RTT de 200 ms"])
+  n_srv("www.example.com<br/>HTTP/3")
+  n_cli -- "UDP 443" --- n_net
+  n_net -- "QUIC" --- n_srv
+```
+
+**Cenários: UDP bloqueado: volta ao HTTP/2**
+
+```mermaid
+flowchart LR
+  n_cli["Navegador<br/>cliente"]
+  n_net(["Internet<br/>RTT de 80 ms"])
+  n_srv("www.example.com<br/>HTTP/2")
+  n_cli -- "TCP" --- n_net
+  n_net -- "porta 443" --- n_srv
+```
+
 ## Abas da bancada
 
 Cenário, Captura, Mensagem, Cascata, Comparação, Experimento, Referência e Log.

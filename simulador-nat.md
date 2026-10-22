@@ -16,6 +16,116 @@ Tradução de endereços e portas: Basic NAT estático e dinâmico, NAPT (PAT), 
 | Entrada: DNAT | Publicar um serviço (443 para 8443) |
 | Limites, IPsec e CGNAT | Esgotamento de portas |
 
+## Topologia
+
+Diagramas gerados a partir da mesma definição de topologia que a bancada usa. O Mermaid reorganiza o layout automaticamente, então as posições diferem do simulador.
+
+### Saída: Basic NAT e NAPT
+
+
+```mermaid
+flowchart LR
+  n_pc1["PC1<br/>192.168.1.10"]
+  n_pc2["PC2<br/>192.168.1.11"]
+  n_sw{{"SW LAN<br/>switch L2"}}
+  n_nat("R-NAT<br/>192.168.1.1 | 203.0.113.1")
+  n_srv["SRV<br/>198.51.100.10"]
+  n_pc1 --- n_sw
+  n_pc2 --- n_sw
+  n_sw -- "interna" --- n_nat
+  n_nat -- "externa" --- n_srv
+```
+
+*Em alguns cenários, parte dos elementos do desenho não existe ou não participa da troca (por exemplo, o segundo host ou o segundo servidor).*
+
+### Entrada: DNAT
+
+**Cenários: Retorno assimétrico; Publicar um serviço (443 para 8443)**
+
+```mermaid
+flowchart LR
+  n_pc1["PC1<br/>192.168.1.10"]
+  n_web["WEB<br/>192.168.1.50"]
+  n_sw{{"SW LAN<br/>switch L2"}}
+  n_nat("R-NAT<br/>192.168.1.1 | 203.0.113.1")
+  n_srv["CLI<br/>198.51.100.10"]
+  n_r2("R2<br/>outro gateway")
+  n_pc1 --- n_sw
+  n_web --- n_sw
+  n_sw -- "interna" --- n_nat
+  n_nat -- "externa" --- n_srv
+  n_sw -.- n_r2
+  n_r2 -.- n_srv
+```
+
+**Cenários: Hairpin sem suporte; Hairpin só com DNAT (quebra); Hairpin com DNAT e SNAT**
+
+```mermaid
+flowchart LR
+  n_pc1["PC1<br/>192.168.1.10"]
+  n_web["WEB<br/>192.168.1.50"]
+  n_sw{{"SW LAN<br/>switch L2"}}
+  n_nat("R-NAT<br/>192.168.1.1 | 203.0.113.1")
+  n_srv["SRV<br/>198.51.100.10"]
+  n_pc1 --- n_sw
+  n_web --- n_sw
+  n_sw -- "interna" --- n_nat
+  n_nat -- "externa" --- n_srv
+```
+
+**Cenários: Redirecionamento transparente para proxy**
+
+```mermaid
+flowchart LR
+  n_pc1["PC1<br/>192.168.1.10"]
+  n_web["WEB<br/>192.168.1.50 (proxy)"]
+  n_sw{{"SW LAN<br/>switch L2"}}
+  n_nat("R-NAT<br/>192.168.1.1 | 203.0.113.1")
+  n_srv["SRV<br/>198.51.100.10"]
+  n_pc1 --- n_sw
+  n_web --- n_sw
+  n_sw -- "interna" --- n_nat
+  n_nat -- "externa" --- n_srv
+```
+
+*Em alguns cenários, parte dos elementos do desenho não existe ou não participa da troca (por exemplo, o segundo host ou o segundo servidor).*
+
+### Limites, IPsec e CGNAT
+
+**Cenários: CGNAT: NAT em duas camadas**
+
+```mermaid
+flowchart LR
+  n_pc1["PC1<br/>192.168.1.10"]
+  n_pc2["PC2<br/>192.168.1.11"]
+  n_sw{{"SW LAN<br/>switch L2"}}
+  n_nat("CPE<br/>192.168.1.1 | 100.64.10.2")
+  n_cgn("CGN<br/>100.64.0.1 | 203.0.113.1")
+  n_srv["SRV<br/>198.51.100.10"]
+  n_pc1 --- n_sw
+  n_pc2 --- n_sw
+  n_sw -- "interna" --- n_nat
+  n_nat -- "100.64.0.0/10" --- n_cgn
+  n_cgn -- "externa" --- n_srv
+```
+
+**Cenários: Esgotamento de portas; Entrada não solicitada no NAPT; Entrada não solicitada no NAT estático; ESP atrás de NAPT; ESP atrás de Basic NAT estático; NAT-T: ESP dentro de UDP 4500; Expiração por inatividade**
+
+```mermaid
+flowchart LR
+  n_pc1["PC1<br/>192.168.1.10"]
+  n_pc2["PC2<br/>192.168.1.11"]
+  n_sw{{"SW LAN<br/>switch L2"}}
+  n_nat("R-NAT<br/>192.168.1.1 | 203.0.113.1")
+  n_srv["SRV<br/>198.51.100.10"]
+  n_pc1 --- n_sw
+  n_pc2 --- n_sw
+  n_sw -- "interna" --- n_nat
+  n_nat -- "externa" --- n_srv
+```
+
+*Em alguns cenários, parte dos elementos do desenho não existe ou não participa da troca (por exemplo, o segundo host ou o segundo servidor).*
+
 ## Abas da bancada
 
 Cenário, Captura, Mensagem, Tabela NAT, Portas (modos: Saída: Basic NAT e NAPT; Limites, IPsec e CGNAT), Experimento, Referência e Log.
