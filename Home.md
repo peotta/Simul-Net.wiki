@@ -1,1 +1,35 @@
-Welcome to the Simul-Net wiki!
+# Simul-Net
+
+Simuladores visuais de redes e protocolos seguros, desenvolvidos para ensino e pesquisa na Universidade de Brasília (Departamento de Engenharia Elétrica). Projeto irmão: CryptoNet Lab.
+
+- **Site:** https://peotta.github.io/Simul-Net/
+- **Código:** https://github.com/peotta/Simul-Net
+
+## Como usar esta wiki
+
+- [Arquitetura](arquitetura): estrutura de pastas, registro, contrato do motor de simulação, testes e publicação.
+- [Simuladores](simuladores): índice por categoria, com o motor e as RFCs de cada um.
+- [Contribuindo](contribuindo): como criar ou alterar um simulador e como esta wiki é gerada.
+
+## Simuladores disponíveis
+
+- [Roteamento (OSPF e RIPv2)](simulador-roteamento) (legado)
+- [DHCP (DORA)](simulador-dhcp) (nativo)
+- [ICMP (ping e traceroute)](simulador-icmp) (nativo)
+- [BGP (sessões e seleção de caminho)](simulador-bgp) (legado)
+- [MPLS (LDP e L3VPN)](simulador-mpls) (legado)
+- [TCP e UDP](simulador-tcp-udp) (legado)
+- [Ataques e defesas TCP/UDP](simulador-ataques-tcp-udp) (legado)
+- [SSH](simulador-ssh) (nativo)
+- [HTTPS e TLS](simulador-https) (nativo)
+- [FTP, FTPS e SFTP](simulador-ftp) (nativo)
+- [DNS e DNSSEC](simulador-dns) (nativo)
+- [ARP](simulador-arp) (nativo)
+- [NAT (SNAT, DNAT e NAPT)](simulador-nat) (nativo)
+- [HTTP/1.1, HTTP/2 e HTTP/3](simulador-http-versoes) (nativo)
+
+São 14 simuladores disponíveis (9 nativos, com 182 cenários documentados) e 12 planejados.
+
+---
+
+*Simulador desenvolvido pelo Prof. Dr. Laerte Peotta de Melo. Conteúdo elaborado com apoio de IA generativa, sob revisão do autor. Uso exclusivo para fins de ensino e pesquisa.*
