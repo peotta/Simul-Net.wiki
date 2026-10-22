@@ -129,25 +129,25 @@ Navegador e servidor modernos. O ClientHello já leva a metade do ECDHE (key_sha
 sequenceDiagram
   participant n_c as Navegador<br/>192.168.1.20
   participant n_s as Servidor HTTPS<br/>203.0.113.80:443
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
   Note over n_c,n_s: 1. Handshake TLS: ClientHello
-  n_c ->> n_s:Client Hello
+  n_c ->> n_s: Client Hello
   Note over n_c,n_s: 2. ServerHello e chaves de handshake
-  n_s ->> n_c:Server Hello
-  n_s ->> n_c:[cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
+  n_s ->> n_c: Server Hello
+  n_s ->> n_c: [cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
   Note over n_c,n_s: 3. Finished e dados da aplicação
-  n_c ->> n_s:[cifrado] Finished
-  n_c ->> n_s:[cifrado] HTTP/2 GET /
-  n_s ->> n_c:[cifrado] HTTP/2 200 OK
-  n_s ->> n_c:[cifrado] NewSessionTicket
+  n_c ->> n_s: [cifrado] Finished
+  n_c ->> n_s: [cifrado] HTTP/2 GET /
+  n_s ->> n_c: [cifrado] HTTP/2 200 OK
+  n_s ->> n_c: [cifrado] NewSessionTicket
   Note over n_c,n_s: Encerramento
-  n_c ->> n_s:[cifrado] Alert: close_notify
-  n_s ->> n_c:[cifrado] Alert: close_notify
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: [cifrado] Alert: close_notify
+  n_s ->> n_c: [cifrado] Alert: close_notify
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
+  n_c ->> n_s: ACK
 ```
 
 **Mensagens**
@@ -184,27 +184,27 @@ Os dois lados só falam TLS 1.2. O handshake leva 2 RTT: ClientHello e ServerHel
 sequenceDiagram
   participant n_c as Navegador<br/>192.168.1.20
   participant n_s as Servidor HTTPS<br/>203.0.113.80:443
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
   Note over n_c,n_s: 1. Handshake TLS: ClientHello
-  n_c ->> n_s:Client Hello
+  n_c ->> n_s: Client Hello
   Note over n_c,n_s: 2. ServerHello, certificado e troca de chaves (em claro)
-  n_s ->> n_c:Server Hello
-  n_s ->> n_c:Certificate, Server Key Exchange, Server Hello Done
+  n_s ->> n_c: Server Hello
+  n_s ->> n_c: Certificate, Server Key Exchange, Server Hello Done
   Note over n_c,n_s: 3. Troca de chaves do cliente e Finished
-  n_c ->> n_s:Client Key Exchange
-  n_c ->> n_s:[cifrado] Change Cipher Spec, Finished
-  n_s ->> n_c:[cifrado] New Session Ticket, Change Cipher Spec, Finished
+  n_c ->> n_s: Client Key Exchange
+  n_c ->> n_s: [cifrado] Change Cipher Spec, Finished
+  n_s ->> n_c: [cifrado] New Session Ticket, Change Cipher Spec, Finished
   Note over n_c,n_s: 4. Dados da aplicação
-  n_c ->> n_s:[cifrado] HTTP/2 GET /
-  n_s ->> n_c:[cifrado] HTTP/2 200 OK
+  n_c ->> n_s: [cifrado] HTTP/2 GET /
+  n_s ->> n_c: [cifrado] HTTP/2 200 OK
   Note over n_c,n_s: Encerramento
-  n_c ->> n_s:[cifrado] Alert: close_notify
-  n_s ->> n_c:[cifrado] Alert: close_notify
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: [cifrado] Alert: close_notify
+  n_s ->> n_c: [cifrado] Alert: close_notify
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
+  n_c ->> n_s: ACK
 ```
 
 **Mensagens**
@@ -240,25 +240,25 @@ O navegador já visitou o site e tem um ticket (PSK) do NewSessionTicket. O Clie
 sequenceDiagram
   participant n_c as Navegador<br/>192.168.1.20
   participant n_s as Servidor HTTPS<br/>203.0.113.80:443
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
   Note over n_c,n_s: 1. Handshake TLS: ClientHello
-  n_c ->> n_s:Client Hello
+  n_c ->> n_s: Client Hello
   Note over n_c,n_s: 2. ServerHello e chaves de handshake
-  n_s ->> n_c:Server Hello
-  n_s ->> n_c:[cifrado] EncryptedExtensions, Finished
+  n_s ->> n_c: Server Hello
+  n_s ->> n_c: [cifrado] EncryptedExtensions, Finished
   Note over n_c,n_s: 3. Finished e dados da aplicação
-  n_c ->> n_s:[cifrado] Finished
-  n_c ->> n_s:[cifrado] HTTP/2 GET /
-  n_s ->> n_c:[cifrado] HTTP/2 200 OK
-  n_s ->> n_c:[cifrado] NewSessionTicket
+  n_c ->> n_s: [cifrado] Finished
+  n_c ->> n_s: [cifrado] HTTP/2 GET /
+  n_s ->> n_c: [cifrado] HTTP/2 200 OK
+  n_s ->> n_c: [cifrado] NewSessionTicket
   Note over n_c,n_s: Encerramento
-  n_c ->> n_s:[cifrado] Alert: close_notify
-  n_s ->> n_c:[cifrado] Alert: close_notify
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: [cifrado] Alert: close_notify
+  n_s ->> n_c: [cifrado] Alert: close_notify
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
+  n_c ->> n_s: ACK
 ```
 
 **Mensagens**
@@ -292,25 +292,25 @@ Com 0-RTT, a requisição sai junto com o ClientHello, antes de qualquer respost
 sequenceDiagram
   participant n_c as Navegador<br/>192.168.1.20
   participant n_s as Servidor HTTPS<br/>203.0.113.80:443
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
   Note over n_c,n_s: 1. Handshake TLS: ClientHello
-  n_c ->> n_s:Client Hello
-  n_c ->> n_s:[cifrado] GET / (0-RTT, dados antecipados)
+  n_c ->> n_s: Client Hello
+  n_c ->> n_s: [cifrado] GET / (0-RTT, dados antecipados)
   Note over n_c,n_s: 2. ServerHello e chaves de handshake
-  n_s ->> n_c:Server Hello
-  n_s ->> n_c:[cifrado] EncryptedExtensions, Finished
-  n_s ->> n_c:[cifrado] HTTP/2 200 OK (0,5-RTT)
+  n_s ->> n_c: Server Hello
+  n_s ->> n_c: [cifrado] EncryptedExtensions, Finished
+  n_s ->> n_c: [cifrado] HTTP/2 200 OK (0,5-RTT)
   Note over n_c,n_s: 3. Finished e dados da aplicação
-  n_c ->> n_s:[cifrado] EndOfEarlyData, Finished
-  n_s ->> n_c:[cifrado] NewSessionTicket
+  n_c ->> n_s: [cifrado] EndOfEarlyData, Finished
+  n_s ->> n_c: [cifrado] NewSessionTicket
   Note over n_c,n_s: Encerramento
-  n_c ->> n_s:[cifrado] Alert: close_notify
-  n_s ->> n_c:[cifrado] Alert: close_notify
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: [cifrado] Alert: close_notify
+  n_s ->> n_c: [cifrado] Alert: close_notify
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
+  n_c ->> n_s: ACK
 ```
 
 **Mensagens**
@@ -345,25 +345,25 @@ O servidor envia CertificateRequest e o cliente apresenta o próprio certificado
 sequenceDiagram
   participant n_c as Navegador<br/>192.168.1.20
   participant n_s as Servidor HTTPS<br/>203.0.113.80:443
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
   Note over n_c,n_s: 1. Handshake TLS: ClientHello
-  n_c ->> n_s:Client Hello
+  n_c ->> n_s: Client Hello
   Note over n_c,n_s: 2. ServerHello e chaves de handshake
-  n_s ->> n_c:Server Hello
-  n_s ->> n_c:[cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
+  n_s ->> n_c: Server Hello
+  n_s ->> n_c: [cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
   Note over n_c,n_s: 3. Finished e dados da aplicação
-  n_c ->> n_s:[cifrado] Certificate, CertificateVerify, Finished
-  n_c ->> n_s:[cifrado] HTTP/2 GET /
-  n_s ->> n_c:[cifrado] HTTP/2 200 OK
-  n_s ->> n_c:[cifrado] NewSessionTicket
+  n_c ->> n_s: [cifrado] Certificate, CertificateVerify, Finished
+  n_c ->> n_s: [cifrado] HTTP/2 GET /
+  n_s ->> n_c: [cifrado] HTTP/2 200 OK
+  n_s ->> n_c: [cifrado] NewSessionTicket
   Note over n_c,n_s: Encerramento
-  n_c ->> n_s:[cifrado] Alert: close_notify
-  n_s ->> n_c:[cifrado] Alert: close_notify
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: [cifrado] Alert: close_notify
+  n_s ->> n_c: [cifrado] Alert: close_notify
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
+  n_c ->> n_s: ACK
 ```
 
 **Mensagens**
@@ -401,15 +401,15 @@ Um navegador antigo (só TLS 1.0 e 1.1) tenta falar com um servidor moderno. Nã
 sequenceDiagram
   participant n_c as Navegador<br/>192.168.1.20
   participant n_s as Servidor HTTPS<br/>203.0.113.80:443
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
   Note over n_c,n_s: 1. Handshake TLS: ClientHello
-  n_c ->> n_s:Client Hello
-  n_s ->> n_c:Alert: protocol_version (fatal)
-  n_s ->> n_c:FIN, ACK
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:ACK
+  n_c ->> n_s: Client Hello
+  n_s ->> n_c: Alert: protocol_version (fatal)
+  n_s ->> n_c: FIN, ACK
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: ACK
 ```
 
 **Mensagens**
@@ -443,15 +443,15 @@ Há versão em comum, mas as únicas cifras de ambos usam troca RSA, e o certifi
 sequenceDiagram
   participant n_c as Navegador<br/>192.168.1.20
   participant n_s as Servidor HTTPS<br/>203.0.113.80:443
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
   Note over n_c,n_s: 1. Handshake TLS: ClientHello
-  n_c ->> n_s:Client Hello
-  n_s ->> n_c:Alert: handshake_failure (fatal)
-  n_s ->> n_c:FIN, ACK
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:ACK
+  n_c ->> n_s: Client Hello
+  n_s ->> n_c: Alert: handshake_failure (fatal)
+  n_s ->> n_c: FIN, ACK
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: ACK
 ```
 
 **Mensagens**
@@ -485,27 +485,27 @@ Os dois lados negociam TLS 1.1 com RSA e CBC. Funciona, mas o segredo viaja cifr
 sequenceDiagram
   participant n_c as Navegador<br/>192.168.1.20
   participant n_s as Servidor HTTPS<br/>203.0.113.80:443
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
   Note over n_c,n_s: 1. Handshake TLS: ClientHello
-  n_c ->> n_s:Client Hello
+  n_c ->> n_s: Client Hello
   Note over n_c,n_s: 2. ServerHello, certificado e troca de chaves (em claro)
-  n_s ->> n_c:Server Hello
-  n_s ->> n_c:Certificate, Server Hello Done
+  n_s ->> n_c: Server Hello
+  n_s ->> n_c: Certificate, Server Hello Done
   Note over n_c,n_s: 3. Troca de chaves do cliente e Finished
-  n_c ->> n_s:Client Key Exchange
-  n_c ->> n_s:[cifrado] Change Cipher Spec, Finished
-  n_s ->> n_c:[cifrado] New Session Ticket, Change Cipher Spec, Finished
+  n_c ->> n_s: Client Key Exchange
+  n_c ->> n_s: [cifrado] Change Cipher Spec, Finished
+  n_s ->> n_c: [cifrado] New Session Ticket, Change Cipher Spec, Finished
   Note over n_c,n_s: 4. Dados da aplicação
-  n_c ->> n_s:[cifrado] GET / HTTP/1.1
-  n_s ->> n_c:[cifrado] HTTP/1.1 200 OK
+  n_c ->> n_s: [cifrado] GET / HTTP/1.1
+  n_s ->> n_c: [cifrado] HTTP/1.1 200 OK
   Note over n_c,n_s: Encerramento
-  n_c ->> n_s:[cifrado] Alert: close_notify
-  n_s ->> n_c:[cifrado] Alert: close_notify
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: [cifrado] Alert: close_notify
+  n_s ->> n_c: [cifrado] Alert: close_notify
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
+  n_c ->> n_s: ACK
 ```
 
 **Mensagens**
@@ -538,17 +538,17 @@ Um equipamento no caminho remove o TLS 1.3 do ClientHello para forçar o TLS 1.2
 sequenceDiagram
   participant n_c as Navegador<br/>192.168.1.20
   participant n_s as Servidor HTTPS<br/>203.0.113.80:443
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
   Note over n_c,n_s: 1. Handshake TLS: ClientHello
-  n_c ->> n_s:Client Hello
+  n_c ->> n_s: Client Hello
   Note over n_c,n_s: 2. ServerHello, certificado e troca de chaves (em claro)
-  n_s ->> n_c:Server Hello
-  n_c ->> n_s:Alert: illegal_parameter (fatal)
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
-  n_c ->> n_s:ACK
+  n_s ->> n_c: Server Hello
+  n_c ->> n_s: Alert: illegal_parameter (fatal)
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
+  n_c ->> n_s: ACK
 ```
 
 **Mensagens**
@@ -587,25 +587,25 @@ O navegador valida a cadeia (leaf, intermediário, raiz), as assinaturas, a vali
 sequenceDiagram
   participant n_c as Navegador<br/>192.168.1.20
   participant n_s as Servidor HTTPS<br/>203.0.113.80:443
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
   Note over n_c,n_s: 1. Handshake TLS: ClientHello
-  n_c ->> n_s:Client Hello
+  n_c ->> n_s: Client Hello
   Note over n_c,n_s: 2. ServerHello e chaves de handshake
-  n_s ->> n_c:Server Hello
-  n_s ->> n_c:[cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
+  n_s ->> n_c: Server Hello
+  n_s ->> n_c: [cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
   Note over n_c,n_s: 3. Finished e dados da aplicação
-  n_c ->> n_s:[cifrado] Finished
-  n_c ->> n_s:[cifrado] HTTP/2 GET /
-  n_s ->> n_c:[cifrado] HTTP/2 200 OK
-  n_s ->> n_c:[cifrado] NewSessionTicket
+  n_c ->> n_s: [cifrado] Finished
+  n_c ->> n_s: [cifrado] HTTP/2 GET /
+  n_s ->> n_c: [cifrado] HTTP/2 200 OK
+  n_s ->> n_c: [cifrado] NewSessionTicket
   Note over n_c,n_s: Encerramento
-  n_c ->> n_s:[cifrado] Alert: close_notify
-  n_s ->> n_c:[cifrado] Alert: close_notify
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: [cifrado] Alert: close_notify
+  n_s ->> n_c: [cifrado] Alert: close_notify
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
+  n_c ->> n_s: ACK
 ```
 
 **Mensagens**
@@ -639,18 +639,18 @@ O certificado passou do notAfter. O navegador recusa, envia `certificate_expired
 sequenceDiagram
   participant n_c as Navegador<br/>192.168.1.20
   participant n_s as Servidor HTTPS<br/>203.0.113.80:443
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
   Note over n_c,n_s: 1. Handshake TLS: ClientHello
-  n_c ->> n_s:Client Hello
+  n_c ->> n_s: Client Hello
   Note over n_c,n_s: 2. ServerHello e chaves de handshake
-  n_s ->> n_c:Server Hello
-  n_s ->> n_c:[cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
-  n_c ->> n_s:[cifrado] Alert: certificate_expired (fatal)
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
-  n_c ->> n_s:ACK
+  n_s ->> n_c: Server Hello
+  n_s ->> n_c: [cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
+  n_c ->> n_s: [cifrado] Alert: certificate_expired (fatal)
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
+  n_c ->> n_s: ACK
 ```
 
 **Mensagens**
@@ -684,18 +684,18 @@ O certificado é válido, mas emitido para outro nome (shop.example.net). O SNI 
 sequenceDiagram
   participant n_c as Navegador<br/>192.168.1.20
   participant n_s as Servidor HTTPS<br/>203.0.113.80:443
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
   Note over n_c,n_s: 1. Handshake TLS: ClientHello
-  n_c ->> n_s:Client Hello
+  n_c ->> n_s: Client Hello
   Note over n_c,n_s: 2. ServerHello e chaves de handshake
-  n_s ->> n_c:Server Hello
-  n_s ->> n_c:[cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
-  n_c ->> n_s:[cifrado] Alert: bad_certificate (fatal)
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
-  n_c ->> n_s:ACK
+  n_s ->> n_c: Server Hello
+  n_s ->> n_c: [cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
+  n_c ->> n_s: [cifrado] Alert: bad_certificate (fatal)
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
+  n_c ->> n_s: ACK
 ```
 
 **Mensagens**
@@ -729,18 +729,18 @@ O certificado é assinado por ele mesmo: nenhuma CA do repositório de confianç
 sequenceDiagram
   participant n_c as Navegador<br/>192.168.1.20
   participant n_s as Servidor HTTPS<br/>203.0.113.80:443
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
   Note over n_c,n_s: 1. Handshake TLS: ClientHello
-  n_c ->> n_s:Client Hello
+  n_c ->> n_s: Client Hello
   Note over n_c,n_s: 2. ServerHello e chaves de handshake
-  n_s ->> n_c:Server Hello
-  n_s ->> n_c:[cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
-  n_c ->> n_s:[cifrado] Alert: unknown_ca (fatal)
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
-  n_c ->> n_s:ACK
+  n_s ->> n_c: Server Hello
+  n_s ->> n_c: [cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
+  n_c ->> n_s: [cifrado] Alert: unknown_ca (fatal)
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
+  n_c ->> n_s: ACK
 ```
 
 **Mensagens**
@@ -774,18 +774,18 @@ O servidor enviou só o certificado do site, sem o intermediário. Alguns client
 sequenceDiagram
   participant n_c as Navegador<br/>192.168.1.20
   participant n_s as Servidor HTTPS<br/>203.0.113.80:443
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
   Note over n_c,n_s: 1. Handshake TLS: ClientHello
-  n_c ->> n_s:Client Hello
+  n_c ->> n_s: Client Hello
   Note over n_c,n_s: 2. ServerHello e chaves de handshake
-  n_s ->> n_c:Server Hello
-  n_s ->> n_c:[cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
-  n_c ->> n_s:[cifrado] Alert: unknown_ca (fatal)
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
-  n_c ->> n_s:ACK
+  n_s ->> n_c: Server Hello
+  n_s ->> n_c: [cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
+  n_c ->> n_s: [cifrado] Alert: unknown_ca (fatal)
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
+  n_c ->> n_s: ACK
 ```
 
 **Mensagens**
@@ -819,18 +819,18 @@ A CA revogou o certificado (chave comprometida). O servidor anexa a resposta OCS
 sequenceDiagram
   participant n_c as Navegador<br/>192.168.1.20
   participant n_s as Servidor HTTPS<br/>203.0.113.80:443
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
   Note over n_c,n_s: 1. Handshake TLS: ClientHello
-  n_c ->> n_s:Client Hello
+  n_c ->> n_s: Client Hello
   Note over n_c,n_s: 2. ServerHello e chaves de handshake
-  n_s ->> n_c:Server Hello
-  n_s ->> n_c:[cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
-  n_c ->> n_s:[cifrado] Alert: certificate_revoked (fatal)
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
-  n_c ->> n_s:ACK
+  n_s ->> n_c: Server Hello
+  n_s ->> n_c: [cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
+  n_c ->> n_s: [cifrado] Alert: certificate_revoked (fatal)
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
+  n_c ->> n_s: ACK
 ```
 
 **Mensagens**
@@ -869,27 +869,27 @@ sequenceDiagram
   participant n_c as Navegador<br/>192.168.1.20
   participant n_s as Servidor HTTPS<br/>203.0.113.80:443
   participant n_o as CA (responder OCSP)<br/>ocsp.exampleca.org
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
   Note over n_c,n_o: 1. Handshake TLS: ClientHello
-  n_c ->> n_s:Client Hello
+  n_c ->> n_s: Client Hello
   Note over n_c,n_o: 2. ServerHello e chaves de handshake
-  n_s ->> n_c:Server Hello
-  n_s ->> n_c:[cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
-  n_c ->> n_o:OCSP request
-  n_o ->> n_c:OCSP response: good
+  n_s ->> n_c: Server Hello
+  n_s ->> n_c: [cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
+  n_c ->> n_o: OCSP request
+  n_o ->> n_c: OCSP response: good
   Note over n_c,n_o: 3. Finished e dados da aplicação
-  n_c ->> n_s:[cifrado] Finished
-  n_c ->> n_s:[cifrado] HTTP/2 GET /
-  n_s ->> n_c:[cifrado] HTTP/2 200 OK
-  n_s ->> n_c:[cifrado] NewSessionTicket
+  n_c ->> n_s: [cifrado] Finished
+  n_c ->> n_s: [cifrado] HTTP/2 GET /
+  n_s ->> n_c: [cifrado] HTTP/2 200 OK
+  n_s ->> n_c: [cifrado] NewSessionTicket
   Note over n_c,n_o: Encerramento
-  n_c ->> n_s:[cifrado] Alert: close_notify
-  n_s ->> n_c:[cifrado] Alert: close_notify
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: [cifrado] Alert: close_notify
+  n_s ->> n_c: [cifrado] Alert: close_notify
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
+  n_c ->> n_s: ACK
 ```
 
 **Mensagens**
@@ -924,20 +924,20 @@ sequenceDiagram
   participant n_c as Navegador<br/>192.168.1.20
   participant n_s as Servidor HTTPS<br/>203.0.113.80:443
   participant n_o as CA (responder OCSP)<br/>ocsp.exampleca.org
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
   Note over n_c,n_o: 1. Handshake TLS: ClientHello
-  n_c ->> n_s:Client Hello
+  n_c ->> n_s: Client Hello
   Note over n_c,n_o: 2. ServerHello e chaves de handshake
-  n_s ->> n_c:Server Hello
-  n_s ->> n_c:[cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
-  n_c ->> n_o:OCSP request
-  n_o ->> n_c:OCSP response: revoked
-  n_c ->> n_s:[cifrado] Alert: certificate_revoked (fatal)
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
-  n_c ->> n_s:ACK
+  n_s ->> n_c: Server Hello
+  n_s ->> n_c: [cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
+  n_c ->> n_o: OCSP request
+  n_o ->> n_c: OCSP response: revoked
+  n_c ->> n_s: [cifrado] Alert: certificate_revoked (fatal)
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
+  n_c ->> n_s: ACK
 ```
 
 **Mensagens**
@@ -976,33 +976,33 @@ sequenceDiagram
   participant n_c as Navegador<br/>192.168.1.20
   participant n_s as Servidor HTTPS<br/>203.0.113.80:443
   Note over n_c,n_s: 1. Primeira requisição em HTTP (porta 80)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
-  n_c ->> n_s:GET / HTTP/1.1
-  n_s ->> n_c:HTTP/1.1 301 Moved Permanently
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
+  n_c ->> n_s: GET / HTTP/1.1
+  n_s ->> n_c: HTTP/1.1 301 Moved Permanently
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
   Note over n_c,n_s: 2. Conexão HTTPS (porta 443)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
   Note over n_c,n_s: 1. Handshake TLS: ClientHello
-  n_c ->> n_s:Client Hello
+  n_c ->> n_s: Client Hello
   Note over n_c,n_s: 2. ServerHello e chaves de handshake
-  n_s ->> n_c:Server Hello
-  n_s ->> n_c:[cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
+  n_s ->> n_c: Server Hello
+  n_s ->> n_c: [cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
   Note over n_c,n_s: 3. Finished e dados da aplicação
-  n_c ->> n_s:[cifrado] Finished
-  n_c ->> n_s:[cifrado] HTTP/2 GET /
-  n_s ->> n_c:[cifrado] HTTP/2 200 OK
-  n_s ->> n_c:[cifrado] NewSessionTicket
+  n_c ->> n_s: [cifrado] Finished
+  n_c ->> n_s: [cifrado] HTTP/2 GET /
+  n_s ->> n_c: [cifrado] HTTP/2 200 OK
+  n_s ->> n_c: [cifrado] NewSessionTicket
   Note over n_c,n_s: Encerramento
-  n_c ->> n_s:[cifrado] Alert: close_notify
-  n_s ->> n_c:[cifrado] Alert: close_notify
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: [cifrado] Alert: close_notify
+  n_s ->> n_c: [cifrado] Alert: close_notify
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
+  n_c ->> n_s: ACK
 ```
 
 **Mensagens**
@@ -1039,25 +1039,25 @@ sequenceDiagram
   participant n_s as Servidor HTTPS<br/>203.0.113.80:443
   Note over n_c,n_s: 1. O navegador aplica o HSTS
   Note over n_c,n_s: 2. Conexão HTTPS (porta 443)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
   Note over n_c,n_s: 1. Handshake TLS: ClientHello
-  n_c ->> n_s:Client Hello
+  n_c ->> n_s: Client Hello
   Note over n_c,n_s: 2. ServerHello e chaves de handshake
-  n_s ->> n_c:Server Hello
-  n_s ->> n_c:[cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
+  n_s ->> n_c: Server Hello
+  n_s ->> n_c: [cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
   Note over n_c,n_s: 3. Finished e dados da aplicação
-  n_c ->> n_s:[cifrado] Finished
-  n_c ->> n_s:[cifrado] HTTP/2 GET /
-  n_s ->> n_c:[cifrado] HTTP/2 200 OK
-  n_s ->> n_c:[cifrado] NewSessionTicket
+  n_c ->> n_s: [cifrado] Finished
+  n_c ->> n_s: [cifrado] HTTP/2 GET /
+  n_s ->> n_c: [cifrado] HTTP/2 200 OK
+  n_s ->> n_c: [cifrado] NewSessionTicket
   Note over n_c,n_s: Encerramento
-  n_c ->> n_s:[cifrado] Alert: close_notify
-  n_s ->> n_c:[cifrado] Alert: close_notify
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: [cifrado] Alert: close_notify
+  n_s ->> n_c: [cifrado] Alert: close_notify
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
+  n_c ->> n_s: ACK
 ```
 
 **Mensagens**
@@ -1092,25 +1092,25 @@ sequenceDiagram
   participant n_s as Servidor HTTPS<br/>203.0.113.80:443
   Note over n_c,n_s: 1. O navegador aplica o HSTS
   Note over n_c,n_s: 2. Conexão HTTPS (porta 443)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
   Note over n_c,n_s: 1. Handshake TLS: ClientHello
-  n_c ->> n_s:Client Hello
+  n_c ->> n_s: Client Hello
   Note over n_c,n_s: 2. ServerHello e chaves de handshake
-  n_s ->> n_c:Server Hello
-  n_s ->> n_c:[cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
+  n_s ->> n_c: Server Hello
+  n_s ->> n_c: [cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
   Note over n_c,n_s: 3. Finished e dados da aplicação
-  n_c ->> n_s:[cifrado] Finished
-  n_c ->> n_s:[cifrado] HTTP/2 GET /
-  n_s ->> n_c:[cifrado] HTTP/2 200 OK
-  n_s ->> n_c:[cifrado] NewSessionTicket
+  n_c ->> n_s: [cifrado] Finished
+  n_c ->> n_s: [cifrado] HTTP/2 GET /
+  n_s ->> n_c: [cifrado] HTTP/2 200 OK
+  n_s ->> n_c: [cifrado] NewSessionTicket
   Note over n_c,n_s: Encerramento
-  n_c ->> n_s:[cifrado] Alert: close_notify
-  n_s ->> n_c:[cifrado] Alert: close_notify
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: [cifrado] Alert: close_notify
+  n_s ->> n_c: [cifrado] Alert: close_notify
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
+  n_c ->> n_s: ACK
 ```
 
 **Mensagens**
@@ -1148,11 +1148,11 @@ sequenceDiagram
   participant n_c as Navegador<br/>192.168.1.20
   participant n_s as Servidor HTTPS<br/>203.0.113.80:443
   Note over n_c,n_s: 1. Requisição HTTP (porta 80)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
-  n_c ->> n_s:GET / HTTP/1.1
-  n_s ->> n_c:HTTP/1.1 200 OK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
+  n_c ->> n_s: GET / HTTP/1.1
+  n_s ->> n_c: HTTP/1.1 200 OK
 ```
 
 **Mensagens**
@@ -1187,11 +1187,11 @@ sequenceDiagram
   participant n_c as Navegador<br/>192.168.1.20
   participant n_s as Servidor HTTPS<br/>203.0.113.80:443
   Note over n_c,n_s: 1. Somente HTTP (porta 80)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
-  n_c ->> n_s:GET / HTTP/1.1
-  n_s ->> n_c:HTTP/1.1 200 OK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
+  n_c ->> n_s: GET / HTTP/1.1
+  n_s ->> n_c: HTTP/1.1 200 OK
 ```
 
 **Mensagens**
@@ -1233,33 +1233,33 @@ sequenceDiagram
   participant n_o as Observador na rede<br/>Wi-Fi público ou provedor
   participant n_s as Servidor<br/>203.0.113.80
   Note over n_c,n_s: A. HTTP (porta 80, sem proteção)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
-  n_c ->> n_s:POST /login
-  n_s ->> n_c:200 OK + Set-Cookie
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
+  n_c ->> n_s: POST /login
+  n_s ->> n_c: 200 OK + Set-Cookie
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
   Note over n_c,n_s: B. HTTPS (porta 443, TLS)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
   Note over n_c,n_s: 1. Handshake TLS: ClientHello
-  n_c ->> n_s:Client Hello
+  n_c ->> n_s: Client Hello
   Note over n_c,n_s: 2. ServerHello e chaves de handshake
-  n_s ->> n_c:Server Hello
-  n_s ->> n_c:[cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
+  n_s ->> n_c: Server Hello
+  n_s ->> n_c: [cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
   Note over n_c,n_s: 3. Finished e dados da aplicação
-  n_c ->> n_s:[cifrado] Finished
-  n_c ->> n_s:[cifrado] HTTP/2 POST /login
-  n_s ->> n_c:[cifrado] HTTP/2 200 OK
-  n_s ->> n_c:[cifrado] NewSessionTicket
+  n_c ->> n_s: [cifrado] Finished
+  n_c ->> n_s: [cifrado] HTTP/2 POST /login
+  n_s ->> n_c: [cifrado] HTTP/2 200 OK
+  n_s ->> n_c: [cifrado] NewSessionTicket
   Note over n_c,n_s: Encerramento
-  n_c ->> n_s:[cifrado] Alert: close_notify
-  n_s ->> n_c:[cifrado] Alert: close_notify
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: [cifrado] Alert: close_notify
+  n_s ->> n_c: [cifrado] Alert: close_notify
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
+  n_c ->> n_s: ACK
 ```
 
 **Mensagens**
@@ -1296,33 +1296,33 @@ sequenceDiagram
   participant n_o as Observador na rede<br/>Wi-Fi público ou provedor
   participant n_s as Servidor<br/>203.0.113.80
   Note over n_c,n_s: A. HTTP (porta 80, sem proteção)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
-  n_c ->> n_s:GET /busca?q=resultado+do+exame
-  n_s ->> n_c:200 OK (resultados)
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
+  n_c ->> n_s: GET /busca?q=resultado+do+exame
+  n_s ->> n_c: 200 OK (resultados)
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
   Note over n_c,n_s: B. HTTPS (porta 443, TLS)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
   Note over n_c,n_s: 1. Handshake TLS: ClientHello
-  n_c ->> n_s:Client Hello
+  n_c ->> n_s: Client Hello
   Note over n_c,n_s: 2. ServerHello e chaves de handshake
-  n_s ->> n_c:Server Hello
-  n_s ->> n_c:[cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
+  n_s ->> n_c: Server Hello
+  n_s ->> n_c: [cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
   Note over n_c,n_s: 3. Finished e dados da aplicação
-  n_c ->> n_s:[cifrado] Finished
-  n_c ->> n_s:[cifrado] HTTP/2 GET /busca?q=resultado+do+exame
-  n_s ->> n_c:[cifrado] HTTP/2 200 OK
-  n_s ->> n_c:[cifrado] NewSessionTicket
+  n_c ->> n_s: [cifrado] Finished
+  n_c ->> n_s: [cifrado] HTTP/2 GET /busca?q=resultado+do+exame
+  n_s ->> n_c: [cifrado] HTTP/2 200 OK
+  n_s ->> n_c: [cifrado] NewSessionTicket
   Note over n_c,n_s: Encerramento
-  n_c ->> n_s:[cifrado] Alert: close_notify
-  n_s ->> n_c:[cifrado] Alert: close_notify
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: [cifrado] Alert: close_notify
+  n_s ->> n_c: [cifrado] Alert: close_notify
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
+  n_c ->> n_s: ACK
 ```
 
 **Mensagens**
@@ -1358,33 +1358,33 @@ sequenceDiagram
   participant n_o as Observador na rede<br/>Wi-Fi público ou provedor
   participant n_s as Servidor<br/>203.0.113.80
   Note over n_c,n_s: A. HTTP (porta 80, sem proteção)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
-  n_c ->> n_s:GET /notas
-  n_s ->> n_c:200 OK (notas)
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
+  n_c ->> n_s: GET /notas
+  n_s ->> n_c: 200 OK (notas)
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
   Note over n_c,n_s: B. HTTPS (porta 443, TLS)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
   Note over n_c,n_s: 1. Handshake TLS: ClientHello
-  n_c ->> n_s:Client Hello
+  n_c ->> n_s: Client Hello
   Note over n_c,n_s: 2. ServerHello e chaves de handshake
-  n_s ->> n_c:Server Hello
-  n_s ->> n_c:[cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
+  n_s ->> n_c: Server Hello
+  n_s ->> n_c: [cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
   Note over n_c,n_s: 3. Finished e dados da aplicação
-  n_c ->> n_s:[cifrado] Finished
-  n_c ->> n_s:[cifrado] HTTP/2 GET /notas
-  n_s ->> n_c:[cifrado] HTTP/2 200 OK
-  n_s ->> n_c:[cifrado] NewSessionTicket
+  n_c ->> n_s: [cifrado] Finished
+  n_c ->> n_s: [cifrado] HTTP/2 GET /notas
+  n_s ->> n_c: [cifrado] HTTP/2 200 OK
+  n_s ->> n_c: [cifrado] NewSessionTicket
   Note over n_c,n_s: Encerramento
-  n_c ->> n_s:[cifrado] Alert: close_notify
-  n_s ->> n_c:[cifrado] Alert: close_notify
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: [cifrado] Alert: close_notify
+  n_s ->> n_c: [cifrado] Alert: close_notify
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
+  n_c ->> n_s: ACK
 ```
 
 **Mensagens**
@@ -1424,30 +1424,30 @@ sequenceDiagram
   participant n_o as Observador na rede<br/>Wi-Fi público ou provedor
   participant n_s as Servidor<br/>203.0.113.80
   Note over n_c,n_s: A. HTTP (porta 80, sem proteção)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
-  n_c ->> n_s:GET /notas
-  n_s ->> n_c:200 OK (notas) (+ conteúdo injetado)
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
+  n_c ->> n_s: GET /notas
+  n_s ->> n_c: 200 OK (notas) (+ conteúdo injetado)
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
   Note over n_c,n_s: B. HTTPS (porta 443, TLS)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
   Note over n_c,n_s: 1. Handshake TLS: ClientHello
-  n_c ->> n_s:Client Hello
+  n_c ->> n_s: Client Hello
   Note over n_c,n_s: 2. ServerHello e chaves de handshake
-  n_s ->> n_c:Server Hello
-  n_s ->> n_c:[cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
+  n_s ->> n_c: Server Hello
+  n_s ->> n_c: [cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
   Note over n_c,n_s: 3. Finished e dados da aplicação
-  n_c ->> n_s:[cifrado] Finished
-  n_c ->> n_s:[cifrado] HTTP/2 GET /notas
-  n_s ->> n_c:[cifrado] HTTP/2 200 OK (alterada no caminho)
-  n_c ->> n_s:[cifrado] Alert: bad_record_mac (fatal)
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: [cifrado] Finished
+  n_c ->> n_s: [cifrado] HTTP/2 GET /notas
+  n_s ->> n_c: [cifrado] HTTP/2 200 OK (alterada no caminho)
+  n_c ->> n_s: [cifrado] Alert: bad_record_mac (fatal)
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
+  n_c ->> n_s: ACK
 ```
 
 **Mensagens**
@@ -1488,35 +1488,35 @@ sequenceDiagram
   participant n_o as Observador na rede<br/>Wi-Fi público ou provedor
   participant n_s as Servidor<br/>203.0.113.80
   Note over n_c,n_s: A. HTTP (porta 80, sem proteção)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
-  n_c ->> n_s:POST /login
-  n_s ->> n_c:200 OK + Set-Cookie
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
+  n_c ->> n_s: POST /login
+  n_s ->> n_c: 200 OK + Set-Cookie
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
   Note over n_c,n_s: B. HTTPS (porta 443, TLS)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
   Note over n_c,n_s: 1. Handshake TLS: ClientHello
-  n_c ->> n_s:Client Hello
+  n_c ->> n_s: Client Hello
   Note over n_c,n_s: 2. ServerHello, certificado e troca de chaves (em claro)
-  n_s ->> n_c:Server Hello
-  n_s ->> n_c:Certificate, Server Key Exchange, Server Hello Done
+  n_s ->> n_c: Server Hello
+  n_s ->> n_c: Certificate, Server Key Exchange, Server Hello Done
   Note over n_c,n_s: 3. Troca de chaves do cliente e Finished
-  n_c ->> n_s:Client Key Exchange
-  n_c ->> n_s:[cifrado] Change Cipher Spec, Finished
-  n_s ->> n_c:[cifrado] New Session Ticket, Change Cipher Spec, Finished
+  n_c ->> n_s: Client Key Exchange
+  n_c ->> n_s: [cifrado] Change Cipher Spec, Finished
+  n_s ->> n_c: [cifrado] New Session Ticket, Change Cipher Spec, Finished
   Note over n_c,n_s: 4. Dados da aplicação
-  n_c ->> n_s:[cifrado] HTTP/2 POST /login
-  n_s ->> n_c:[cifrado] HTTP/2 200 OK
+  n_c ->> n_s: [cifrado] HTTP/2 POST /login
+  n_s ->> n_c: [cifrado] HTTP/2 200 OK
   Note over n_c,n_s: Encerramento
-  n_c ->> n_s:[cifrado] Alert: close_notify
-  n_s ->> n_c:[cifrado] Alert: close_notify
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: [cifrado] Alert: close_notify
+  n_s ->> n_c: [cifrado] Alert: close_notify
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
+  n_c ->> n_s: ACK
 ```
 
 **Mensagens**
@@ -1552,33 +1552,33 @@ sequenceDiagram
   participant n_o as Observador na rede<br/>Wi-Fi público ou provedor
   participant n_s as Servidor<br/>203.0.113.80
   Note over n_c,n_s: A. HTTP (porta 80, sem proteção)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
-  n_c ->> n_s:POST /login
-  n_s ->> n_c:200 OK + Set-Cookie
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
+  n_c ->> n_s: POST /login
+  n_s ->> n_c: 200 OK + Set-Cookie
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
   Note over n_c,n_s: B. HTTPS (porta 443, TLS)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
   Note over n_c,n_s: 1. Handshake TLS: ClientHello
-  n_c ->> n_s:Client Hello
+  n_c ->> n_s: Client Hello
   Note over n_c,n_s: 2. ServerHello e chaves de handshake
-  n_s ->> n_c:Server Hello
-  n_s ->> n_c:[cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
+  n_s ->> n_c: Server Hello
+  n_s ->> n_c: [cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
   Note over n_c,n_s: 3. Finished e dados da aplicação
-  n_c ->> n_s:[cifrado] Finished
-  n_c ->> n_s:[cifrado] HTTP/2 POST /login
-  n_s ->> n_c:[cifrado] HTTP/2 200 OK
-  n_s ->> n_c:[cifrado] NewSessionTicket
+  n_c ->> n_s: [cifrado] Finished
+  n_c ->> n_s: [cifrado] HTTP/2 POST /login
+  n_s ->> n_c: [cifrado] HTTP/2 200 OK
+  n_s ->> n_c: [cifrado] NewSessionTicket
   Note over n_c,n_s: Encerramento
-  n_c ->> n_s:[cifrado] Alert: close_notify
-  n_s ->> n_c:[cifrado] Alert: close_notify
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: [cifrado] Alert: close_notify
+  n_s ->> n_c: [cifrado] Alert: close_notify
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
+  n_c ->> n_s: ACK
 ```
 
 **Mensagens**

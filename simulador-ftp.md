@@ -113,37 +113,37 @@ sequenceDiagram
   participant n_f as Firewall / NAT<br/>do cliente (198.51.100.7)
   participant n_s as Servidor<br/>203.0.113.21:21
   Note over n_c,n_s: 1. Conexão de controle (TCP 21)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
   Note over n_c,n_s: Saudação e login
-  n_s ->> n_c:220 FTP server ready
-  n_c ->> n_s:USER aluno
-  n_s ->> n_c:331 Password required
-  n_c ->> n_s:PASS S3nh@123
-  n_s ->> n_c:230 User aluno logged in
-  n_c ->> n_s:TYPE I
-  n_s ->> n_c:200 Type set to I
+  n_s ->> n_c: 220 FTP server ready
+  n_c ->> n_s: USER aluno
+  n_s ->> n_c: 331 Password required
+  n_c ->> n_s: PASS S3nh@123
+  n_s ->> n_c: 230 User aluno logged in
+  n_c ->> n_s: TYPE I
+  n_s ->> n_c: 200 Type set to I
   Note over n_c,n_s: 3. Canal de dados (modo passivo: o cliente conecta ao servidor)
-  n_c ->> n_s:PASV
-  n_s ->> n_c:227 Entering Passive Mode (203,0,113,21,195,80)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
-  n_c ->> n_s:RETR relatorio.pdf
-  n_s ->> n_c:150 Opening BINARY mode data connection
+  n_c ->> n_s: PASV
+  n_s ->> n_c: 227 Entering Passive Mode (203,0,113,21,195,80)
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
+  n_c ->> n_s: RETR relatorio.pdf
+  n_s ->> n_c: 150 Opening BINARY mode data connection
   Note over n_c,n_s: 4. Transferência pelo canal de dados
-  n_s ->> n_c:Dados do arquivo (1/3)
-  n_s ->> n_c:Dados do arquivo (2/3)
-  n_s ->> n_c:Dados do arquivo (3/3)
-  n_s ->> n_c:FIN, ACK
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:226 Transfer complete
+  n_s ->> n_c: Dados do arquivo (1/3)
+  n_s ->> n_c: Dados do arquivo (2/3)
+  n_s ->> n_c: Dados do arquivo (3/3)
+  n_s ->> n_c: FIN, ACK
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: 226 Transfer complete
   Note over n_c,n_s: 5. Encerramento
-  n_c ->> n_s:QUIT
-  n_s ->> n_c:221 Goodbye
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s: QUIT
+  n_s ->> n_c: 221 Goodbye
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
 ```
 
 **Mensagens**
@@ -180,37 +180,37 @@ sequenceDiagram
   participant n_f as Firewall / NAT<br/>do cliente (198.51.100.7)
   participant n_s as Servidor<br/>203.0.113.21:21
   Note over n_c,n_s: 1. Conexão de controle (TCP 21)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
   Note over n_c,n_s: Saudação e login
-  n_s ->> n_c:220 FTP server ready
-  n_c ->> n_s:USER aluno
-  n_s ->> n_c:331 Password required
-  n_c ->> n_s:PASS S3nh@123
-  n_s ->> n_c:230 User aluno logged in
-  n_c ->> n_s:TYPE I
-  n_s ->> n_c:200 Type set to I
+  n_s ->> n_c: 220 FTP server ready
+  n_c ->> n_s: USER aluno
+  n_s ->> n_c: 331 Password required
+  n_c ->> n_s: PASS S3nh@123
+  n_s ->> n_c: 230 User aluno logged in
+  n_c ->> n_s: TYPE I
+  n_s ->> n_c: 200 Type set to I
   Note over n_c,n_s: 3. Canal de dados (modo ativo: o servidor conecta ao cliente)
-  n_c ->> n_s:PORT 192,168,1,20,195,81
-  n_s ->> n_c:200 PORT command successful
-  n_c ->> n_s:RETR relatorio.pdf
-  n_s ->> n_c:150 Opening BINARY mode data connection
-  n_s ->> n_c:SYN
-  n_c ->> n_s:SYN, ACK
-  n_s ->> n_c:ACK
+  n_c ->> n_s: PORT 192,168,1,20,195,81
+  n_s ->> n_c: 200 PORT command successful
+  n_c ->> n_s: RETR relatorio.pdf
+  n_s ->> n_c: 150 Opening BINARY mode data connection
+  n_s ->> n_c: SYN
+  n_c ->> n_s: SYN, ACK
+  n_s ->> n_c: ACK
   Note over n_c,n_s: 4. Transferência pelo canal de dados
-  n_s ->> n_c:Dados do arquivo (1/3)
-  n_s ->> n_c:Dados do arquivo (2/3)
-  n_s ->> n_c:Dados do arquivo (3/3)
-  n_s ->> n_c:FIN, ACK
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:226 Transfer complete
+  n_s ->> n_c: Dados do arquivo (1/3)
+  n_s ->> n_c: Dados do arquivo (2/3)
+  n_s ->> n_c: Dados do arquivo (3/3)
+  n_s ->> n_c: FIN, ACK
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: 226 Transfer complete
   Note over n_c,n_s: 5. Encerramento
-  n_c ->> n_s:QUIT
-  n_s ->> n_c:221 Goodbye
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s: QUIT
+  n_s ->> n_c: 221 Goodbye
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
 ```
 
 **Mensagens**
@@ -247,30 +247,30 @@ sequenceDiagram
   participant n_f as Firewall / NAT<br/>do cliente (198.51.100.7)
   participant n_s as Servidor<br/>203.0.113.21:21
   Note over n_c,n_s: 1. Conexão de controle (TCP 21)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
   Note over n_c,n_s: Saudação e login
-  n_s ->> n_c:220 FTP server ready
-  n_c ->> n_s:USER aluno
-  n_s ->> n_c:331 Password required
-  n_c ->> n_s:PASS S3nh@123
-  n_s ->> n_c:230 User aluno logged in
-  n_c ->> n_s:TYPE I
-  n_s ->> n_c:200 Type set to I
+  n_s ->> n_c: 220 FTP server ready
+  n_c ->> n_s: USER aluno
+  n_s ->> n_c: 331 Password required
+  n_c ->> n_s: PASS S3nh@123
+  n_s ->> n_c: 230 User aluno logged in
+  n_c ->> n_s: TYPE I
+  n_s ->> n_c: 200 Type set to I
   Note over n_c,n_s: 3. Canal de dados (modo ativo: o servidor conecta ao cliente)
-  n_c ->> n_s:PORT 192,168,1,20,195,81
-  n_s ->> n_c:200 PORT command successful
-  n_c ->> n_s:RETR relatorio.pdf
-  n_s ->> n_c:150 Opening BINARY mode data connection
-  n_s -x n_c:SYN (sem resposta)
-  n_s -x n_c:SYN (retransmissão)
-  n_s ->> n_c:425 Can't build data connection: Connection timed out
+  n_c ->> n_s: PORT 192,168,1,20,195,81
+  n_s ->> n_c: 200 PORT command successful
+  n_c ->> n_s: RETR relatorio.pdf
+  n_s ->> n_c: 150 Opening BINARY mode data connection
+  n_s -x n_c: SYN (sem resposta)
+  n_s -x n_c: SYN (retransmissão)
+  n_s ->> n_c: 425 Can't build data connection: Connection timed out
   Note over n_c,n_s: Encerramento
-  n_c ->> n_s:QUIT
-  n_s ->> n_c:221 Goodbye
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s: QUIT
+  n_s ->> n_c: 221 Goodbye
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
 ```
 
 **Mensagens**
@@ -307,37 +307,37 @@ sequenceDiagram
   participant n_f as Firewall / NAT<br/>do cliente (198.51.100.7)
   participant n_s as Servidor<br/>203.0.113.21:21
   Note over n_c,n_s: 1. Conexão de controle (TCP 21)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
   Note over n_c,n_s: Saudação e login
-  n_s ->> n_c:220 FTP server ready
-  n_c ->> n_s:USER aluno
-  n_s ->> n_c:331 Password required
-  n_c ->> n_s:PASS S3nh@123
-  n_s ->> n_c:230 User aluno logged in
-  n_c ->> n_s:TYPE I
-  n_s ->> n_c:200 Type set to I
+  n_s ->> n_c: 220 FTP server ready
+  n_c ->> n_s: USER aluno
+  n_s ->> n_c: 331 Password required
+  n_c ->> n_s: PASS S3nh@123
+  n_s ->> n_c: 230 User aluno logged in
+  n_c ->> n_s: TYPE I
+  n_s ->> n_c: 200 Type set to I
   Note over n_c,n_s: 3. Canal de dados (modo ativo: o servidor conecta ao cliente)
-  n_c ->> n_s:PORT 192,168,1,20,195,81
-  n_s ->> n_c:200 PORT command successful
-  n_c ->> n_s:RETR relatorio.pdf
-  n_s ->> n_c:150 Opening BINARY mode data connection
-  n_s ->> n_c:SYN
-  n_c ->> n_s:SYN, ACK
-  n_s ->> n_c:ACK
+  n_c ->> n_s: PORT 192,168,1,20,195,81
+  n_s ->> n_c: 200 PORT command successful
+  n_c ->> n_s: RETR relatorio.pdf
+  n_s ->> n_c: 150 Opening BINARY mode data connection
+  n_s ->> n_c: SYN
+  n_c ->> n_s: SYN, ACK
+  n_s ->> n_c: ACK
   Note over n_c,n_s: 4. Transferência pelo canal de dados
-  n_s ->> n_c:Dados do arquivo (1/3)
-  n_s ->> n_c:Dados do arquivo (2/3)
-  n_s ->> n_c:Dados do arquivo (3/3)
-  n_s ->> n_c:FIN, ACK
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:226 Transfer complete
+  n_s ->> n_c: Dados do arquivo (1/3)
+  n_s ->> n_c: Dados do arquivo (2/3)
+  n_s ->> n_c: Dados do arquivo (3/3)
+  n_s ->> n_c: FIN, ACK
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: 226 Transfer complete
   Note over n_c,n_s: 5. Encerramento
-  n_c ->> n_s:QUIT
-  n_s ->> n_c:221 Goodbye
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s: QUIT
+  n_s ->> n_c: 221 Goodbye
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
 ```
 
 **Mensagens**
@@ -373,28 +373,28 @@ sequenceDiagram
   participant n_f as Firewall / NAT<br/>do cliente (198.51.100.7)
   participant n_s as Servidor<br/>203.0.113.21:21
   Note over n_c,n_s: 1. Conexão de controle (TCP 21)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
   Note over n_c,n_s: Saudação e login
-  n_s ->> n_c:220 FTP server ready
-  n_c ->> n_s:USER aluno
-  n_s ->> n_c:331 Password required
-  n_c ->> n_s:PASS S3nh@123
-  n_s ->> n_c:230 User aluno logged in
-  n_c ->> n_s:TYPE I
-  n_s ->> n_c:200 Type set to I
+  n_s ->> n_c: 220 FTP server ready
+  n_c ->> n_s: USER aluno
+  n_s ->> n_c: 331 Password required
+  n_c ->> n_s: PASS S3nh@123
+  n_s ->> n_c: 230 User aluno logged in
+  n_c ->> n_s: TYPE I
+  n_s ->> n_c: 200 Type set to I
   Note over n_c,n_s: 3. Canal de dados (modo passivo: o cliente conecta ao servidor)
-  n_c ->> n_s:PASV
-  n_s ->> n_c:227 Entering Passive Mode (203,0,113,21,195,80)
-  n_c -x n_s:SYN (sem resposta)
-  n_c -x n_s:SYN (retransmissão)
-  n_c ->> n_s:RETR relatorio.pdf
+  n_c ->> n_s: PASV
+  n_s ->> n_c: 227 Entering Passive Mode (203,0,113,21,195,80)
+  n_c -x n_s: SYN (sem resposta)
+  n_c -x n_s: SYN (retransmissão)
+  n_c ->> n_s: RETR relatorio.pdf
   Note over n_c,n_s: Encerramento
-  n_c ->> n_s:QUIT
-  n_s ->> n_c:221 Goodbye
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s: QUIT
+  n_s ->> n_c: 221 Goodbye
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
 ```
 
 **Mensagens**
@@ -433,35 +433,35 @@ sequenceDiagram
   participant n_f as Firewall / NAT<br/>do cliente (198.51.100.7)
   participant n_s as Servidor<br/>203.0.113.21:21
   Note over n_c,n_s: 1. Conexão de controle (TCP 21)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
   Note over n_c,n_s: Saudação e login
-  n_s ->> n_c:220 FTP server ready
-  n_c ->> n_s:USER aluno
-  n_s ->> n_c:331 Password required
-  n_c ->> n_s:PASS S3nh@123
-  n_s ->> n_c:230 User aluno logged in
-  n_c ->> n_s:TYPE I
-  n_s ->> n_c:200 Type set to I
+  n_s ->> n_c: 220 FTP server ready
+  n_c ->> n_s: USER aluno
+  n_s ->> n_c: 331 Password required
+  n_c ->> n_s: PASS S3nh@123
+  n_s ->> n_c: 230 User aluno logged in
+  n_c ->> n_s: TYPE I
+  n_s ->> n_c: 200 Type set to I
   Note over n_c,n_s: 3. Canal de dados (modo passivo: o cliente conecta ao servidor)
-  n_c ->> n_s:PASV
-  n_s ->> n_c:227 Entering Passive Mode (203,0,113,21,195,80)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
-  n_c ->> n_s:LIST
-  n_s ->> n_c:150 Opening BINARY mode data connection
+  n_c ->> n_s: PASV
+  n_s ->> n_c: 227 Entering Passive Mode (203,0,113,21,195,80)
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
+  n_c ->> n_s: LIST
+  n_s ->> n_c: 150 Opening BINARY mode data connection
   Note over n_c,n_s: 4. Transferência pelo canal de dados
-  n_s ->> n_c:Listagem do diretório
-  n_s ->> n_c:FIN, ACK
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:226 Transfer complete
+  n_s ->> n_c: Listagem do diretório
+  n_s ->> n_c: FIN, ACK
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: 226 Transfer complete
   Note over n_c,n_s: 5. Encerramento
-  n_c ->> n_s:QUIT
-  n_s ->> n_c:221 Goodbye
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s: QUIT
+  n_s ->> n_c: 221 Goodbye
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
 ```
 
 **Mensagens**
@@ -498,37 +498,37 @@ sequenceDiagram
   participant n_f as Firewall / NAT<br/>do cliente (198.51.100.7)
   participant n_s as Servidor<br/>203.0.113.21:21
   Note over n_c,n_s: 1. Conexão de controle (TCP 21)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
   Note over n_c,n_s: Saudação e login
-  n_s ->> n_c:220 FTP server ready
-  n_c ->> n_s:USER aluno
-  n_s ->> n_c:331 Password required
-  n_c ->> n_s:PASS S3nh@123
-  n_s ->> n_c:230 User aluno logged in
-  n_c ->> n_s:TYPE I
-  n_s ->> n_c:200 Type set to I
+  n_s ->> n_c: 220 FTP server ready
+  n_c ->> n_s: USER aluno
+  n_s ->> n_c: 331 Password required
+  n_c ->> n_s: PASS S3nh@123
+  n_s ->> n_c: 230 User aluno logged in
+  n_c ->> n_s: TYPE I
+  n_s ->> n_c: 200 Type set to I
   Note over n_c,n_s: 3. Canal de dados (modo passivo: o cliente conecta ao servidor)
-  n_c ->> n_s:PASV
-  n_s ->> n_c:227 Entering Passive Mode (203,0,113,21,195,80)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
-  n_c ->> n_s:STOR relatorio.pdf
-  n_s ->> n_c:150 Opening BINARY mode data connection
+  n_c ->> n_s: PASV
+  n_s ->> n_c: 227 Entering Passive Mode (203,0,113,21,195,80)
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
+  n_c ->> n_s: STOR relatorio.pdf
+  n_s ->> n_c: 150 Opening BINARY mode data connection
   Note over n_c,n_s: 4. Transferência pelo canal de dados
-  n_c ->> n_s:Dados do arquivo (1/3)
-  n_c ->> n_s:Dados do arquivo (2/3)
-  n_c ->> n_s:Dados do arquivo (3/3)
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
-  n_s ->> n_c:226 Transfer complete
+  n_c ->> n_s: Dados do arquivo (1/3)
+  n_c ->> n_s: Dados do arquivo (2/3)
+  n_c ->> n_s: Dados do arquivo (3/3)
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
+  n_s ->> n_c: 226 Transfer complete
   Note over n_c,n_s: 5. Encerramento
-  n_c ->> n_s:QUIT
-  n_s ->> n_c:221 Goodbye
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s: QUIT
+  n_s ->> n_c: 221 Goodbye
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
 ```
 
 **Mensagens**
@@ -564,19 +564,19 @@ sequenceDiagram
   participant n_f as Firewall / NAT<br/>do cliente (198.51.100.7)
   participant n_s as Servidor<br/>203.0.113.21:21
   Note over n_c,n_s: 1. Conexão de controle (TCP 21)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
   Note over n_c,n_s: Saudação e login
-  n_s ->> n_c:220 FTP server ready
-  n_c ->> n_s:USER aluno
-  n_s ->> n_c:331 Password required
-  n_c ->> n_s:PASS senha-errada
-  n_s ->> n_c:530 Login incorrect
-  n_c ->> n_s:QUIT
-  n_s ->> n_c:221 Goodbye
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
+  n_s ->> n_c: 220 FTP server ready
+  n_c ->> n_s: USER aluno
+  n_s ->> n_c: 331 Password required
+  n_c ->> n_s: PASS senha-errada
+  n_s ->> n_c: 530 Login incorrect
+  n_c ->> n_s: QUIT
+  n_s ->> n_c: 221 Goodbye
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
 ```
 
 **Mensagens**
@@ -611,37 +611,37 @@ sequenceDiagram
   participant n_f as Firewall / NAT<br/>do cliente (198.51.100.7)
   participant n_s as Servidor<br/>203.0.113.21:21
   Note over n_c,n_s: 1. Conexão de controle (TCP 21)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
   Note over n_c,n_s: Saudação e login
-  n_s ->> n_c:220 FTP server ready
-  n_c ->> n_s:USER anonymous
-  n_s ->> n_c:331 Password required
-  n_c ->> n_s:PASS aluno@exemplo.org
-  n_s ->> n_c:230 Anonymous access granted
-  n_c ->> n_s:TYPE I
-  n_s ->> n_c:200 Type set to I
+  n_s ->> n_c: 220 FTP server ready
+  n_c ->> n_s: USER anonymous
+  n_s ->> n_c: 331 Password required
+  n_c ->> n_s: PASS aluno@exemplo.org
+  n_s ->> n_c: 230 Anonymous access granted
+  n_c ->> n_s: TYPE I
+  n_s ->> n_c: 200 Type set to I
   Note over n_c,n_s: 3. Canal de dados (modo passivo: o cliente conecta ao servidor)
-  n_c ->> n_s:PASV
-  n_s ->> n_c:227 Entering Passive Mode (203,0,113,21,195,80)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
-  n_c ->> n_s:RETR relatorio.pdf
-  n_s ->> n_c:150 Opening BINARY mode data connection
+  n_c ->> n_s: PASV
+  n_s ->> n_c: 227 Entering Passive Mode (203,0,113,21,195,80)
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
+  n_c ->> n_s: RETR relatorio.pdf
+  n_s ->> n_c: 150 Opening BINARY mode data connection
   Note over n_c,n_s: 4. Transferência pelo canal de dados
-  n_s ->> n_c:Dados do arquivo (1/3)
-  n_s ->> n_c:Dados do arquivo (2/3)
-  n_s ->> n_c:Dados do arquivo (3/3)
-  n_s ->> n_c:FIN, ACK
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:226 Transfer complete
+  n_s ->> n_c: Dados do arquivo (1/3)
+  n_s ->> n_c: Dados do arquivo (2/3)
+  n_s ->> n_c: Dados do arquivo (3/3)
+  n_s ->> n_c: FIN, ACK
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: 226 Transfer complete
   Note over n_c,n_s: 5. Encerramento
-  n_c ->> n_s:QUIT
-  n_s ->> n_c:221 Goodbye
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s: QUIT
+  n_s ->> n_c: 221 Goodbye
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
 ```
 
 **Mensagens**
@@ -683,51 +683,51 @@ sequenceDiagram
   participant n_f as Firewall / NAT<br/>do cliente (198.51.100.7)
   participant n_s as Servidor<br/>203.0.113.21:21
   Note over n_c,n_s: 1. Conexão de controle (TCP 21)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
   Note over n_c,n_s: Saudação e login
-  n_s ->> n_c:220 FTP server ready
-  n_c ->> n_s:AUTH TLS
-  n_s ->> n_c:234 AUTH TLS successful
+  n_s ->> n_c: 220 FTP server ready
+  n_c ->> n_s: AUTH TLS
+  n_s ->> n_c: 234 AUTH TLS successful
   Note over n_c,n_s: TLS no canal de controle (FTPS explícito)
-  n_c ->> n_s:Client Hello
-  n_s ->> n_c:Server Hello
-  n_s ->> n_c:[cifrado] Certificate, Finished
-  n_c ->> n_s:[cifrado] Finished
-  n_c ->> n_s:[cifrado] USER aluno
-  n_s ->> n_c:[cifrado] 331 Password required
-  n_c ->> n_s:[cifrado] PASS S3nh@123
-  n_s ->> n_c:[cifrado] 230 User aluno logged in
-  n_c ->> n_s:[cifrado] PBSZ 0
-  n_s ->> n_c:[cifrado] 200 PBSZ=0
-  n_c ->> n_s:[cifrado] PROT P
-  n_s ->> n_c:[cifrado] 200 Protection level set to P
-  n_c ->> n_s:[cifrado] TYPE I
-  n_s ->> n_c:[cifrado] 200 Type set to I
+  n_c ->> n_s: Client Hello
+  n_s ->> n_c: Server Hello
+  n_s ->> n_c: [cifrado] Certificate, Finished
+  n_c ->> n_s: [cifrado] Finished
+  n_c ->> n_s: [cifrado] USER aluno
+  n_s ->> n_c: [cifrado] 331 Password required
+  n_c ->> n_s: [cifrado] PASS S3nh@123
+  n_s ->> n_c: [cifrado] 230 User aluno logged in
+  n_c ->> n_s: [cifrado] PBSZ 0
+  n_s ->> n_c: [cifrado] 200 PBSZ=0
+  n_c ->> n_s: [cifrado] PROT P
+  n_s ->> n_c: [cifrado] 200 Protection level set to P
+  n_c ->> n_s: [cifrado] TYPE I
+  n_s ->> n_c: [cifrado] 200 Type set to I
   Note over n_c,n_s: 3. Canal de dados (modo passivo: o cliente conecta ao servidor)
-  n_c ->> n_s:[cifrado] PASV
-  n_s ->> n_c:[cifrado] 227 Entering Passive Mode (203,0,113,21,195,80)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
-  n_c ->> n_s:[cifrado] RETR relatorio.pdf
-  n_s ->> n_c:[cifrado] 150 Opening BINARY mode data connection
-  n_c ->> n_s:Client Hello (retoma a sessão)
-  n_s ->> n_c:[cifrado] Server Hello, Finished
-  n_c ->> n_s:[cifrado] Finished
+  n_c ->> n_s: [cifrado] PASV
+  n_s ->> n_c: [cifrado] 227 Entering Passive Mode (203,0,113,21,195,80)
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
+  n_c ->> n_s: [cifrado] RETR relatorio.pdf
+  n_s ->> n_c: [cifrado] 150 Opening BINARY mode data connection
+  n_c ->> n_s: Client Hello (retoma a sessão)
+  n_s ->> n_c: [cifrado] Server Hello, Finished
+  n_c ->> n_s: [cifrado] Finished
   Note over n_c,n_s: 4. Transferência pelo canal de dados
-  n_s ->> n_c:[cifrado] Dados do arquivo (1/3)
-  n_s ->> n_c:[cifrado] Dados do arquivo (2/3)
-  n_s ->> n_c:[cifrado] Dados do arquivo (3/3)
-  n_s ->> n_c:FIN, ACK
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:[cifrado] 226 Transfer complete
+  n_s ->> n_c: [cifrado] Dados do arquivo (1/3)
+  n_s ->> n_c: [cifrado] Dados do arquivo (2/3)
+  n_s ->> n_c: [cifrado] Dados do arquivo (3/3)
+  n_s ->> n_c: FIN, ACK
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: [cifrado] 226 Transfer complete
   Note over n_c,n_s: 5. Encerramento
-  n_c ->> n_s:[cifrado] QUIT
-  n_s ->> n_c:[cifrado] 221 Goodbye
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s: [cifrado] QUIT
+  n_s ->> n_c: [cifrado] 221 Goodbye
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
 ```
 
 **Mensagens**
@@ -763,49 +763,49 @@ sequenceDiagram
   participant n_f as Firewall / NAT<br/>do cliente (198.51.100.7)
   participant n_s as Servidor<br/>203.0.113.21:990
   Note over n_c,n_s: 1. Conexão de controle (TCP 990)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
   Note over n_c,n_s: 2. TLS desde o primeiro byte (FTPS implícito)
-  n_c ->> n_s:Client Hello
-  n_s ->> n_c:Server Hello
-  n_s ->> n_c:[cifrado] Certificate, Finished
-  n_c ->> n_s:[cifrado] Finished
+  n_c ->> n_s: Client Hello
+  n_s ->> n_c: Server Hello
+  n_s ->> n_c: [cifrado] Certificate, Finished
+  n_c ->> n_s: [cifrado] Finished
   Note over n_c,n_s: Saudação e login
-  n_s ->> n_c:[cifrado] 220 FTP server ready
-  n_c ->> n_s:[cifrado] USER aluno
-  n_s ->> n_c:[cifrado] 331 Password required
-  n_c ->> n_s:[cifrado] PASS S3nh@123
-  n_s ->> n_c:[cifrado] 230 User aluno logged in
-  n_c ->> n_s:[cifrado] PBSZ 0
-  n_s ->> n_c:[cifrado] 200 PBSZ=0
-  n_c ->> n_s:[cifrado] PROT P
-  n_s ->> n_c:[cifrado] 200 Protection level set to P
-  n_c ->> n_s:[cifrado] TYPE I
-  n_s ->> n_c:[cifrado] 200 Type set to I
+  n_s ->> n_c: [cifrado] 220 FTP server ready
+  n_c ->> n_s: [cifrado] USER aluno
+  n_s ->> n_c: [cifrado] 331 Password required
+  n_c ->> n_s: [cifrado] PASS S3nh@123
+  n_s ->> n_c: [cifrado] 230 User aluno logged in
+  n_c ->> n_s: [cifrado] PBSZ 0
+  n_s ->> n_c: [cifrado] 200 PBSZ=0
+  n_c ->> n_s: [cifrado] PROT P
+  n_s ->> n_c: [cifrado] 200 Protection level set to P
+  n_c ->> n_s: [cifrado] TYPE I
+  n_s ->> n_c: [cifrado] 200 Type set to I
   Note over n_c,n_s: 3. Canal de dados (modo passivo: o cliente conecta ao servidor)
-  n_c ->> n_s:[cifrado] PASV
-  n_s ->> n_c:[cifrado] 227 Entering Passive Mode (203,0,113,21,195,80)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
-  n_c ->> n_s:[cifrado] RETR relatorio.pdf
-  n_s ->> n_c:[cifrado] 150 Opening BINARY mode data connection
-  n_c ->> n_s:Client Hello (retoma a sessão)
-  n_s ->> n_c:[cifrado] Server Hello, Finished
-  n_c ->> n_s:[cifrado] Finished
+  n_c ->> n_s: [cifrado] PASV
+  n_s ->> n_c: [cifrado] 227 Entering Passive Mode (203,0,113,21,195,80)
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
+  n_c ->> n_s: [cifrado] RETR relatorio.pdf
+  n_s ->> n_c: [cifrado] 150 Opening BINARY mode data connection
+  n_c ->> n_s: Client Hello (retoma a sessão)
+  n_s ->> n_c: [cifrado] Server Hello, Finished
+  n_c ->> n_s: [cifrado] Finished
   Note over n_c,n_s: 4. Transferência pelo canal de dados
-  n_s ->> n_c:[cifrado] Dados do arquivo (1/3)
-  n_s ->> n_c:[cifrado] Dados do arquivo (2/3)
-  n_s ->> n_c:[cifrado] Dados do arquivo (3/3)
-  n_s ->> n_c:FIN, ACK
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:[cifrado] 226 Transfer complete
+  n_s ->> n_c: [cifrado] Dados do arquivo (1/3)
+  n_s ->> n_c: [cifrado] Dados do arquivo (2/3)
+  n_s ->> n_c: [cifrado] Dados do arquivo (3/3)
+  n_s ->> n_c: FIN, ACK
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: [cifrado] 226 Transfer complete
   Note over n_c,n_s: 5. Encerramento
-  n_c ->> n_s:[cifrado] QUIT
-  n_s ->> n_c:[cifrado] 221 Goodbye
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s: [cifrado] QUIT
+  n_s ->> n_c: [cifrado] 221 Goodbye
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
 ```
 
 **Mensagens**
@@ -840,48 +840,48 @@ sequenceDiagram
   participant n_f as Firewall / NAT<br/>do cliente (198.51.100.7)
   participant n_s as Servidor<br/>203.0.113.21:21
   Note over n_c,n_s: 1. Conexão de controle (TCP 21)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
   Note over n_c,n_s: Saudação e login
-  n_s ->> n_c:220 FTP server ready
-  n_c ->> n_s:AUTH TLS
-  n_s ->> n_c:234 AUTH TLS successful
+  n_s ->> n_c: 220 FTP server ready
+  n_c ->> n_s: AUTH TLS
+  n_s ->> n_c: 234 AUTH TLS successful
   Note over n_c,n_s: TLS no canal de controle (FTPS explícito)
-  n_c ->> n_s:Client Hello
-  n_s ->> n_c:Server Hello
-  n_s ->> n_c:[cifrado] Certificate, Finished
-  n_c ->> n_s:[cifrado] Finished
-  n_c ->> n_s:[cifrado] USER aluno
-  n_s ->> n_c:[cifrado] 331 Password required
-  n_c ->> n_s:[cifrado] PASS S3nh@123
-  n_s ->> n_c:[cifrado] 230 User aluno logged in
-  n_c ->> n_s:[cifrado] PBSZ 0
-  n_s ->> n_c:[cifrado] 200 PBSZ=0
-  n_c ->> n_s:[cifrado] PROT C
-  n_s ->> n_c:[cifrado] 200 Protection level set to C
-  n_c ->> n_s:[cifrado] TYPE I
-  n_s ->> n_c:[cifrado] 200 Type set to I
+  n_c ->> n_s: Client Hello
+  n_s ->> n_c: Server Hello
+  n_s ->> n_c: [cifrado] Certificate, Finished
+  n_c ->> n_s: [cifrado] Finished
+  n_c ->> n_s: [cifrado] USER aluno
+  n_s ->> n_c: [cifrado] 331 Password required
+  n_c ->> n_s: [cifrado] PASS S3nh@123
+  n_s ->> n_c: [cifrado] 230 User aluno logged in
+  n_c ->> n_s: [cifrado] PBSZ 0
+  n_s ->> n_c: [cifrado] 200 PBSZ=0
+  n_c ->> n_s: [cifrado] PROT C
+  n_s ->> n_c: [cifrado] 200 Protection level set to C
+  n_c ->> n_s: [cifrado] TYPE I
+  n_s ->> n_c: [cifrado] 200 Type set to I
   Note over n_c,n_s: 3. Canal de dados (modo passivo: o cliente conecta ao servidor)
-  n_c ->> n_s:[cifrado] PASV
-  n_s ->> n_c:[cifrado] 227 Entering Passive Mode (203,0,113,21,195,80)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
-  n_c ->> n_s:[cifrado] RETR relatorio.pdf
-  n_s ->> n_c:[cifrado] 150 Opening BINARY mode data connection
+  n_c ->> n_s: [cifrado] PASV
+  n_s ->> n_c: [cifrado] 227 Entering Passive Mode (203,0,113,21,195,80)
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
+  n_c ->> n_s: [cifrado] RETR relatorio.pdf
+  n_s ->> n_c: [cifrado] 150 Opening BINARY mode data connection
   Note over n_c,n_s: 4. Transferência pelo canal de dados
-  n_s ->> n_c:Dados do arquivo (1/3)
-  n_s ->> n_c:Dados do arquivo (2/3)
-  n_s ->> n_c:Dados do arquivo (3/3)
-  n_s ->> n_c:FIN, ACK
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:[cifrado] 226 Transfer complete
+  n_s ->> n_c: Dados do arquivo (1/3)
+  n_s ->> n_c: Dados do arquivo (2/3)
+  n_s ->> n_c: Dados do arquivo (3/3)
+  n_s ->> n_c: FIN, ACK
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: [cifrado] 226 Transfer complete
   Note over n_c,n_s: 5. Encerramento
-  n_c ->> n_s:[cifrado] QUIT
-  n_s ->> n_c:[cifrado] 221 Goodbye
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s: [cifrado] QUIT
+  n_s ->> n_c: [cifrado] 221 Goodbye
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
 ```
 
 **Mensagens**
@@ -916,41 +916,41 @@ sequenceDiagram
   participant n_f as Firewall / NAT<br/>do cliente (198.51.100.7)
   participant n_s as Servidor<br/>203.0.113.21:21
   Note over n_c,n_s: 1. Conexão de controle (TCP 21)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
   Note over n_c,n_s: Saudação e login
-  n_s ->> n_c:220 FTP server ready
-  n_c ->> n_s:AUTH TLS
-  n_s ->> n_c:234 AUTH TLS successful
+  n_s ->> n_c: 220 FTP server ready
+  n_c ->> n_s: AUTH TLS
+  n_s ->> n_c: 234 AUTH TLS successful
   Note over n_c,n_s: TLS no canal de controle (FTPS explícito)
-  n_c ->> n_s:Client Hello
-  n_s ->> n_c:Server Hello
-  n_s ->> n_c:[cifrado] Certificate, Finished
-  n_c ->> n_s:[cifrado] Finished
-  n_c ->> n_s:[cifrado] USER aluno
-  n_s ->> n_c:[cifrado] 331 Password required
-  n_c ->> n_s:[cifrado] PASS S3nh@123
-  n_s ->> n_c:[cifrado] 230 User aluno logged in
-  n_c ->> n_s:[cifrado] PBSZ 0
-  n_s ->> n_c:[cifrado] 200 PBSZ=0
-  n_c ->> n_s:[cifrado] PROT P
-  n_s ->> n_c:[cifrado] 200 Protection level set to P
-  n_c ->> n_s:[cifrado] TYPE I
-  n_s ->> n_c:[cifrado] 200 Type set to I
+  n_c ->> n_s: Client Hello
+  n_s ->> n_c: Server Hello
+  n_s ->> n_c: [cifrado] Certificate, Finished
+  n_c ->> n_s: [cifrado] Finished
+  n_c ->> n_s: [cifrado] USER aluno
+  n_s ->> n_c: [cifrado] 331 Password required
+  n_c ->> n_s: [cifrado] PASS S3nh@123
+  n_s ->> n_c: [cifrado] 230 User aluno logged in
+  n_c ->> n_s: [cifrado] PBSZ 0
+  n_s ->> n_c: [cifrado] 200 PBSZ=0
+  n_c ->> n_s: [cifrado] PROT P
+  n_s ->> n_c: [cifrado] 200 Protection level set to P
+  n_c ->> n_s: [cifrado] TYPE I
+  n_s ->> n_c: [cifrado] 200 Type set to I
   Note over n_c,n_s: 3. Canal de dados (modo ativo: o servidor conecta ao cliente)
-  n_c ->> n_s:[cifrado] PORT 192,168,1,20,195,81
-  n_s ->> n_c:[cifrado] 200 PORT command successful
-  n_c ->> n_s:[cifrado] RETR relatorio.pdf
-  n_s ->> n_c:[cifrado] 150 Opening BINARY mode data connection
-  n_s -x n_c:SYN (sem resposta)
-  n_s -x n_c:SYN (retransmissão)
-  n_s ->> n_c:[cifrado] 425 Can't build data connection: Connection timed out
+  n_c ->> n_s: [cifrado] PORT 192,168,1,20,195,81
+  n_s ->> n_c: [cifrado] 200 PORT command successful
+  n_c ->> n_s: [cifrado] RETR relatorio.pdf
+  n_s ->> n_c: [cifrado] 150 Opening BINARY mode data connection
+  n_s -x n_c: SYN (sem resposta)
+  n_s -x n_c: SYN (retransmissão)
+  n_s ->> n_c: [cifrado] 425 Can't build data connection: Connection timed out
   Note over n_c,n_s: Encerramento
-  n_c ->> n_s:[cifrado] QUIT
-  n_s ->> n_c:[cifrado] 221 Goodbye
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s: [cifrado] QUIT
+  n_s ->> n_c: [cifrado] 221 Goodbye
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
 ```
 
 **Mensagens**
@@ -986,18 +986,18 @@ sequenceDiagram
   participant n_f as Firewall / NAT<br/>do cliente (198.51.100.7)
   participant n_s as Servidor<br/>203.0.113.21:21
   Note over n_c,n_s: 1. Conexão de controle (TCP 21)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
   Note over n_c,n_s: Saudação e login
-  n_s ->> n_c:220 FTP server ready
-  n_c ->> n_s:AUTH TLS
-  n_s ->> n_c:234 AUTH TLS successful
+  n_s ->> n_c: 220 FTP server ready
+  n_c ->> n_s: AUTH TLS
+  n_s ->> n_c: 234 AUTH TLS successful
   Note over n_c,n_s: TLS no canal de controle (FTPS explícito)
-  n_c ->> n_s:Client Hello
-  n_s ->> n_c:Server Hello
-  n_s ->> n_c:[cifrado] Certificate, Finished
-  n_c ->> n_s:[cifrado] Alert: unknown_ca
+  n_c ->> n_s: Client Hello
+  n_s ->> n_c: Server Hello
+  n_s ->> n_c: [cifrado] Certificate, Finished
+  n_c ->> n_s: [cifrado] Alert: unknown_ca
 ```
 
 **Mensagens**
@@ -1039,41 +1039,41 @@ sequenceDiagram
   participant n_f as Firewall / NAT<br/>do cliente (198.51.100.7)
   participant n_s as Servidor SFTP<br/>203.0.113.21:22
   Note over n_c,n_s: 1. Conexão TCP e SSH (porta 22)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
-  n_c ->> n_s:SSH-2.0-OpenSSH_9.6
-  n_s ->> n_c:SSH-2.0-OpenSSH_9.6
-  n_c ->> n_s:KEXINIT
-  n_s ->> n_c:KEXINIT
-  n_c ->> n_s:KEX_ECDH_INIT
-  n_s ->> n_c:KEX_ECDH_REPLY
-  n_c ->> n_s:NEWKEYS
-  n_s ->> n_c:NEWKEYS
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
+  n_c ->> n_s: SSH-2.0-OpenSSH_9.6
+  n_s ->> n_c: SSH-2.0-OpenSSH_9.6
+  n_c ->> n_s: KEXINIT
+  n_s ->> n_c: KEXINIT
+  n_c ->> n_s: KEX_ECDH_INIT
+  n_s ->> n_c: KEX_ECDH_REPLY
+  n_c ->> n_s: NEWKEYS
+  n_s ->> n_c: NEWKEYS
   Note over n_c,n_s: 2. Autenticação (já dentro do túnel cifrado)
-  n_c ->> n_s:[cifrado] USERAUTH password
-  n_s ->> n_c:[cifrado] USERAUTH success
+  n_c ->> n_s: [cifrado] USERAUTH password
+  n_s ->> n_c: [cifrado] USERAUTH success
   Note over n_c,n_s: 3. Canal e subsistema SFTP
-  n_c ->> n_s:[cifrado] CHANNEL_OPEN session
-  n_s ->> n_c:[cifrado] CHANNEL_OPEN_CONFIRMATION
-  n_c ->> n_s:[cifrado] CHANNEL_REQUEST subsystem sftp
-  n_s ->> n_c:[cifrado] CHANNEL_SUCCESS
-  n_c ->> n_s:[cifrado] SSH_FXP_INIT v3
-  n_s ->> n_c:[cifrado] SSH_FXP_VERSION 3
+  n_c ->> n_s: [cifrado] CHANNEL_OPEN session
+  n_s ->> n_c: [cifrado] CHANNEL_OPEN_CONFIRMATION
+  n_c ->> n_s: [cifrado] CHANNEL_REQUEST subsystem sftp
+  n_s ->> n_c: [cifrado] CHANNEL_SUCCESS
+  n_c ->> n_s: [cifrado] SSH_FXP_INIT v3
+  n_s ->> n_c: [cifrado] SSH_FXP_VERSION 3
   Note over n_c,n_s: 4. Operação no mesmo canal
-  n_c ->> n_s:[cifrado] SSH_FXP_OPEN relatorio.pdf
-  n_s ->> n_c:[cifrado] SSH_FXP_HANDLE
-  n_c ->> n_s:[cifrado] SSH_FXP_READ
-  n_s ->> n_c:[cifrado] SSH_FXP_DATA (1/3)
-  n_s ->> n_c:[cifrado] SSH_FXP_DATA (2/3)
-  n_s ->> n_c:[cifrado] SSH_FXP_DATA (3/3)
-  n_c ->> n_s:[cifrado] SSH_FXP_CLOSE
-  n_s ->> n_c:[cifrado] SSH_FXP_STATUS ok
+  n_c ->> n_s: [cifrado] SSH_FXP_OPEN relatorio.pdf
+  n_s ->> n_c: [cifrado] SSH_FXP_HANDLE
+  n_c ->> n_s: [cifrado] SSH_FXP_READ
+  n_s ->> n_c: [cifrado] SSH_FXP_DATA (1/3)
+  n_s ->> n_c: [cifrado] SSH_FXP_DATA (2/3)
+  n_s ->> n_c: [cifrado] SSH_FXP_DATA (3/3)
+  n_c ->> n_s: [cifrado] SSH_FXP_CLOSE
+  n_s ->> n_c: [cifrado] SSH_FXP_STATUS ok
   Note over n_c,n_s: 5. Encerramento
-  n_c ->> n_s:[cifrado] CHANNEL_CLOSE
-  n_c ->> n_s:[cifrado] DISCONNECT
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s: [cifrado] CHANNEL_CLOSE
+  n_c ->> n_s: [cifrado] DISCONNECT
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
 ```
 
 **Mensagens**
@@ -1109,41 +1109,41 @@ sequenceDiagram
   participant n_f as Firewall / NAT<br/>do cliente (198.51.100.7)
   participant n_s as Servidor SFTP<br/>203.0.113.21:22
   Note over n_c,n_s: 1. Conexão TCP e SSH (porta 22)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
-  n_c ->> n_s:SSH-2.0-OpenSSH_9.6
-  n_s ->> n_c:SSH-2.0-OpenSSH_9.6
-  n_c ->> n_s:KEXINIT
-  n_s ->> n_c:KEXINIT
-  n_c ->> n_s:KEX_ECDH_INIT
-  n_s ->> n_c:KEX_ECDH_REPLY
-  n_c ->> n_s:NEWKEYS
-  n_s ->> n_c:NEWKEYS
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
+  n_c ->> n_s: SSH-2.0-OpenSSH_9.6
+  n_s ->> n_c: SSH-2.0-OpenSSH_9.6
+  n_c ->> n_s: KEXINIT
+  n_s ->> n_c: KEXINIT
+  n_c ->> n_s: KEX_ECDH_INIT
+  n_s ->> n_c: KEX_ECDH_REPLY
+  n_c ->> n_s: NEWKEYS
+  n_s ->> n_c: NEWKEYS
   Note over n_c,n_s: 2. Autenticação (já dentro do túnel cifrado)
-  n_c ->> n_s:[cifrado] USERAUTH publickey (assinatura)
-  n_s ->> n_c:[cifrado] USERAUTH success
+  n_c ->> n_s: [cifrado] USERAUTH publickey (assinatura)
+  n_s ->> n_c: [cifrado] USERAUTH success
   Note over n_c,n_s: 3. Canal e subsistema SFTP
-  n_c ->> n_s:[cifrado] CHANNEL_OPEN session
-  n_s ->> n_c:[cifrado] CHANNEL_OPEN_CONFIRMATION
-  n_c ->> n_s:[cifrado] CHANNEL_REQUEST subsystem sftp
-  n_s ->> n_c:[cifrado] CHANNEL_SUCCESS
-  n_c ->> n_s:[cifrado] SSH_FXP_INIT v3
-  n_s ->> n_c:[cifrado] SSH_FXP_VERSION 3
+  n_c ->> n_s: [cifrado] CHANNEL_OPEN session
+  n_s ->> n_c: [cifrado] CHANNEL_OPEN_CONFIRMATION
+  n_c ->> n_s: [cifrado] CHANNEL_REQUEST subsystem sftp
+  n_s ->> n_c: [cifrado] CHANNEL_SUCCESS
+  n_c ->> n_s: [cifrado] SSH_FXP_INIT v3
+  n_s ->> n_c: [cifrado] SSH_FXP_VERSION 3
   Note over n_c,n_s: 4. Operação no mesmo canal
-  n_c ->> n_s:[cifrado] SSH_FXP_OPEN relatorio.pdf
-  n_s ->> n_c:[cifrado] SSH_FXP_HANDLE
-  n_c ->> n_s:[cifrado] SSH_FXP_READ
-  n_s ->> n_c:[cifrado] SSH_FXP_DATA (1/3)
-  n_s ->> n_c:[cifrado] SSH_FXP_DATA (2/3)
-  n_s ->> n_c:[cifrado] SSH_FXP_DATA (3/3)
-  n_c ->> n_s:[cifrado] SSH_FXP_CLOSE
-  n_s ->> n_c:[cifrado] SSH_FXP_STATUS ok
+  n_c ->> n_s: [cifrado] SSH_FXP_OPEN relatorio.pdf
+  n_s ->> n_c: [cifrado] SSH_FXP_HANDLE
+  n_c ->> n_s: [cifrado] SSH_FXP_READ
+  n_s ->> n_c: [cifrado] SSH_FXP_DATA (1/3)
+  n_s ->> n_c: [cifrado] SSH_FXP_DATA (2/3)
+  n_s ->> n_c: [cifrado] SSH_FXP_DATA (3/3)
+  n_c ->> n_s: [cifrado] SSH_FXP_CLOSE
+  n_s ->> n_c: [cifrado] SSH_FXP_STATUS ok
   Note over n_c,n_s: 5. Encerramento
-  n_c ->> n_s:[cifrado] CHANNEL_CLOSE
-  n_c ->> n_s:[cifrado] DISCONNECT
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s: [cifrado] CHANNEL_CLOSE
+  n_c ->> n_s: [cifrado] DISCONNECT
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
 ```
 
 **Mensagens**
@@ -1178,41 +1178,41 @@ sequenceDiagram
   participant n_f as Firewall / NAT<br/>do cliente (198.51.100.7)
   participant n_s as Servidor SFTP<br/>203.0.113.21:22
   Note over n_c,n_s: 1. Conexão TCP e SSH (porta 22)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
-  n_c ->> n_s:SSH-2.0-OpenSSH_9.6
-  n_s ->> n_c:SSH-2.0-OpenSSH_9.6
-  n_c ->> n_s:KEXINIT
-  n_s ->> n_c:KEXINIT
-  n_c ->> n_s:KEX_ECDH_INIT
-  n_s ->> n_c:KEX_ECDH_REPLY
-  n_c ->> n_s:NEWKEYS
-  n_s ->> n_c:NEWKEYS
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
+  n_c ->> n_s: SSH-2.0-OpenSSH_9.6
+  n_s ->> n_c: SSH-2.0-OpenSSH_9.6
+  n_c ->> n_s: KEXINIT
+  n_s ->> n_c: KEXINIT
+  n_c ->> n_s: KEX_ECDH_INIT
+  n_s ->> n_c: KEX_ECDH_REPLY
+  n_c ->> n_s: NEWKEYS
+  n_s ->> n_c: NEWKEYS
   Note over n_c,n_s: 2. Autenticação (já dentro do túnel cifrado)
-  n_c ->> n_s:[cifrado] USERAUTH password
-  n_s ->> n_c:[cifrado] USERAUTH success
+  n_c ->> n_s: [cifrado] USERAUTH password
+  n_s ->> n_c: [cifrado] USERAUTH success
   Note over n_c,n_s: 3. Canal e subsistema SFTP
-  n_c ->> n_s:[cifrado] CHANNEL_OPEN session
-  n_s ->> n_c:[cifrado] CHANNEL_OPEN_CONFIRMATION
-  n_c ->> n_s:[cifrado] CHANNEL_REQUEST subsystem sftp
-  n_s ->> n_c:[cifrado] CHANNEL_SUCCESS
-  n_c ->> n_s:[cifrado] SSH_FXP_INIT v3
-  n_s ->> n_c:[cifrado] SSH_FXP_VERSION 3
+  n_c ->> n_s: [cifrado] CHANNEL_OPEN session
+  n_s ->> n_c: [cifrado] CHANNEL_OPEN_CONFIRMATION
+  n_c ->> n_s: [cifrado] CHANNEL_REQUEST subsystem sftp
+  n_s ->> n_c: [cifrado] CHANNEL_SUCCESS
+  n_c ->> n_s: [cifrado] SSH_FXP_INIT v3
+  n_s ->> n_c: [cifrado] SSH_FXP_VERSION 3
   Note over n_c,n_s: 4. Operação no mesmo canal
-  n_c ->> n_s:[cifrado] SSH_FXP_OPEN relatorio.pdf (escrita)
-  n_s ->> n_c:[cifrado] SSH_FXP_HANDLE
-  n_c ->> n_s:[cifrado] SSH_FXP_WRITE (1/3)
-  n_c ->> n_s:[cifrado] SSH_FXP_WRITE (2/3)
-  n_c ->> n_s:[cifrado] SSH_FXP_WRITE (3/3)
-  n_s ->> n_c:[cifrado] SSH_FXP_STATUS ok
-  n_c ->> n_s:[cifrado] SSH_FXP_CLOSE
-  n_s ->> n_c:[cifrado] SSH_FXP_STATUS ok
+  n_c ->> n_s: [cifrado] SSH_FXP_OPEN relatorio.pdf (escrita)
+  n_s ->> n_c: [cifrado] SSH_FXP_HANDLE
+  n_c ->> n_s: [cifrado] SSH_FXP_WRITE (1/3)
+  n_c ->> n_s: [cifrado] SSH_FXP_WRITE (2/3)
+  n_c ->> n_s: [cifrado] SSH_FXP_WRITE (3/3)
+  n_s ->> n_c: [cifrado] SSH_FXP_STATUS ok
+  n_c ->> n_s: [cifrado] SSH_FXP_CLOSE
+  n_s ->> n_c: [cifrado] SSH_FXP_STATUS ok
   Note over n_c,n_s: 5. Encerramento
-  n_c ->> n_s:[cifrado] CHANNEL_CLOSE
-  n_c ->> n_s:[cifrado] DISCONNECT
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s: [cifrado] CHANNEL_CLOSE
+  n_c ->> n_s: [cifrado] DISCONNECT
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
 ```
 
 **Mensagens**
@@ -1247,39 +1247,39 @@ sequenceDiagram
   participant n_f as Firewall / NAT<br/>do cliente (198.51.100.7)
   participant n_s as Servidor SFTP<br/>203.0.113.21:22
   Note over n_c,n_s: 1. Conexão TCP e SSH (porta 22)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
-  n_c ->> n_s:SSH-2.0-OpenSSH_9.6
-  n_s ->> n_c:SSH-2.0-OpenSSH_9.6
-  n_c ->> n_s:KEXINIT
-  n_s ->> n_c:KEXINIT
-  n_c ->> n_s:KEX_ECDH_INIT
-  n_s ->> n_c:KEX_ECDH_REPLY
-  n_c ->> n_s:NEWKEYS
-  n_s ->> n_c:NEWKEYS
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
+  n_c ->> n_s: SSH-2.0-OpenSSH_9.6
+  n_s ->> n_c: SSH-2.0-OpenSSH_9.6
+  n_c ->> n_s: KEXINIT
+  n_s ->> n_c: KEXINIT
+  n_c ->> n_s: KEX_ECDH_INIT
+  n_s ->> n_c: KEX_ECDH_REPLY
+  n_c ->> n_s: NEWKEYS
+  n_s ->> n_c: NEWKEYS
   Note over n_c,n_s: 2. Autenticação (já dentro do túnel cifrado)
-  n_c ->> n_s:[cifrado] USERAUTH password
-  n_s ->> n_c:[cifrado] USERAUTH success
+  n_c ->> n_s: [cifrado] USERAUTH password
+  n_s ->> n_c: [cifrado] USERAUTH success
   Note over n_c,n_s: 3. Canal e subsistema SFTP
-  n_c ->> n_s:[cifrado] CHANNEL_OPEN session
-  n_s ->> n_c:[cifrado] CHANNEL_OPEN_CONFIRMATION
-  n_c ->> n_s:[cifrado] CHANNEL_REQUEST subsystem sftp
-  n_s ->> n_c:[cifrado] CHANNEL_SUCCESS
-  n_c ->> n_s:[cifrado] SSH_FXP_INIT v3
-  n_s ->> n_c:[cifrado] SSH_FXP_VERSION 3
+  n_c ->> n_s: [cifrado] CHANNEL_OPEN session
+  n_s ->> n_c: [cifrado] CHANNEL_OPEN_CONFIRMATION
+  n_c ->> n_s: [cifrado] CHANNEL_REQUEST subsystem sftp
+  n_s ->> n_c: [cifrado] CHANNEL_SUCCESS
+  n_c ->> n_s: [cifrado] SSH_FXP_INIT v3
+  n_s ->> n_c: [cifrado] SSH_FXP_VERSION 3
   Note over n_c,n_s: 4. Operação no mesmo canal
-  n_c ->> n_s:[cifrado] SSH_FXP_OPENDIR
-  n_s ->> n_c:[cifrado] SSH_FXP_HANDLE
-  n_c ->> n_s:[cifrado] SSH_FXP_READDIR
-  n_s ->> n_c:[cifrado] SSH_FXP_NAME (relatorio.pdf)
-  n_c ->> n_s:[cifrado] SSH_FXP_CLOSE
-  n_s ->> n_c:[cifrado] SSH_FXP_STATUS ok
+  n_c ->> n_s: [cifrado] SSH_FXP_OPENDIR
+  n_s ->> n_c: [cifrado] SSH_FXP_HANDLE
+  n_c ->> n_s: [cifrado] SSH_FXP_READDIR
+  n_s ->> n_c: [cifrado] SSH_FXP_NAME (relatorio.pdf)
+  n_c ->> n_s: [cifrado] SSH_FXP_CLOSE
+  n_s ->> n_c: [cifrado] SSH_FXP_STATUS ok
   Note over n_c,n_s: 5. Encerramento
-  n_c ->> n_s:[cifrado] CHANNEL_CLOSE
-  n_c ->> n_s:[cifrado] DISCONNECT
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s: [cifrado] CHANNEL_CLOSE
+  n_c ->> n_s: [cifrado] DISCONNECT
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
 ```
 
 **Mensagens**
@@ -1323,121 +1323,121 @@ sequenceDiagram
   participant n_s as Servidor<br/>203.0.113.21
   Note over n_c,n_s: A. FTP (sem proteção)
   Note over n_c,n_s: 1. Conexão de controle (TCP 21)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
   Note over n_c,n_s: Saudação e login
-  n_s ->> n_c:220 FTP server ready
-  n_c ->> n_s:USER aluno
-  n_s ->> n_c:331 Password required
-  n_c ->> n_s:PASS S3nh@123
-  n_s ->> n_c:230 User aluno logged in
-  n_c ->> n_s:TYPE I
-  n_s ->> n_c:200 Type set to I
+  n_s ->> n_c: 220 FTP server ready
+  n_c ->> n_s: USER aluno
+  n_s ->> n_c: 331 Password required
+  n_c ->> n_s: PASS S3nh@123
+  n_s ->> n_c: 230 User aluno logged in
+  n_c ->> n_s: TYPE I
+  n_s ->> n_c: 200 Type set to I
   Note over n_c,n_s: 3. Canal de dados (modo passivo: o cliente conecta ao servidor)
-  n_c ->> n_s:PASV
-  n_s ->> n_c:227 Entering Passive Mode (203,0,113,21,195,80)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
-  n_c ->> n_s:RETR relatorio.pdf
-  n_s ->> n_c:150 Opening BINARY mode data connection
+  n_c ->> n_s: PASV
+  n_s ->> n_c: 227 Entering Passive Mode (203,0,113,21,195,80)
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
+  n_c ->> n_s: RETR relatorio.pdf
+  n_s ->> n_c: 150 Opening BINARY mode data connection
   Note over n_c,n_s: 4. Transferência pelo canal de dados
-  n_s ->> n_c:Dados do arquivo (1/3)
-  n_s ->> n_c:Dados do arquivo (2/3)
-  n_s ->> n_c:Dados do arquivo (3/3)
-  n_s ->> n_c:FIN, ACK
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:226 Transfer complete
+  n_s ->> n_c: Dados do arquivo (1/3)
+  n_s ->> n_c: Dados do arquivo (2/3)
+  n_s ->> n_c: Dados do arquivo (3/3)
+  n_s ->> n_c: FIN, ACK
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: 226 Transfer complete
   Note over n_c,n_s: 5. Encerramento
-  n_c ->> n_s:QUIT
-  n_s ->> n_c:221 Goodbye
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s: QUIT
+  n_s ->> n_c: 221 Goodbye
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
   Note over n_c,n_s: B. FTPS explícito (AUTH TLS, PROT P)
   Note over n_c,n_s: 1. Conexão de controle (TCP 21)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
   Note over n_c,n_s: Saudação e login
-  n_s ->> n_c:220 FTP server ready
-  n_c ->> n_s:AUTH TLS
-  n_s ->> n_c:234 AUTH TLS successful
+  n_s ->> n_c: 220 FTP server ready
+  n_c ->> n_s: AUTH TLS
+  n_s ->> n_c: 234 AUTH TLS successful
   Note over n_c,n_s: TLS no canal de controle (FTPS explícito)
-  n_c ->> n_s:Client Hello
-  n_s ->> n_c:Server Hello
-  n_s ->> n_c:[cifrado] Certificate, Finished
-  n_c ->> n_s:[cifrado] Finished
-  n_c ->> n_s:[cifrado] USER aluno
-  n_s ->> n_c:[cifrado] 331 Password required
-  n_c ->> n_s:[cifrado] PASS S3nh@123
-  n_s ->> n_c:[cifrado] 230 User aluno logged in
-  n_c ->> n_s:[cifrado] PBSZ 0
-  n_s ->> n_c:[cifrado] 200 PBSZ=0
-  n_c ->> n_s:[cifrado] PROT P
-  n_s ->> n_c:[cifrado] 200 Protection level set to P
-  n_c ->> n_s:[cifrado] TYPE I
-  n_s ->> n_c:[cifrado] 200 Type set to I
+  n_c ->> n_s: Client Hello
+  n_s ->> n_c: Server Hello
+  n_s ->> n_c: [cifrado] Certificate, Finished
+  n_c ->> n_s: [cifrado] Finished
+  n_c ->> n_s: [cifrado] USER aluno
+  n_s ->> n_c: [cifrado] 331 Password required
+  n_c ->> n_s: [cifrado] PASS S3nh@123
+  n_s ->> n_c: [cifrado] 230 User aluno logged in
+  n_c ->> n_s: [cifrado] PBSZ 0
+  n_s ->> n_c: [cifrado] 200 PBSZ=0
+  n_c ->> n_s: [cifrado] PROT P
+  n_s ->> n_c: [cifrado] 200 Protection level set to P
+  n_c ->> n_s: [cifrado] TYPE I
+  n_s ->> n_c: [cifrado] 200 Type set to I
   Note over n_c,n_s: 3. Canal de dados (modo passivo: o cliente conecta ao servidor)
-  n_c ->> n_s:[cifrado] PASV
-  n_s ->> n_c:[cifrado] 227 Entering Passive Mode (203,0,113,21,195,80)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
-  n_c ->> n_s:[cifrado] RETR relatorio.pdf
-  n_s ->> n_c:[cifrado] 150 Opening BINARY mode data connection
-  n_c ->> n_s:Client Hello (retoma a sessão)
-  n_s ->> n_c:[cifrado] Server Hello, Finished
-  n_c ->> n_s:[cifrado] Finished
+  n_c ->> n_s: [cifrado] PASV
+  n_s ->> n_c: [cifrado] 227 Entering Passive Mode (203,0,113,21,195,80)
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
+  n_c ->> n_s: [cifrado] RETR relatorio.pdf
+  n_s ->> n_c: [cifrado] 150 Opening BINARY mode data connection
+  n_c ->> n_s: Client Hello (retoma a sessão)
+  n_s ->> n_c: [cifrado] Server Hello, Finished
+  n_c ->> n_s: [cifrado] Finished
   Note over n_c,n_s: 4. Transferência pelo canal de dados
-  n_s ->> n_c:[cifrado] Dados do arquivo (1/3)
-  n_s ->> n_c:[cifrado] Dados do arquivo (2/3)
-  n_s ->> n_c:[cifrado] Dados do arquivo (3/3)
-  n_s ->> n_c:FIN, ACK
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:[cifrado] 226 Transfer complete
+  n_s ->> n_c: [cifrado] Dados do arquivo (1/3)
+  n_s ->> n_c: [cifrado] Dados do arquivo (2/3)
+  n_s ->> n_c: [cifrado] Dados do arquivo (3/3)
+  n_s ->> n_c: FIN, ACK
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: [cifrado] 226 Transfer complete
   Note over n_c,n_s: 5. Encerramento
-  n_c ->> n_s:[cifrado] QUIT
-  n_s ->> n_c:[cifrado] 221 Goodbye
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s: [cifrado] QUIT
+  n_s ->> n_c: [cifrado] 221 Goodbye
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
   Note over n_c,n_s: C. SFTP (SSH, porta 22)
   Note over n_c,n_s: 1. Conexão TCP e SSH (porta 22)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
-  n_c ->> n_s:SSH-2.0-OpenSSH_9.6
-  n_s ->> n_c:SSH-2.0-OpenSSH_9.6
-  n_c ->> n_s:KEXINIT
-  n_s ->> n_c:KEXINIT
-  n_c ->> n_s:KEX_ECDH_INIT
-  n_s ->> n_c:KEX_ECDH_REPLY
-  n_c ->> n_s:NEWKEYS
-  n_s ->> n_c:NEWKEYS
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
+  n_c ->> n_s: SSH-2.0-OpenSSH_9.6
+  n_s ->> n_c: SSH-2.0-OpenSSH_9.6
+  n_c ->> n_s: KEXINIT
+  n_s ->> n_c: KEXINIT
+  n_c ->> n_s: KEX_ECDH_INIT
+  n_s ->> n_c: KEX_ECDH_REPLY
+  n_c ->> n_s: NEWKEYS
+  n_s ->> n_c: NEWKEYS
   Note over n_c,n_s: 2. Autenticação (já dentro do túnel cifrado)
-  n_c ->> n_s:[cifrado] USERAUTH password
-  n_s ->> n_c:[cifrado] USERAUTH success
+  n_c ->> n_s: [cifrado] USERAUTH password
+  n_s ->> n_c: [cifrado] USERAUTH success
   Note over n_c,n_s: 3. Canal e subsistema SFTP
-  n_c ->> n_s:[cifrado] CHANNEL_OPEN session
-  n_s ->> n_c:[cifrado] CHANNEL_OPEN_CONFIRMATION
-  n_c ->> n_s:[cifrado] CHANNEL_REQUEST subsystem sftp
-  n_s ->> n_c:[cifrado] CHANNEL_SUCCESS
-  n_c ->> n_s:[cifrado] SSH_FXP_INIT v3
-  n_s ->> n_c:[cifrado] SSH_FXP_VERSION 3
+  n_c ->> n_s: [cifrado] CHANNEL_OPEN session
+  n_s ->> n_c: [cifrado] CHANNEL_OPEN_CONFIRMATION
+  n_c ->> n_s: [cifrado] CHANNEL_REQUEST subsystem sftp
+  n_s ->> n_c: [cifrado] CHANNEL_SUCCESS
+  n_c ->> n_s: [cifrado] SSH_FXP_INIT v3
+  n_s ->> n_c: [cifrado] SSH_FXP_VERSION 3
   Note over n_c,n_s: 4. Operação no mesmo canal
-  n_c ->> n_s:[cifrado] SSH_FXP_OPEN relatorio.pdf
-  n_s ->> n_c:[cifrado] SSH_FXP_HANDLE
-  n_c ->> n_s:[cifrado] SSH_FXP_READ
-  n_s ->> n_c:[cifrado] SSH_FXP_DATA (1/3)
-  n_s ->> n_c:[cifrado] SSH_FXP_DATA (2/3)
-  n_s ->> n_c:[cifrado] SSH_FXP_DATA (3/3)
-  n_c ->> n_s:[cifrado] SSH_FXP_CLOSE
-  n_s ->> n_c:[cifrado] SSH_FXP_STATUS ok
+  n_c ->> n_s: [cifrado] SSH_FXP_OPEN relatorio.pdf
+  n_s ->> n_c: [cifrado] SSH_FXP_HANDLE
+  n_c ->> n_s: [cifrado] SSH_FXP_READ
+  n_s ->> n_c: [cifrado] SSH_FXP_DATA (1/3)
+  n_s ->> n_c: [cifrado] SSH_FXP_DATA (2/3)
+  n_s ->> n_c: [cifrado] SSH_FXP_DATA (3/3)
+  n_c ->> n_s: [cifrado] SSH_FXP_CLOSE
+  n_s ->> n_c: [cifrado] SSH_FXP_STATUS ok
   Note over n_c,n_s: 5. Encerramento
-  n_c ->> n_s:[cifrado] CHANNEL_CLOSE
-  n_c ->> n_s:[cifrado] DISCONNECT
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s: [cifrado] CHANNEL_CLOSE
+  n_c ->> n_s: [cifrado] DISCONNECT
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
 ```
 
 **Mensagens**
@@ -1474,121 +1474,121 @@ sequenceDiagram
   participant n_s as Servidor<br/>203.0.113.21
   Note over n_c,n_s: A. FTP (sem proteção)
   Note over n_c,n_s: 1. Conexão de controle (TCP 21)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
   Note over n_c,n_s: Saudação e login
-  n_s ->> n_c:220 FTP server ready
-  n_c ->> n_s:USER aluno
-  n_s ->> n_c:331 Password required
-  n_c ->> n_s:PASS S3nh@123
-  n_s ->> n_c:230 User aluno logged in
-  n_c ->> n_s:TYPE I
-  n_s ->> n_c:200 Type set to I
+  n_s ->> n_c: 220 FTP server ready
+  n_c ->> n_s: USER aluno
+  n_s ->> n_c: 331 Password required
+  n_c ->> n_s: PASS S3nh@123
+  n_s ->> n_c: 230 User aluno logged in
+  n_c ->> n_s: TYPE I
+  n_s ->> n_c: 200 Type set to I
   Note over n_c,n_s: 3. Canal de dados (modo passivo: o cliente conecta ao servidor)
-  n_c ->> n_s:PASV
-  n_s ->> n_c:227 Entering Passive Mode (203,0,113,21,195,80)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
-  n_c ->> n_s:STOR relatorio.pdf
-  n_s ->> n_c:150 Opening BINARY mode data connection
+  n_c ->> n_s: PASV
+  n_s ->> n_c: 227 Entering Passive Mode (203,0,113,21,195,80)
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
+  n_c ->> n_s: STOR relatorio.pdf
+  n_s ->> n_c: 150 Opening BINARY mode data connection
   Note over n_c,n_s: 4. Transferência pelo canal de dados
-  n_c ->> n_s:Dados do arquivo (1/3)
-  n_c ->> n_s:Dados do arquivo (2/3)
-  n_c ->> n_s:Dados do arquivo (3/3)
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
-  n_s ->> n_c:226 Transfer complete
+  n_c ->> n_s: Dados do arquivo (1/3)
+  n_c ->> n_s: Dados do arquivo (2/3)
+  n_c ->> n_s: Dados do arquivo (3/3)
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
+  n_s ->> n_c: 226 Transfer complete
   Note over n_c,n_s: 5. Encerramento
-  n_c ->> n_s:QUIT
-  n_s ->> n_c:221 Goodbye
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s: QUIT
+  n_s ->> n_c: 221 Goodbye
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
   Note over n_c,n_s: B. FTPS explícito (AUTH TLS, PROT P)
   Note over n_c,n_s: 1. Conexão de controle (TCP 21)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
   Note over n_c,n_s: Saudação e login
-  n_s ->> n_c:220 FTP server ready
-  n_c ->> n_s:AUTH TLS
-  n_s ->> n_c:234 AUTH TLS successful
+  n_s ->> n_c: 220 FTP server ready
+  n_c ->> n_s: AUTH TLS
+  n_s ->> n_c: 234 AUTH TLS successful
   Note over n_c,n_s: TLS no canal de controle (FTPS explícito)
-  n_c ->> n_s:Client Hello
-  n_s ->> n_c:Server Hello
-  n_s ->> n_c:[cifrado] Certificate, Finished
-  n_c ->> n_s:[cifrado] Finished
-  n_c ->> n_s:[cifrado] USER aluno
-  n_s ->> n_c:[cifrado] 331 Password required
-  n_c ->> n_s:[cifrado] PASS S3nh@123
-  n_s ->> n_c:[cifrado] 230 User aluno logged in
-  n_c ->> n_s:[cifrado] PBSZ 0
-  n_s ->> n_c:[cifrado] 200 PBSZ=0
-  n_c ->> n_s:[cifrado] PROT P
-  n_s ->> n_c:[cifrado] 200 Protection level set to P
-  n_c ->> n_s:[cifrado] TYPE I
-  n_s ->> n_c:[cifrado] 200 Type set to I
+  n_c ->> n_s: Client Hello
+  n_s ->> n_c: Server Hello
+  n_s ->> n_c: [cifrado] Certificate, Finished
+  n_c ->> n_s: [cifrado] Finished
+  n_c ->> n_s: [cifrado] USER aluno
+  n_s ->> n_c: [cifrado] 331 Password required
+  n_c ->> n_s: [cifrado] PASS S3nh@123
+  n_s ->> n_c: [cifrado] 230 User aluno logged in
+  n_c ->> n_s: [cifrado] PBSZ 0
+  n_s ->> n_c: [cifrado] 200 PBSZ=0
+  n_c ->> n_s: [cifrado] PROT P
+  n_s ->> n_c: [cifrado] 200 Protection level set to P
+  n_c ->> n_s: [cifrado] TYPE I
+  n_s ->> n_c: [cifrado] 200 Type set to I
   Note over n_c,n_s: 3. Canal de dados (modo passivo: o cliente conecta ao servidor)
-  n_c ->> n_s:[cifrado] PASV
-  n_s ->> n_c:[cifrado] 227 Entering Passive Mode (203,0,113,21,195,80)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
-  n_c ->> n_s:[cifrado] STOR relatorio.pdf
-  n_s ->> n_c:[cifrado] 150 Opening BINARY mode data connection
-  n_c ->> n_s:Client Hello (retoma a sessão)
-  n_s ->> n_c:[cifrado] Server Hello, Finished
-  n_c ->> n_s:[cifrado] Finished
+  n_c ->> n_s: [cifrado] PASV
+  n_s ->> n_c: [cifrado] 227 Entering Passive Mode (203,0,113,21,195,80)
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
+  n_c ->> n_s: [cifrado] STOR relatorio.pdf
+  n_s ->> n_c: [cifrado] 150 Opening BINARY mode data connection
+  n_c ->> n_s: Client Hello (retoma a sessão)
+  n_s ->> n_c: [cifrado] Server Hello, Finished
+  n_c ->> n_s: [cifrado] Finished
   Note over n_c,n_s: 4. Transferência pelo canal de dados
-  n_c ->> n_s:[cifrado] Dados do arquivo (1/3)
-  n_c ->> n_s:[cifrado] Dados do arquivo (2/3)
-  n_c ->> n_s:[cifrado] Dados do arquivo (3/3)
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
-  n_s ->> n_c:[cifrado] 226 Transfer complete
+  n_c ->> n_s: [cifrado] Dados do arquivo (1/3)
+  n_c ->> n_s: [cifrado] Dados do arquivo (2/3)
+  n_c ->> n_s: [cifrado] Dados do arquivo (3/3)
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
+  n_s ->> n_c: [cifrado] 226 Transfer complete
   Note over n_c,n_s: 5. Encerramento
-  n_c ->> n_s:[cifrado] QUIT
-  n_s ->> n_c:[cifrado] 221 Goodbye
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s: [cifrado] QUIT
+  n_s ->> n_c: [cifrado] 221 Goodbye
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
   Note over n_c,n_s: C. SFTP (SSH, porta 22)
   Note over n_c,n_s: 1. Conexão TCP e SSH (porta 22)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
-  n_c ->> n_s:SSH-2.0-OpenSSH_9.6
-  n_s ->> n_c:SSH-2.0-OpenSSH_9.6
-  n_c ->> n_s:KEXINIT
-  n_s ->> n_c:KEXINIT
-  n_c ->> n_s:KEX_ECDH_INIT
-  n_s ->> n_c:KEX_ECDH_REPLY
-  n_c ->> n_s:NEWKEYS
-  n_s ->> n_c:NEWKEYS
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
+  n_c ->> n_s: SSH-2.0-OpenSSH_9.6
+  n_s ->> n_c: SSH-2.0-OpenSSH_9.6
+  n_c ->> n_s: KEXINIT
+  n_s ->> n_c: KEXINIT
+  n_c ->> n_s: KEX_ECDH_INIT
+  n_s ->> n_c: KEX_ECDH_REPLY
+  n_c ->> n_s: NEWKEYS
+  n_s ->> n_c: NEWKEYS
   Note over n_c,n_s: 2. Autenticação (já dentro do túnel cifrado)
-  n_c ->> n_s:[cifrado] USERAUTH password
-  n_s ->> n_c:[cifrado] USERAUTH success
+  n_c ->> n_s: [cifrado] USERAUTH password
+  n_s ->> n_c: [cifrado] USERAUTH success
   Note over n_c,n_s: 3. Canal e subsistema SFTP
-  n_c ->> n_s:[cifrado] CHANNEL_OPEN session
-  n_s ->> n_c:[cifrado] CHANNEL_OPEN_CONFIRMATION
-  n_c ->> n_s:[cifrado] CHANNEL_REQUEST subsystem sftp
-  n_s ->> n_c:[cifrado] CHANNEL_SUCCESS
-  n_c ->> n_s:[cifrado] SSH_FXP_INIT v3
-  n_s ->> n_c:[cifrado] SSH_FXP_VERSION 3
+  n_c ->> n_s: [cifrado] CHANNEL_OPEN session
+  n_s ->> n_c: [cifrado] CHANNEL_OPEN_CONFIRMATION
+  n_c ->> n_s: [cifrado] CHANNEL_REQUEST subsystem sftp
+  n_s ->> n_c: [cifrado] CHANNEL_SUCCESS
+  n_c ->> n_s: [cifrado] SSH_FXP_INIT v3
+  n_s ->> n_c: [cifrado] SSH_FXP_VERSION 3
   Note over n_c,n_s: 4. Operação no mesmo canal
-  n_c ->> n_s:[cifrado] SSH_FXP_OPEN relatorio.pdf (escrita)
-  n_s ->> n_c:[cifrado] SSH_FXP_HANDLE
-  n_c ->> n_s:[cifrado] SSH_FXP_WRITE (1/3)
-  n_c ->> n_s:[cifrado] SSH_FXP_WRITE (2/3)
-  n_c ->> n_s:[cifrado] SSH_FXP_WRITE (3/3)
-  n_s ->> n_c:[cifrado] SSH_FXP_STATUS ok
-  n_c ->> n_s:[cifrado] SSH_FXP_CLOSE
-  n_s ->> n_c:[cifrado] SSH_FXP_STATUS ok
+  n_c ->> n_s: [cifrado] SSH_FXP_OPEN relatorio.pdf (escrita)
+  n_s ->> n_c: [cifrado] SSH_FXP_HANDLE
+  n_c ->> n_s: [cifrado] SSH_FXP_WRITE (1/3)
+  n_c ->> n_s: [cifrado] SSH_FXP_WRITE (2/3)
+  n_c ->> n_s: [cifrado] SSH_FXP_WRITE (3/3)
+  n_s ->> n_c: [cifrado] SSH_FXP_STATUS ok
+  n_c ->> n_s: [cifrado] SSH_FXP_CLOSE
+  n_s ->> n_c: [cifrado] SSH_FXP_STATUS ok
   Note over n_c,n_s: 5. Encerramento
-  n_c ->> n_s:[cifrado] CHANNEL_CLOSE
-  n_c ->> n_s:[cifrado] DISCONNECT
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s: [cifrado] CHANNEL_CLOSE
+  n_c ->> n_s: [cifrado] DISCONNECT
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
 ```
 
 **Mensagens**
@@ -1624,115 +1624,115 @@ sequenceDiagram
   participant n_s as Servidor<br/>203.0.113.21
   Note over n_c,n_s: A. FTP (sem proteção)
   Note over n_c,n_s: 1. Conexão de controle (TCP 21)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
   Note over n_c,n_s: Saudação e login
-  n_s ->> n_c:220 FTP server ready
-  n_c ->> n_s:USER aluno
-  n_s ->> n_c:331 Password required
-  n_c ->> n_s:PASS S3nh@123
-  n_s ->> n_c:230 User aluno logged in
-  n_c ->> n_s:TYPE I
-  n_s ->> n_c:200 Type set to I
+  n_s ->> n_c: 220 FTP server ready
+  n_c ->> n_s: USER aluno
+  n_s ->> n_c: 331 Password required
+  n_c ->> n_s: PASS S3nh@123
+  n_s ->> n_c: 230 User aluno logged in
+  n_c ->> n_s: TYPE I
+  n_s ->> n_c: 200 Type set to I
   Note over n_c,n_s: 3. Canal de dados (modo passivo: o cliente conecta ao servidor)
-  n_c ->> n_s:PASV
-  n_s ->> n_c:227 Entering Passive Mode (203,0,113,21,195,80)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
-  n_c ->> n_s:LIST
-  n_s ->> n_c:150 Opening BINARY mode data connection
+  n_c ->> n_s: PASV
+  n_s ->> n_c: 227 Entering Passive Mode (203,0,113,21,195,80)
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
+  n_c ->> n_s: LIST
+  n_s ->> n_c: 150 Opening BINARY mode data connection
   Note over n_c,n_s: 4. Transferência pelo canal de dados
-  n_s ->> n_c:Listagem do diretório
-  n_s ->> n_c:FIN, ACK
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:226 Transfer complete
+  n_s ->> n_c: Listagem do diretório
+  n_s ->> n_c: FIN, ACK
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: 226 Transfer complete
   Note over n_c,n_s: 5. Encerramento
-  n_c ->> n_s:QUIT
-  n_s ->> n_c:221 Goodbye
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s: QUIT
+  n_s ->> n_c: 221 Goodbye
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
   Note over n_c,n_s: B. FTPS explícito (AUTH TLS, PROT P)
   Note over n_c,n_s: 1. Conexão de controle (TCP 21)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
   Note over n_c,n_s: Saudação e login
-  n_s ->> n_c:220 FTP server ready
-  n_c ->> n_s:AUTH TLS
-  n_s ->> n_c:234 AUTH TLS successful
+  n_s ->> n_c: 220 FTP server ready
+  n_c ->> n_s: AUTH TLS
+  n_s ->> n_c: 234 AUTH TLS successful
   Note over n_c,n_s: TLS no canal de controle (FTPS explícito)
-  n_c ->> n_s:Client Hello
-  n_s ->> n_c:Server Hello
-  n_s ->> n_c:[cifrado] Certificate, Finished
-  n_c ->> n_s:[cifrado] Finished
-  n_c ->> n_s:[cifrado] USER aluno
-  n_s ->> n_c:[cifrado] 331 Password required
-  n_c ->> n_s:[cifrado] PASS S3nh@123
-  n_s ->> n_c:[cifrado] 230 User aluno logged in
-  n_c ->> n_s:[cifrado] PBSZ 0
-  n_s ->> n_c:[cifrado] 200 PBSZ=0
-  n_c ->> n_s:[cifrado] PROT P
-  n_s ->> n_c:[cifrado] 200 Protection level set to P
-  n_c ->> n_s:[cifrado] TYPE I
-  n_s ->> n_c:[cifrado] 200 Type set to I
+  n_c ->> n_s: Client Hello
+  n_s ->> n_c: Server Hello
+  n_s ->> n_c: [cifrado] Certificate, Finished
+  n_c ->> n_s: [cifrado] Finished
+  n_c ->> n_s: [cifrado] USER aluno
+  n_s ->> n_c: [cifrado] 331 Password required
+  n_c ->> n_s: [cifrado] PASS S3nh@123
+  n_s ->> n_c: [cifrado] 230 User aluno logged in
+  n_c ->> n_s: [cifrado] PBSZ 0
+  n_s ->> n_c: [cifrado] 200 PBSZ=0
+  n_c ->> n_s: [cifrado] PROT P
+  n_s ->> n_c: [cifrado] 200 Protection level set to P
+  n_c ->> n_s: [cifrado] TYPE I
+  n_s ->> n_c: [cifrado] 200 Type set to I
   Note over n_c,n_s: 3. Canal de dados (modo passivo: o cliente conecta ao servidor)
-  n_c ->> n_s:[cifrado] PASV
-  n_s ->> n_c:[cifrado] 227 Entering Passive Mode (203,0,113,21,195,80)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
-  n_c ->> n_s:[cifrado] LIST
-  n_s ->> n_c:[cifrado] 150 Opening BINARY mode data connection
-  n_c ->> n_s:Client Hello (retoma a sessão)
-  n_s ->> n_c:[cifrado] Server Hello, Finished
-  n_c ->> n_s:[cifrado] Finished
+  n_c ->> n_s: [cifrado] PASV
+  n_s ->> n_c: [cifrado] 227 Entering Passive Mode (203,0,113,21,195,80)
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
+  n_c ->> n_s: [cifrado] LIST
+  n_s ->> n_c: [cifrado] 150 Opening BINARY mode data connection
+  n_c ->> n_s: Client Hello (retoma a sessão)
+  n_s ->> n_c: [cifrado] Server Hello, Finished
+  n_c ->> n_s: [cifrado] Finished
   Note over n_c,n_s: 4. Transferência pelo canal de dados
-  n_s ->> n_c:[cifrado] Listagem do diretório
-  n_s ->> n_c:FIN, ACK
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:[cifrado] 226 Transfer complete
+  n_s ->> n_c: [cifrado] Listagem do diretório
+  n_s ->> n_c: FIN, ACK
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: [cifrado] 226 Transfer complete
   Note over n_c,n_s: 5. Encerramento
-  n_c ->> n_s:[cifrado] QUIT
-  n_s ->> n_c:[cifrado] 221 Goodbye
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s: [cifrado] QUIT
+  n_s ->> n_c: [cifrado] 221 Goodbye
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
   Note over n_c,n_s: C. SFTP (SSH, porta 22)
   Note over n_c,n_s: 1. Conexão TCP e SSH (porta 22)
-  n_c ->> n_s:SYN
-  n_s ->> n_c:SYN, ACK
-  n_c ->> n_s:ACK
-  n_c ->> n_s:SSH-2.0-OpenSSH_9.6
-  n_s ->> n_c:SSH-2.0-OpenSSH_9.6
-  n_c ->> n_s:KEXINIT
-  n_s ->> n_c:KEXINIT
-  n_c ->> n_s:KEX_ECDH_INIT
-  n_s ->> n_c:KEX_ECDH_REPLY
-  n_c ->> n_s:NEWKEYS
-  n_s ->> n_c:NEWKEYS
+  n_c ->> n_s: SYN
+  n_s ->> n_c: SYN, ACK
+  n_c ->> n_s: ACK
+  n_c ->> n_s: SSH-2.0-OpenSSH_9.6
+  n_s ->> n_c: SSH-2.0-OpenSSH_9.6
+  n_c ->> n_s: KEXINIT
+  n_s ->> n_c: KEXINIT
+  n_c ->> n_s: KEX_ECDH_INIT
+  n_s ->> n_c: KEX_ECDH_REPLY
+  n_c ->> n_s: NEWKEYS
+  n_s ->> n_c: NEWKEYS
   Note over n_c,n_s: 2. Autenticação (já dentro do túnel cifrado)
-  n_c ->> n_s:[cifrado] USERAUTH password
-  n_s ->> n_c:[cifrado] USERAUTH success
+  n_c ->> n_s: [cifrado] USERAUTH password
+  n_s ->> n_c: [cifrado] USERAUTH success
   Note over n_c,n_s: 3. Canal e subsistema SFTP
-  n_c ->> n_s:[cifrado] CHANNEL_OPEN session
-  n_s ->> n_c:[cifrado] CHANNEL_OPEN_CONFIRMATION
-  n_c ->> n_s:[cifrado] CHANNEL_REQUEST subsystem sftp
-  n_s ->> n_c:[cifrado] CHANNEL_SUCCESS
-  n_c ->> n_s:[cifrado] SSH_FXP_INIT v3
-  n_s ->> n_c:[cifrado] SSH_FXP_VERSION 3
+  n_c ->> n_s: [cifrado] CHANNEL_OPEN session
+  n_s ->> n_c: [cifrado] CHANNEL_OPEN_CONFIRMATION
+  n_c ->> n_s: [cifrado] CHANNEL_REQUEST subsystem sftp
+  n_s ->> n_c: [cifrado] CHANNEL_SUCCESS
+  n_c ->> n_s: [cifrado] SSH_FXP_INIT v3
+  n_s ->> n_c: [cifrado] SSH_FXP_VERSION 3
   Note over n_c,n_s: 4. Operação no mesmo canal
-  n_c ->> n_s:[cifrado] SSH_FXP_OPENDIR
-  n_s ->> n_c:[cifrado] SSH_FXP_HANDLE
-  n_c ->> n_s:[cifrado] SSH_FXP_READDIR
-  n_s ->> n_c:[cifrado] SSH_FXP_NAME (relatorio.pdf)
-  n_c ->> n_s:[cifrado] SSH_FXP_CLOSE
-  n_s ->> n_c:[cifrado] SSH_FXP_STATUS ok
+  n_c ->> n_s: [cifrado] SSH_FXP_OPENDIR
+  n_s ->> n_c: [cifrado] SSH_FXP_HANDLE
+  n_c ->> n_s: [cifrado] SSH_FXP_READDIR
+  n_s ->> n_c: [cifrado] SSH_FXP_NAME (relatorio.pdf)
+  n_c ->> n_s: [cifrado] SSH_FXP_CLOSE
+  n_s ->> n_c: [cifrado] SSH_FXP_STATUS ok
   Note over n_c,n_s: 5. Encerramento
-  n_c ->> n_s:[cifrado] CHANNEL_CLOSE
-  n_c ->> n_s:[cifrado] DISCONNECT
-  n_c ->> n_s:FIN, ACK
-  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s: [cifrado] CHANNEL_CLOSE
+  n_c ->> n_s: [cifrado] DISCONNECT
+  n_c ->> n_s: FIN, ACK
+  n_s ->> n_c: FIN, ACK
 ```
 
 **Mensagens**
