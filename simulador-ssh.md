@@ -128,6 +128,58 @@ Acompanhe como tudo passa a ser cifrado depois do NEWKEYS.
 - Na aba Chaves e sessão: K, H e as seis chaves derivadas.
 - Na aba Captura: depois do NEWKEYS só aparecem "Encrypted packet".
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_c as Cliente SSH<br/>192.168.1.20
+  participant n_s as Servidor SSH<br/>203.0.113.22:22
+  Note over n_c,n_s: 0. Conexão TCP (porta 22)
+  n_c ->> n_s:SYN
+  n_s ->> n_c:SYN, ACK
+  n_c ->> n_s:ACK
+  Note over n_c,n_s: 1. Troca de versões (em claro)
+  n_c ->> n_s:SSH-2.0-OpenSSH_9.6p1 Ubun…
+  n_s ->> n_c:SSH-2.0-OpenSSH_9.6p1 Ubun…
+  Note over n_c,n_s: 2. Negociação de algoritmos (KEXINIT, em claro)
+  n_c ->> n_s:KEXINIT
+  n_s ->> n_c:KEXINIT
+  Note over n_c,n_s: 3. Troca de chaves e verificação do servidor
+  n_c ->> n_s:KEX_ECDH_INIT
+  n_s ->> n_c:KEX_ECDH_REPLY
+  n_s ->> n_c:NEWKEYS
+  n_c ->> n_s:NEWKEYS
+  Note over n_c,n_s: 4. Autenticação do usuário (cifrada)
+  n_c ->> n_s:[cifrado] SERVICE_REQUEST ssh-userauth
+  n_s ->> n_c:[cifrado] SERVICE_ACCEPT
+  n_c ->> n_s:[cifrado] USERAUTH_REQUEST none
+  n_s ->> n_c:[cifrado] USERAUTH_FAILURE
+  n_c ->> n_s:[cifrado] USERAUTH_REQUEST publickey (consulta)
+  n_s ->> n_c:[cifrado] USERAUTH_PK_OK
+  n_c ->> n_s:[cifrado] USERAUTH_REQUEST publickey (assinado)
+  n_s ->> n_c:[cifrado] USERAUTH_SUCCESS
+  Note over n_c,n_s: 5. Canal de sessão (cifrado)
+  n_c ->> n_s:[cifrado] CHANNEL_OPEN session
+  n_s ->> n_c:[cifrado] CHANNEL_OPEN_CONFIRMATION
+  n_c ->> n_s:[cifrado] CHANNEL_REQUEST pty-req
+  n_s ->> n_c:[cifrado] CHANNEL_SUCCESS
+  n_c ->> n_s:[cifrado] CHANNEL_REQUEST shell
+  n_s ->> n_c:[cifrado] CHANNEL_SUCCESS
+  n_s ->> n_c:[cifrado] CHANNEL_DATA "Welcome… aluno@srv:~$ "
+  n_c ->> n_s:[cifrado] CHANNEL_DATA "ls -l"
+  n_s ->> n_c:[cifrado] CHANNEL_DATA "total 8 ... relatorio.pdf"
+  n_c ->> n_s:[cifrado] CHANNEL_DATA "exit"
+  n_s ->> n_c:[cifrado] CHANNEL_REQUEST exit-status
+  Note over n_c,n_s: 6. Encerramento
+  n_s ->> n_c:[cifrado] CHANNEL_EOF
+  n_s ->> n_c:[cifrado] CHANNEL_CLOSE
+  n_c ->> n_s:[cifrado] CHANNEL_CLOSE
+  n_c ->> n_s:[cifrado] DISCONNECT (11) By application
+  n_c ->> n_s:FIN, ACK
+  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s:ACK
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -159,6 +211,58 @@ O cliente nunca viu este servidor. Com StrictHostKeyChecking=ask, o ssh mostra o
 - Depois disso, a conexão segue como no cenário moderno.
 - Teste StrictHostKeyChecking = yes (Ajustes avançados): o cliente recusa o servidor desconhecido.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_c as Cliente SSH<br/>192.168.1.20
+  participant n_s as Servidor SSH<br/>203.0.113.22:22
+  Note over n_c,n_s: 0. Conexão TCP (porta 22)
+  n_c ->> n_s:SYN
+  n_s ->> n_c:SYN, ACK
+  n_c ->> n_s:ACK
+  Note over n_c,n_s: 1. Troca de versões (em claro)
+  n_c ->> n_s:SSH-2.0-OpenSSH_9.6p1 Ubun…
+  n_s ->> n_c:SSH-2.0-OpenSSH_9.6p1 Ubun…
+  Note over n_c,n_s: 2. Negociação de algoritmos (KEXINIT, em claro)
+  n_c ->> n_s:KEXINIT
+  n_s ->> n_c:KEXINIT
+  Note over n_c,n_s: 3. Troca de chaves e verificação do servidor
+  n_c ->> n_s:KEX_ECDH_INIT
+  n_s ->> n_c:KEX_ECDH_REPLY
+  n_s ->> n_c:NEWKEYS
+  n_c ->> n_s:NEWKEYS
+  Note over n_c,n_s: 4. Autenticação do usuário (cifrada)
+  n_c ->> n_s:[cifrado] SERVICE_REQUEST ssh-userauth
+  n_s ->> n_c:[cifrado] SERVICE_ACCEPT
+  n_c ->> n_s:[cifrado] USERAUTH_REQUEST none
+  n_s ->> n_c:[cifrado] USERAUTH_FAILURE
+  n_c ->> n_s:[cifrado] USERAUTH_REQUEST publickey (consulta)
+  n_s ->> n_c:[cifrado] USERAUTH_PK_OK
+  n_c ->> n_s:[cifrado] USERAUTH_REQUEST publickey (assinado)
+  n_s ->> n_c:[cifrado] USERAUTH_SUCCESS
+  Note over n_c,n_s: 5. Canal de sessão (cifrado)
+  n_c ->> n_s:[cifrado] CHANNEL_OPEN session
+  n_s ->> n_c:[cifrado] CHANNEL_OPEN_CONFIRMATION
+  n_c ->> n_s:[cifrado] CHANNEL_REQUEST pty-req
+  n_s ->> n_c:[cifrado] CHANNEL_SUCCESS
+  n_c ->> n_s:[cifrado] CHANNEL_REQUEST shell
+  n_s ->> n_c:[cifrado] CHANNEL_SUCCESS
+  n_s ->> n_c:[cifrado] CHANNEL_DATA "Welcome… aluno@srv:~$ "
+  n_c ->> n_s:[cifrado] CHANNEL_DATA "ls -l"
+  n_s ->> n_c:[cifrado] CHANNEL_DATA "total 8 ... relatorio.pdf"
+  n_c ->> n_s:[cifrado] CHANNEL_DATA "exit"
+  n_s ->> n_c:[cifrado] CHANNEL_REQUEST exit-status
+  Note over n_c,n_s: 6. Encerramento
+  n_s ->> n_c:[cifrado] CHANNEL_EOF
+  n_s ->> n_c:[cifrado] CHANNEL_CLOSE
+  n_c ->> n_s:[cifrado] CHANNEL_CLOSE
+  n_c ->> n_s:[cifrado] DISCONNECT (11) By application
+  n_c ->> n_s:FIN, ACK
+  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s:ACK
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -185,6 +289,30 @@ Pode ser uma reinstalação legítima ou uma interceptação (MITM). A resposta 
 - O cliente aborta logo após o KEX_ECDH_REPLY, antes do NEWKEYS e de qualquer credencial.
 - Na aba Experimento: o fingerprint esperado e o recebido.
 - Ajustes avançados: com StrictHostKeyChecking = no o cliente segue, e a senha é desativada.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_c as Cliente SSH<br/>192.168.1.20
+  participant n_s as Servidor SSH<br/>203.0.113.22:22
+  Note over n_c,n_s: 0. Conexão TCP (porta 22)
+  n_c ->> n_s:SYN
+  n_s ->> n_c:SYN, ACK
+  n_c ->> n_s:ACK
+  Note over n_c,n_s: 1. Troca de versões (em claro)
+  n_c ->> n_s:SSH-2.0-OpenSSH_9.6p1 Ubun…
+  n_s ->> n_c:SSH-2.0-OpenSSH_9.6p1 Ubun…
+  Note over n_c,n_s: 2. Negociação de algoritmos (KEXINIT, em claro)
+  n_c ->> n_s:KEXINIT
+  n_s ->> n_c:KEXINIT
+  Note over n_c,n_s: 3. Troca de chaves e verificação do servidor
+  n_c ->> n_s:KEX_ECDH_INIT
+  n_s ->> n_c:KEX_ECDH_REPLY
+  n_c ->> n_s:FIN, ACK
+  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s:ACK
+```
 
 **Mensagens**
 
@@ -217,6 +345,28 @@ Veja a mensagem "no matching key exchange method found".
 - Nada foi cifrado nem enviado como credencial.
 - Troque o cliente para Intermediário: a conexão volta a funcionar.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_c as Cliente SSH<br/>192.168.1.20
+  participant n_s as Servidor SSH<br/>203.0.113.22:22
+  Note over n_c,n_s: 0. Conexão TCP (porta 22)
+  n_c ->> n_s:SYN
+  n_s ->> n_c:SYN, ACK
+  n_c ->> n_s:ACK
+  Note over n_c,n_s: 1. Troca de versões (em claro)
+  n_c ->> n_s:SSH-2.0-OpenSSH_5.3…
+  n_s ->> n_c:SSH-2.0-OpenSSH_9.6…
+  Note over n_c,n_s: 2. Negociação de algoritmos (KEXINIT, em claro)
+  n_c ->> n_s:KEXINIT
+  n_s ->> n_c:KEXINIT
+  n_c ->> n_s:DISCONNECT (3) KEY_EXCHANGE_FAILED
+  n_c ->> n_s:FIN, ACK
+  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s:ACK
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -243,6 +393,58 @@ Compare a nota na aba Configuração com a do cenário moderno.
 - Veja o evento "algoritmo fraco escolhido".
 - Aba Configuração: a nota de hardening cai.
 - Os marcadores da aba Mensagem destacam os algoritmos fracos oferecidos.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_c as Cliente SSH<br/>192.168.1.20
+  participant n_s as Servidor SSH<br/>203.0.113.22:22
+  Note over n_c,n_s: 0. Conexão TCP (porta 22)
+  n_c ->> n_s:SYN
+  n_s ->> n_c:SYN, ACK
+  n_c ->> n_s:ACK
+  Note over n_c,n_s: 1. Troca de versões (em claro)
+  n_c ->> n_s:SSH-2.0-OpenSSH_5.3…
+  n_s ->> n_c:SSH-2.0-OpenSSH_5.3…
+  Note over n_c,n_s: 2. Negociação de algoritmos (KEXINIT, em claro)
+  n_c ->> n_s:KEXINIT
+  n_s ->> n_c:KEXINIT
+  Note over n_c,n_s: 3. Troca de chaves e verificação do servidor
+  n_c ->> n_s:KEXDH_INIT
+  n_s ->> n_c:KEXDH_REPLY
+  n_s ->> n_c:NEWKEYS
+  n_c ->> n_s:NEWKEYS
+  Note over n_c,n_s: 4. Autenticação do usuário (cifrada)
+  n_c ->> n_s:[cifrado] SERVICE_REQUEST ssh-userauth
+  n_s ->> n_c:[cifrado] SERVICE_ACCEPT
+  n_c ->> n_s:[cifrado] USERAUTH_REQUEST none
+  n_s ->> n_c:[cifrado] USERAUTH_FAILURE
+  n_c ->> n_s:[cifrado] USERAUTH_REQUEST publickey (consulta)
+  n_s ->> n_c:[cifrado] USERAUTH_PK_OK
+  n_c ->> n_s:[cifrado] USERAUTH_REQUEST publickey (assinado)
+  n_s ->> n_c:[cifrado] USERAUTH_SUCCESS
+  Note over n_c,n_s: 5. Canal de sessão (cifrado)
+  n_c ->> n_s:[cifrado] CHANNEL_OPEN session
+  n_s ->> n_c:[cifrado] CHANNEL_OPEN_CONFIRMATION
+  n_c ->> n_s:[cifrado] CHANNEL_REQUEST pty-req
+  n_s ->> n_c:[cifrado] CHANNEL_SUCCESS
+  n_c ->> n_s:[cifrado] CHANNEL_REQUEST shell
+  n_s ->> n_c:[cifrado] CHANNEL_SUCCESS
+  n_s ->> n_c:[cifrado] CHANNEL_DATA "Welcome… aluno@srv:~$ "
+  n_c ->> n_s:[cifrado] CHANNEL_DATA "ls -l"
+  n_s ->> n_c:[cifrado] CHANNEL_DATA "total 8 ... relatorio.pdf"
+  n_c ->> n_s:[cifrado] CHANNEL_DATA "exit"
+  n_s ->> n_c:[cifrado] CHANNEL_REQUEST exit-status
+  Note over n_c,n_s: 6. Encerramento
+  n_s ->> n_c:[cifrado] CHANNEL_EOF
+  n_s ->> n_c:[cifrado] CHANNEL_CLOSE
+  n_c ->> n_s:[cifrado] CHANNEL_CLOSE
+  n_c ->> n_s:[cifrado] DISCONNECT (11) By application
+  n_c ->> n_s:FIN, ACK
+  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s:ACK
+```
 
 **Mensagens**
 
@@ -272,6 +474,56 @@ O cliente autentica com senha. Ela viaja cifrada dentro do canal, então ningué
 - Compare com a chave pública: nenhum segredo reutilizável viaja.
 - Aba Configuração: PasswordAuthentication yes reduz a nota.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_c as Cliente SSH<br/>192.168.1.20
+  participant n_s as Servidor SSH<br/>203.0.113.22:22
+  Note over n_c,n_s: 0. Conexão TCP (porta 22)
+  n_c ->> n_s:SYN
+  n_s ->> n_c:SYN, ACK
+  n_c ->> n_s:ACK
+  Note over n_c,n_s: 1. Troca de versões (em claro)
+  n_c ->> n_s:SSH-2.0-OpenSSH_9.6p1 Ubun…
+  n_s ->> n_c:SSH-2.0-OpenSSH_9.6p1 Ubun…
+  Note over n_c,n_s: 2. Negociação de algoritmos (KEXINIT, em claro)
+  n_c ->> n_s:KEXINIT
+  n_s ->> n_c:KEXINIT
+  Note over n_c,n_s: 3. Troca de chaves e verificação do servidor
+  n_c ->> n_s:KEX_ECDH_INIT
+  n_s ->> n_c:KEX_ECDH_REPLY
+  n_s ->> n_c:NEWKEYS
+  n_c ->> n_s:NEWKEYS
+  Note over n_c,n_s: 4. Autenticação do usuário (cifrada)
+  n_c ->> n_s:[cifrado] SERVICE_REQUEST ssh-userauth
+  n_s ->> n_c:[cifrado] SERVICE_ACCEPT
+  n_c ->> n_s:[cifrado] USERAUTH_REQUEST none
+  n_s ->> n_c:[cifrado] USERAUTH_FAILURE
+  n_c ->> n_s:[cifrado] USERAUTH_REQUEST password
+  n_s ->> n_c:[cifrado] USERAUTH_SUCCESS
+  Note over n_c,n_s: 5. Canal de sessão (cifrado)
+  n_c ->> n_s:[cifrado] CHANNEL_OPEN session
+  n_s ->> n_c:[cifrado] CHANNEL_OPEN_CONFIRMATION
+  n_c ->> n_s:[cifrado] CHANNEL_REQUEST pty-req
+  n_s ->> n_c:[cifrado] CHANNEL_SUCCESS
+  n_c ->> n_s:[cifrado] CHANNEL_REQUEST shell
+  n_s ->> n_c:[cifrado] CHANNEL_SUCCESS
+  n_s ->> n_c:[cifrado] CHANNEL_DATA "Welcome… aluno@srv:~$ "
+  n_c ->> n_s:[cifrado] CHANNEL_DATA "ls -l"
+  n_s ->> n_c:[cifrado] CHANNEL_DATA "total 8 ... relatorio.pdf"
+  n_c ->> n_s:[cifrado] CHANNEL_DATA "exit"
+  n_s ->> n_c:[cifrado] CHANNEL_REQUEST exit-status
+  Note over n_c,n_s: 6. Encerramento
+  n_s ->> n_c:[cifrado] CHANNEL_EOF
+  n_s ->> n_c:[cifrado] CHANNEL_CLOSE
+  n_c ->> n_s:[cifrado] CHANNEL_CLOSE
+  n_c ->> n_s:[cifrado] DISCONNECT (11) By application
+  n_c ->> n_s:FIN, ACK
+  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s:ACK
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -297,6 +549,38 @@ O servidor está com PasswordAuthentication no. A lista de métodos devolvida ao
 - A lista de métodos do USERAUTH_FAILURE ao método "none".
 - O cliente não envia nenhum USERAUTH_REQUEST password.
 - Aba Configuração: a nota sobe.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_c as Cliente SSH<br/>192.168.1.20
+  participant n_s as Servidor SSH<br/>203.0.113.22:22
+  Note over n_c,n_s: 0. Conexão TCP (porta 22)
+  n_c ->> n_s:SYN
+  n_s ->> n_c:SYN, ACK
+  n_c ->> n_s:ACK
+  Note over n_c,n_s: 1. Troca de versões (em claro)
+  n_c ->> n_s:SSH-2.0-OpenSSH_9.6p1 Ubun…
+  n_s ->> n_c:SSH-2.0-OpenSSH_9.6p1 Ubun…
+  Note over n_c,n_s: 2. Negociação de algoritmos (KEXINIT, em claro)
+  n_c ->> n_s:KEXINIT
+  n_s ->> n_c:KEXINIT
+  Note over n_c,n_s: 3. Troca de chaves e verificação do servidor
+  n_c ->> n_s:KEX_ECDH_INIT
+  n_s ->> n_c:KEX_ECDH_REPLY
+  n_s ->> n_c:NEWKEYS
+  n_c ->> n_s:NEWKEYS
+  Note over n_c,n_s: 4. Autenticação do usuário (cifrada)
+  n_c ->> n_s:[cifrado] SERVICE_REQUEST ssh-userauth
+  n_s ->> n_c:[cifrado] SERVICE_ACCEPT
+  n_c ->> n_s:[cifrado] USERAUTH_REQUEST none
+  n_s ->> n_c:[cifrado] USERAUTH_FAILURE
+  n_c ->> n_s:[cifrado] DISCONNECT (11) By application
+  n_c ->> n_s:FIN, ACK
+  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s:ACK
+```
 
 **Mensagens**
 
@@ -324,6 +608,43 @@ Isso só limita tentativas por conexão: o atacante pode reconectar. A defesa re
 - O DISCONNECT do servidor na 3ª falha (MaxAuthTries = 3).
 - Aba Configuração: as linhas do auth.log geradas.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_c as Cliente SSH<br/>192.168.1.20
+  participant n_s as Servidor SSH<br/>203.0.113.22:22
+  Note over n_c,n_s: 0. Conexão TCP (porta 22)
+  n_c ->> n_s:SYN
+  n_s ->> n_c:SYN, ACK
+  n_c ->> n_s:ACK
+  Note over n_c,n_s: 1. Troca de versões (em claro)
+  n_c ->> n_s:SSH-2.0-OpenSSH_9.6p1 Ubun…
+  n_s ->> n_c:SSH-2.0-OpenSSH_9.6p1 Ubun…
+  Note over n_c,n_s: 2. Negociação de algoritmos (KEXINIT, em claro)
+  n_c ->> n_s:KEXINIT
+  n_s ->> n_c:KEXINIT
+  Note over n_c,n_s: 3. Troca de chaves e verificação do servidor
+  n_c ->> n_s:KEX_ECDH_INIT
+  n_s ->> n_c:KEX_ECDH_REPLY
+  n_s ->> n_c:NEWKEYS
+  n_c ->> n_s:NEWKEYS
+  Note over n_c,n_s: 4. Autenticação do usuário (cifrada)
+  n_c ->> n_s:[cifrado] SERVICE_REQUEST ssh-userauth
+  n_s ->> n_c:[cifrado] SERVICE_ACCEPT
+  n_c ->> n_s:[cifrado] USERAUTH_REQUEST none
+  n_s ->> n_c:[cifrado] USERAUTH_FAILURE
+  n_c ->> n_s:[cifrado] USERAUTH_REQUEST password
+  n_s ->> n_c:[cifrado] USERAUTH_FAILURE
+  n_c ->> n_s:[cifrado] USERAUTH_REQUEST password
+  n_s ->> n_c:[cifrado] USERAUTH_FAILURE
+  n_c ->> n_s:[cifrado] USERAUTH_REQUEST password
+  n_s ->> n_c:[cifrado] DISCONNECT (2) Too many authentication failures
+  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s:FIN, ACK
+  n_s ->> n_c:ACK
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -349,6 +670,62 @@ O servidor exige duas etapas: chave pública e depois um código TOTP. A primeir
 - USERAUTH_FAILURE com "partial success" depois da chave.
 - O prompt do código e a resposta, ambos cifrados.
 - Desmarque "Credencial correta" para ver a falha do 2º fator.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_c as Cliente SSH<br/>192.168.1.20
+  participant n_s as Servidor SSH<br/>203.0.113.22:22
+  Note over n_c,n_s: 0. Conexão TCP (porta 22)
+  n_c ->> n_s:SYN
+  n_s ->> n_c:SYN, ACK
+  n_c ->> n_s:ACK
+  Note over n_c,n_s: 1. Troca de versões (em claro)
+  n_c ->> n_s:SSH-2.0-OpenSSH_9.6p1 Ubun…
+  n_s ->> n_c:SSH-2.0-OpenSSH_9.6p1 Ubun…
+  Note over n_c,n_s: 2. Negociação de algoritmos (KEXINIT, em claro)
+  n_c ->> n_s:KEXINIT
+  n_s ->> n_c:KEXINIT
+  Note over n_c,n_s: 3. Troca de chaves e verificação do servidor
+  n_c ->> n_s:KEX_ECDH_INIT
+  n_s ->> n_c:KEX_ECDH_REPLY
+  n_s ->> n_c:NEWKEYS
+  n_c ->> n_s:NEWKEYS
+  Note over n_c,n_s: 4. Autenticação do usuário (cifrada)
+  n_c ->> n_s:[cifrado] SERVICE_REQUEST ssh-userauth
+  n_s ->> n_c:[cifrado] SERVICE_ACCEPT
+  n_c ->> n_s:[cifrado] USERAUTH_REQUEST none
+  n_s ->> n_c:[cifrado] USERAUTH_FAILURE
+  n_c ->> n_s:[cifrado] USERAUTH_REQUEST publickey (consulta)
+  n_s ->> n_c:[cifrado] USERAUTH_PK_OK
+  n_c ->> n_s:[cifrado] USERAUTH_REQUEST publickey (assinado)
+  n_s ->> n_c:[cifrado] USERAUTH_FAILURE
+  n_c ->> n_s:[cifrado] USERAUTH_REQUEST keyboard-interactive
+  n_s ->> n_c:[cifrado] USERAUTH_INFO_REQUEST "Verification code:"
+  n_c ->> n_s:[cifrado] USERAUTH_INFO_RESPONSE
+  n_s ->> n_c:[cifrado] USERAUTH_SUCCESS
+  Note over n_c,n_s: 5. Canal de sessão (cifrado)
+  n_c ->> n_s:[cifrado] CHANNEL_OPEN session
+  n_s ->> n_c:[cifrado] CHANNEL_OPEN_CONFIRMATION
+  n_c ->> n_s:[cifrado] CHANNEL_REQUEST pty-req
+  n_s ->> n_c:[cifrado] CHANNEL_SUCCESS
+  n_c ->> n_s:[cifrado] CHANNEL_REQUEST shell
+  n_s ->> n_c:[cifrado] CHANNEL_SUCCESS
+  n_s ->> n_c:[cifrado] CHANNEL_DATA "Welcome… aluno@srv:~$ "
+  n_c ->> n_s:[cifrado] CHANNEL_DATA "ls -l"
+  n_s ->> n_c:[cifrado] CHANNEL_DATA "total 8 ... relatorio.pdf"
+  n_c ->> n_s:[cifrado] CHANNEL_DATA "exit"
+  n_s ->> n_c:[cifrado] CHANNEL_REQUEST exit-status
+  Note over n_c,n_s: 6. Encerramento
+  n_s ->> n_c:[cifrado] CHANNEL_EOF
+  n_s ->> n_c:[cifrado] CHANNEL_CLOSE
+  n_c ->> n_s:[cifrado] CHANNEL_CLOSE
+  n_c ->> n_s:[cifrado] DISCONNECT (11) By application
+  n_c ->> n_s:FIN, ACK
+  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s:ACK
+```
 
 **Mensagens**
 
@@ -376,6 +753,44 @@ O usuário root tenta entrar por senha, mesmo com a credencial correta. PermitRo
 - A senha correta é recusada, e o evento do servidor explica o motivo.
 - Troque PermitRootLogin para yes (Ajustes avançados) e veja a diferença.
 - O contador de falhas aumenta.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_c as Cliente SSH<br/>192.168.1.20
+  participant n_s as Servidor SSH<br/>203.0.113.22:22
+  Note over n_c,n_s: 0. Conexão TCP (porta 22)
+  n_c ->> n_s:SYN
+  n_s ->> n_c:SYN, ACK
+  n_c ->> n_s:ACK
+  Note over n_c,n_s: 1. Troca de versões (em claro)
+  n_c ->> n_s:SSH-2.0-OpenSSH_9.6p1 Ubun…
+  n_s ->> n_c:SSH-2.0-OpenSSH_9.6p1 Ubun…
+  Note over n_c,n_s: 2. Negociação de algoritmos (KEXINIT, em claro)
+  n_c ->> n_s:KEXINIT
+  n_s ->> n_c:KEXINIT
+  Note over n_c,n_s: 3. Troca de chaves e verificação do servidor
+  n_c ->> n_s:KEX_ECDH_INIT
+  n_s ->> n_c:KEX_ECDH_REPLY
+  n_s ->> n_c:NEWKEYS
+  n_c ->> n_s:NEWKEYS
+  Note over n_c,n_s: 4. Autenticação do usuário (cifrada)
+  n_c ->> n_s:[cifrado] SERVICE_REQUEST ssh-userauth
+  n_s ->> n_c:[cifrado] SERVICE_ACCEPT
+  n_c ->> n_s:[cifrado] USERAUTH_REQUEST none
+  n_s ->> n_c:[cifrado] USERAUTH_FAILURE
+  n_c ->> n_s:[cifrado] USERAUTH_REQUEST password
+  n_s ->> n_c:[cifrado] USERAUTH_FAILURE
+  n_c ->> n_s:[cifrado] USERAUTH_REQUEST password
+  n_s ->> n_c:[cifrado] USERAUTH_FAILURE
+  n_c ->> n_s:[cifrado] USERAUTH_REQUEST password
+  n_s ->> n_c:[cifrado] USERAUTH_FAILURE
+  n_c ->> n_s:[cifrado] DISCONNECT (11) By application
+  n_c ->> n_s:FIN, ACK
+  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s:ACK
+```
 
 **Mensagens**
 
@@ -406,6 +821,53 @@ Em vez de um shell, o cliente executa um único comando (`ssh servidor uname -a`
 - CHANNEL_DATA com a saída, depois exit-status.
 - Não há pty-req: não é uma sessão interativa.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_c as Cliente SSH<br/>192.168.1.20
+  participant n_s as Servidor SSH<br/>203.0.113.22:22
+  Note over n_c,n_s: 0. Conexão TCP (porta 22)
+  n_c ->> n_s:SYN
+  n_s ->> n_c:SYN, ACK
+  n_c ->> n_s:ACK
+  Note over n_c,n_s: 1. Troca de versões (em claro)
+  n_c ->> n_s:SSH-2.0-OpenSSH_9.6p1 Ubun…
+  n_s ->> n_c:SSH-2.0-OpenSSH_9.6p1 Ubun…
+  Note over n_c,n_s: 2. Negociação de algoritmos (KEXINIT, em claro)
+  n_c ->> n_s:KEXINIT
+  n_s ->> n_c:KEXINIT
+  Note over n_c,n_s: 3. Troca de chaves e verificação do servidor
+  n_c ->> n_s:KEX_ECDH_INIT
+  n_s ->> n_c:KEX_ECDH_REPLY
+  n_s ->> n_c:NEWKEYS
+  n_c ->> n_s:NEWKEYS
+  Note over n_c,n_s: 4. Autenticação do usuário (cifrada)
+  n_c ->> n_s:[cifrado] SERVICE_REQUEST ssh-userauth
+  n_s ->> n_c:[cifrado] SERVICE_ACCEPT
+  n_c ->> n_s:[cifrado] USERAUTH_REQUEST none
+  n_s ->> n_c:[cifrado] USERAUTH_FAILURE
+  n_c ->> n_s:[cifrado] USERAUTH_REQUEST publickey (consulta)
+  n_s ->> n_c:[cifrado] USERAUTH_PK_OK
+  n_c ->> n_s:[cifrado] USERAUTH_REQUEST publickey (assinado)
+  n_s ->> n_c:[cifrado] USERAUTH_SUCCESS
+  Note over n_c,n_s: 5. Canal de sessão (cifrado)
+  n_c ->> n_s:[cifrado] CHANNEL_OPEN session
+  n_s ->> n_c:[cifrado] CHANNEL_OPEN_CONFIRMATION
+  n_c ->> n_s:[cifrado] CHANNEL_REQUEST exec
+  n_s ->> n_c:[cifrado] CHANNEL_SUCCESS
+  n_s ->> n_c:[cifrado] CHANNEL_DATA "Linux srv 6.5.0 x86_64"
+  n_s ->> n_c:[cifrado] CHANNEL_REQUEST exit-status
+  Note over n_c,n_s: 6. Encerramento
+  n_s ->> n_c:[cifrado] CHANNEL_EOF
+  n_s ->> n_c:[cifrado] CHANNEL_CLOSE
+  n_c ->> n_s:[cifrado] CHANNEL_CLOSE
+  n_c ->> n_s:[cifrado] DISCONNECT (11) By application
+  n_c ->> n_s:FIN, ACK
+  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s:ACK
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -432,6 +894,62 @@ O SFTP é um subsistema do SSH: abre um canal, pede o subsistema e troca pacotes
 - Os pacotes SFTP aparecem dentro de CHANNEL_DATA (cifrados).
 - CHANNEL_WINDOW_ADJUST libera mais envio.
 - Na captura, nada indica que é uma transferência de arquivo.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_c as Cliente SSH<br/>192.168.1.20
+  participant n_s as Servidor SSH<br/>203.0.113.22:22
+  Note over n_c,n_s: 0. Conexão TCP (porta 22)
+  n_c ->> n_s:SYN
+  n_s ->> n_c:SYN, ACK
+  n_c ->> n_s:ACK
+  Note over n_c,n_s: 1. Troca de versões (em claro)
+  n_c ->> n_s:SSH-2.0-OpenSSH_9.6p1 Ubun…
+  n_s ->> n_c:SSH-2.0-OpenSSH_9.6p1 Ubun…
+  Note over n_c,n_s: 2. Negociação de algoritmos (KEXINIT, em claro)
+  n_c ->> n_s:KEXINIT
+  n_s ->> n_c:KEXINIT
+  Note over n_c,n_s: 3. Troca de chaves e verificação do servidor
+  n_c ->> n_s:KEX_ECDH_INIT
+  n_s ->> n_c:KEX_ECDH_REPLY
+  n_s ->> n_c:NEWKEYS
+  n_c ->> n_s:NEWKEYS
+  Note over n_c,n_s: 4. Autenticação do usuário (cifrada)
+  n_c ->> n_s:[cifrado] SERVICE_REQUEST ssh-userauth
+  n_s ->> n_c:[cifrado] SERVICE_ACCEPT
+  n_c ->> n_s:[cifrado] USERAUTH_REQUEST none
+  n_s ->> n_c:[cifrado] USERAUTH_FAILURE
+  n_c ->> n_s:[cifrado] USERAUTH_REQUEST publickey (consulta)
+  n_s ->> n_c:[cifrado] USERAUTH_PK_OK
+  n_c ->> n_s:[cifrado] USERAUTH_REQUEST publickey (assinado)
+  n_s ->> n_c:[cifrado] USERAUTH_SUCCESS
+  Note over n_c,n_s: 5. Canal de sessão (cifrado)
+  n_c ->> n_s:[cifrado] CHANNEL_OPEN session
+  n_s ->> n_c:[cifrado] CHANNEL_OPEN_CONFIRMATION
+  n_c ->> n_s:[cifrado] CHANNEL_REQUEST subsystem sftp
+  n_s ->> n_c:[cifrado] CHANNEL_SUCCESS
+  n_c ->> n_s:[cifrado] CHANNEL_DATA SFTP INIT (v3)
+  n_s ->> n_c:[cifrado] CHANNEL_DATA SFTP VERSION (v3)
+  n_c ->> n_s:[cifrado] CHANNEL_DATA SFTP OPEN relatorio.pdf
+  n_s ->> n_c:[cifrado] CHANNEL_DATA SFTP HANDLE
+  n_c ->> n_s:[cifrado] CHANNEL_DATA SFTP READ 0..32768
+  n_s ->> n_c:[cifrado] CHANNEL_DATA SFTP DATA 32 kB
+  n_c ->> n_s:[cifrado] CHANNEL_DATA SFTP READ 32768..65536
+  n_s ->> n_c:[cifrado] CHANNEL_DATA SFTP DATA 32 kB
+  n_c ->> n_s:[cifrado] CHANNEL_WINDOW_ADJUST
+  n_c ->> n_s:[cifrado] CHANNEL_DATA SFTP CLOSE
+  n_s ->> n_c:[cifrado] CHANNEL_DATA SFTP STATUS OK
+  Note over n_c,n_s: 6. Encerramento
+  n_s ->> n_c:[cifrado] CHANNEL_EOF
+  n_s ->> n_c:[cifrado] CHANNEL_CLOSE
+  n_c ->> n_s:[cifrado] CHANNEL_CLOSE
+  n_c ->> n_s:[cifrado] DISCONNECT (11) By application
+  n_c ->> n_s:FIN, ACK
+  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s:ACK
+```
 
 **Mensagens**
 
@@ -460,6 +978,60 @@ Prefira ProxyJump, que não expõe o agente.
 - CHANNEL_REQUEST auth-agent-req no início da sessão.
 - O evento do servidor avisa do risco.
 - Alternativa: ProxyJump, que nunca expõe o agente.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_c as Cliente SSH<br/>192.168.1.20
+  participant n_s as Servidor SSH<br/>203.0.113.22:22
+  Note over n_c,n_s: 0. Conexão TCP (porta 22)
+  n_c ->> n_s:SYN
+  n_s ->> n_c:SYN, ACK
+  n_c ->> n_s:ACK
+  Note over n_c,n_s: 1. Troca de versões (em claro)
+  n_c ->> n_s:SSH-2.0-OpenSSH_9.6p1 Ubun…
+  n_s ->> n_c:SSH-2.0-OpenSSH_9.6p1 Ubun…
+  Note over n_c,n_s: 2. Negociação de algoritmos (KEXINIT, em claro)
+  n_c ->> n_s:KEXINIT
+  n_s ->> n_c:KEXINIT
+  Note over n_c,n_s: 3. Troca de chaves e verificação do servidor
+  n_c ->> n_s:KEX_ECDH_INIT
+  n_s ->> n_c:KEX_ECDH_REPLY
+  n_s ->> n_c:NEWKEYS
+  n_c ->> n_s:NEWKEYS
+  Note over n_c,n_s: 4. Autenticação do usuário (cifrada)
+  n_c ->> n_s:[cifrado] SERVICE_REQUEST ssh-userauth
+  n_s ->> n_c:[cifrado] SERVICE_ACCEPT
+  n_c ->> n_s:[cifrado] USERAUTH_REQUEST none
+  n_s ->> n_c:[cifrado] USERAUTH_FAILURE
+  n_c ->> n_s:[cifrado] USERAUTH_REQUEST publickey (consulta)
+  n_s ->> n_c:[cifrado] USERAUTH_PK_OK
+  n_c ->> n_s:[cifrado] USERAUTH_REQUEST publickey (assinado)
+  n_s ->> n_c:[cifrado] USERAUTH_SUCCESS
+  Note over n_c,n_s: 5. Canal de sessão (cifrado)
+  n_c ->> n_s:[cifrado] CHANNEL_OPEN session
+  n_s ->> n_c:[cifrado] CHANNEL_OPEN_CONFIRMATION
+  n_c ->> n_s:[cifrado] CHANNEL_REQUEST auth-agent-req
+  n_s ->> n_c:[cifrado] CHANNEL_SUCCESS
+  n_c ->> n_s:[cifrado] CHANNEL_REQUEST pty-req
+  n_s ->> n_c:[cifrado] CHANNEL_SUCCESS
+  n_c ->> n_s:[cifrado] CHANNEL_REQUEST shell
+  n_s ->> n_c:[cifrado] CHANNEL_SUCCESS
+  n_s ->> n_c:[cifrado] CHANNEL_DATA "Welcome… aluno@srv:~$ "
+  n_c ->> n_s:[cifrado] CHANNEL_DATA "ls -l"
+  n_s ->> n_c:[cifrado] CHANNEL_DATA "total 8 ... relatorio.pdf"
+  n_c ->> n_s:[cifrado] CHANNEL_DATA "exit"
+  n_s ->> n_c:[cifrado] CHANNEL_REQUEST exit-status
+  Note over n_c,n_s: 6. Encerramento
+  n_s ->> n_c:[cifrado] CHANNEL_EOF
+  n_s ->> n_c:[cifrado] CHANNEL_CLOSE
+  n_c ->> n_s:[cifrado] CHANNEL_CLOSE
+  n_c ->> n_s:[cifrado] DISCONNECT (11) By application
+  n_c ->> n_s:FIN, ACK
+  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s:ACK
+```
 
 **Mensagens**
 
@@ -492,6 +1064,34 @@ Uma porta do cliente (5433) leva ao banco interno, passando pelo servidor SSH. O
 - CHANNEL_OPEN direct-tcpip com host e porta de destino.
 - O destino vê a origem como o servidor SSH.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_a as Aplicação (psql)<br/>127.0.0.1:50122
+  participant n_c as Cliente SSH<br/>127.0.0.1:5433
+  participant n_s as Servidor SSH<br/>203.0.113.22:22
+  participant n_d as Banco interno<br/>10.0.0.50:5432
+  Note over n_a,n_d: Túnel local: ssh -L 5433:db.interno:5432 aluno@servidor
+  n_a ->> n_c:SYN 127.0.0.1:5433
+  n_c ->> n_s:[cifrado] CHANNEL_OPEN direct-tcpip db.interno:5432
+  n_s ->> n_d:SYN db.interno:5432
+  n_d ->> n_s:SYN, ACK
+  n_s ->> n_c:[cifrado] CHANNEL_OPEN_CONFIRMATION
+  n_c ->> n_a:SYN, ACK
+  Note over n_a,n_d: Dados pelo túnel
+  n_a ->> n_c:SELECT * FROM notas
+  n_c ->> n_s:[cifrado] CHANNEL_DATA (consulta)
+  n_s ->> n_d:SELECT * FROM notas
+  n_d ->> n_s:resultado (linhas)
+  n_s ->> n_c:[cifrado] CHANNEL_DATA (resultado)
+  n_c ->> n_a:resultado (linhas)
+  Note over n_a,n_d: Encerramento do túnel
+  n_a ->> n_c:FIN
+  n_c ->> n_s:[cifrado] CHANNEL_EOF + CHANNEL_CLOSE
+  n_s ->> n_d:FIN
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -517,6 +1117,33 @@ O servidor abre a porta 9000 e encaminha as conexões de volta ao serviço local
 - GLOBAL_REQUEST tcpip-forward e REQUEST_SUCCESS.
 - O usuário externo chega ao serviço local pelo servidor.
 - Evento de aviso: o serviço local ficou exposto.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_x as Usuário externo<br/>198.51.100.7
+  participant n_s as Servidor SSH<br/>203.0.113.22:22
+  participant n_c as Cliente SSH<br/>192.168.1.20
+  participant n_a as Serviço local<br/>127.0.0.1:3000
+  Note over n_x,n_a: Túnel remoto: ssh -R 9000:localhost:3000 aluno@servidor
+  n_c ->> n_s:[cifrado] GLOBAL_REQUEST tcpip-forward 0.0.0.0:9000
+  n_s ->> n_c:[cifrado] REQUEST_SUCCESS
+  Note over n_x,n_a: Conexão de um usuário externo
+  n_x ->> n_s:SYN :9000
+  n_s ->> n_x:SYN, ACK
+  n_s ->> n_c:[cifrado] CHANNEL_OPEN forwarded-tcpip 0.0.0.0:9000
+  n_c ->> n_a:SYN 127.0.0.1:3000
+  n_a ->> n_c:SYN, ACK
+  n_c ->> n_s:[cifrado] CHANNEL_OPEN_CONFIRMATION
+  Note over n_x,n_a: Dados pelo túnel
+  n_x ->> n_s:GET / HTTP/1.1
+  n_s ->> n_c:[cifrado] CHANNEL_DATA (GET /)
+  n_c ->> n_a:GET / HTTP/1.1
+  n_a ->> n_c:HTTP/1.1 200 OK
+  n_c ->> n_s:[cifrado] CHANNEL_DATA (200 OK)
+  n_s ->> n_x:HTTP/1.1 200 OK
+```
 
 **Mensagens**
 
@@ -544,6 +1171,22 @@ Com o padrão (GatewayPorts no), a porta remota só existe no loopback do servid
 - Compare com o cenário com GatewayPorts ligado.
 - O túnel em si foi aberto: só está restrito ao próprio servidor.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_x as Usuário externo<br/>198.51.100.7
+  participant n_s as Servidor SSH<br/>203.0.113.22:22
+  participant n_c as Cliente SSH<br/>192.168.1.20
+  participant n_a as Serviço local<br/>127.0.0.1:3000
+  Note over n_x,n_a: Túnel remoto: ssh -R 9000:localhost:3000 aluno@servidor
+  n_c ->> n_s:[cifrado] GLOBAL_REQUEST tcpip-forward 127.0.0.1:9000
+  n_s ->> n_c:[cifrado] REQUEST_SUCCESS
+  Note over n_x,n_a: Conexão de um usuário externo
+  n_x ->> n_s:SYN :9000
+  n_s ->> n_x:RST (porta fechada)
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -569,6 +1212,32 @@ O cliente SSH vira um proxy SOCKS5. Cada destino pedido pelo navegador abre um c
 - SOCKS5 CONNECT com o nome do site.
 - O ClientHello do TLS passa em CHANNEL_DATA.
 - Evento: o servidor SSH não vê o conteúdo do HTTPS.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_b as Navegador<br/>127.0.0.1:50300
+  participant n_c as Cliente SSH (SOCKS5)<br/>127.0.0.1:1080
+  participant n_s as Servidor SSH<br/>203.0.113.22:22
+  participant n_d as Site de destino<br/>93.184.216.34:443
+  Note over n_b,n_d: Proxy dinâmico: ssh -D 1080 aluno@servidor
+  n_b ->> n_c:SOCKS5 saudação (sem autenticação)
+  n_c ->> n_b:SOCKS5 método escolhido
+  n_b ->> n_c:SOCKS5 CONNECT example.org:443
+  n_c ->> n_s:[cifrado] CHANNEL_OPEN direct-tcpip example.org:443
+  n_s ->> n_d:SYN example.org:443
+  n_d ->> n_s:SYN, ACK
+  n_s ->> n_c:[cifrado] CHANNEL_OPEN_CONFIRMATION
+  n_c ->> n_b:SOCKS5 resposta: sucesso
+  Note over n_b,n_d: Dados pelo proxy
+  n_b ->> n_c:TLS ClientHello
+  n_c ->> n_s:[cifrado] CHANNEL_DATA (ClientHello)
+  n_s ->> n_d:TLS ClientHello
+  n_d ->> n_s:TLS ServerHello, Certificate
+  n_s ->> n_c:[cifrado] CHANNEL_DATA (ServerHello)
+  n_c ->> n_b:TLS ServerHello, Certificate
+```
 
 **Mensagens**
 
@@ -596,6 +1265,29 @@ O cliente chega a um alvo interno passando por um bastion. Dentro do canal abert
 - O KEX_ECDH_REPLY interno traz a chave do alvo.
 - Mude "Chave do servidor" para Diferente: o cliente recusa o alvo, mesmo pelo bastion.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_c as Cliente<br/>192.168.1.20
+  participant n_j as Bastion (ProxyJump)<br/>203.0.113.22:22
+  participant n_t as Alvo interno<br/>10.0.0.50:22
+  Note over n_c,n_t: ProxyJump: ssh -J aluno@bastion aluno@alvo
+  n_c ->> n_j:[cifrado] CHANNEL_OPEN direct-tcpip 10.0.0.50:22
+  n_j ->> n_t:SYN :22
+  n_t ->> n_j:SYN, ACK
+  n_j ->> n_c:[cifrado] CHANNEL_OPEN_CONFIRMATION
+  Note over n_c,n_t: Sessão SSH interna (cliente ↔ alvo), dentro do canal
+  n_c ->> n_t:SSH-2.0 (banner interno)
+  n_t ->> n_c:SSH-2.0 (banner do alvo)
+  n_c ->> n_t:KEXINIT + KEX_ECDH_INIT
+  n_t ->> n_c:KEX_ECDH_REPLY (chave de host do ALVO)
+  n_c ->> n_t:NEWKEYS
+  n_c ->> n_t:[cifrado] USERAUTH publickey (assinado)
+  n_t ->> n_c:[cifrado] USERAUTH_SUCCESS
+  n_c ->> n_t:[cifrado] CHANNEL_DATA (shell)
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -620,6 +1312,21 @@ O servidor está com AllowTcpForwarding no. O pedido direct-tcpip recebe CHANNEL
 - A recusa vem do servidor, depois do pedido do cliente.
 - O cliente fecha a conexão local.
 - Aba Configuração: a regra aparece no sshd_config.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_a as Aplicação (psql)<br/>127.0.0.1:50122
+  participant n_c as Cliente SSH<br/>127.0.0.1:5433
+  participant n_s as Servidor SSH<br/>203.0.113.22:22
+  participant n_d as Banco interno<br/>10.0.0.50:5432
+  Note over n_a,n_d: Túnel local: ssh -L 5433:db.interno:5432 aluno@servidor
+  n_a ->> n_c:SYN 127.0.0.1:5433
+  n_c ->> n_s:[cifrado] CHANNEL_OPEN direct-tcpip db.interno:5432
+  n_s ->> n_c:[cifrado] CHANNEL_OPEN_FAILURE (1) administratively prohibited
+  n_c ->> n_a:RST
+```
 
 **Mensagens**
 

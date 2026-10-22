@@ -123,6 +123,33 @@ Navegador e servidor modernos. O ClientHello já leva a metade do ECDHE (key_sha
 - Depois do ServerHello, as setas ficam verdes com cadeado.
 - Na aba Chaves e sessão: segredo ECDHE e chaves de handshake e de aplicação.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_c as Navegador<br/>192.168.1.20
+  participant n_s as Servidor HTTPS<br/>203.0.113.80:443
+  n_c ->> n_s:SYN
+  n_s ->> n_c:SYN, ACK
+  n_c ->> n_s:ACK
+  Note over n_c,n_s: 1. Handshake TLS: ClientHello
+  n_c ->> n_s:Client Hello
+  Note over n_c,n_s: 2. ServerHello e chaves de handshake
+  n_s ->> n_c:Server Hello
+  n_s ->> n_c:[cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
+  Note over n_c,n_s: 3. Finished e dados da aplicação
+  n_c ->> n_s:[cifrado] Finished
+  n_c ->> n_s:[cifrado] HTTP/2 GET /
+  n_s ->> n_c:[cifrado] HTTP/2 200 OK
+  n_s ->> n_c:[cifrado] NewSessionTicket
+  Note over n_c,n_s: Encerramento
+  n_c ->> n_s:[cifrado] Alert: close_notify
+  n_s ->> n_c:[cifrado] Alert: close_notify
+  n_c ->> n_s:FIN, ACK
+  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s:ACK
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -151,6 +178,35 @@ Os dois lados só falam TLS 1.2. O handshake leva 2 RTT: ClientHello e ServerHel
 - Dois ciclos de ida e volta antes dos dados.
 - O Finished e o NewSessionTicket já vão cifrados.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_c as Navegador<br/>192.168.1.20
+  participant n_s as Servidor HTTPS<br/>203.0.113.80:443
+  n_c ->> n_s:SYN
+  n_s ->> n_c:SYN, ACK
+  n_c ->> n_s:ACK
+  Note over n_c,n_s: 1. Handshake TLS: ClientHello
+  n_c ->> n_s:Client Hello
+  Note over n_c,n_s: 2. ServerHello, certificado e troca de chaves (em claro)
+  n_s ->> n_c:Server Hello
+  n_s ->> n_c:Certificate, Server Key Exchange, Server Hello Done
+  Note over n_c,n_s: 3. Troca de chaves do cliente e Finished
+  n_c ->> n_s:Client Key Exchange
+  n_c ->> n_s:[cifrado] Change Cipher Spec, Finished
+  n_s ->> n_c:[cifrado] New Session Ticket, Change Cipher Spec, Finished
+  Note over n_c,n_s: 4. Dados da aplicação
+  n_c ->> n_s:[cifrado] HTTP/2 GET /
+  n_s ->> n_c:[cifrado] HTTP/2 200 OK
+  Note over n_c,n_s: Encerramento
+  n_c ->> n_s:[cifrado] Alert: close_notify
+  n_s ->> n_c:[cifrado] Alert: close_notify
+  n_c ->> n_s:FIN, ACK
+  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s:ACK
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -178,6 +234,33 @@ O navegador já visitou o site e tem um ticket (PSK) do NewSessionTicket. O Clie
 - O voo do servidor sem Certificate nem CertificateVerify.
 - Estado "verificado (ticket)" no painel.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_c as Navegador<br/>192.168.1.20
+  participant n_s as Servidor HTTPS<br/>203.0.113.80:443
+  n_c ->> n_s:SYN
+  n_s ->> n_c:SYN, ACK
+  n_c ->> n_s:ACK
+  Note over n_c,n_s: 1. Handshake TLS: ClientHello
+  n_c ->> n_s:Client Hello
+  Note over n_c,n_s: 2. ServerHello e chaves de handshake
+  n_s ->> n_c:Server Hello
+  n_s ->> n_c:[cifrado] EncryptedExtensions, Finished
+  Note over n_c,n_s: 3. Finished e dados da aplicação
+  n_c ->> n_s:[cifrado] Finished
+  n_c ->> n_s:[cifrado] HTTP/2 GET /
+  n_s ->> n_c:[cifrado] HTTP/2 200 OK
+  n_s ->> n_c:[cifrado] NewSessionTicket
+  Note over n_c,n_s: Encerramento
+  n_c ->> n_s:[cifrado] Alert: close_notify
+  n_s ->> n_c:[cifrado] Alert: close_notify
+  n_c ->> n_s:FIN, ACK
+  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s:ACK
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -202,6 +285,33 @@ Com 0-RTT, a requisição sai junto com o ClientHello, antes de qualquer respost
 - A requisição sai no primeiro voo, antes do ServerHello.
 - O evento de aviso sobre replay.
 - A resposta pode sair antes do Finished do cliente (0,5 RTT).
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_c as Navegador<br/>192.168.1.20
+  participant n_s as Servidor HTTPS<br/>203.0.113.80:443
+  n_c ->> n_s:SYN
+  n_s ->> n_c:SYN, ACK
+  n_c ->> n_s:ACK
+  Note over n_c,n_s: 1. Handshake TLS: ClientHello
+  n_c ->> n_s:Client Hello
+  n_c ->> n_s:[cifrado] GET / (0-RTT, dados antecipados)
+  Note over n_c,n_s: 2. ServerHello e chaves de handshake
+  n_s ->> n_c:Server Hello
+  n_s ->> n_c:[cifrado] EncryptedExtensions, Finished
+  n_s ->> n_c:[cifrado] HTTP/2 200 OK (0,5-RTT)
+  Note over n_c,n_s: 3. Finished e dados da aplicação
+  n_c ->> n_s:[cifrado] EndOfEarlyData, Finished
+  n_s ->> n_c:[cifrado] NewSessionTicket
+  Note over n_c,n_s: Encerramento
+  n_c ->> n_s:[cifrado] Alert: close_notify
+  n_s ->> n_c:[cifrado] Alert: close_notify
+  n_c ->> n_s:FIN, ACK
+  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s:ACK
+```
 
 **Mensagens**
 
@@ -228,6 +338,33 @@ O servidor envia CertificateRequest e o cliente apresenta o próprio certificado
 - CertificateRequest no voo do servidor.
 - Certificate e CertificateVerify do cliente.
 - Estado "Cliente autenticado (mTLS)".
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_c as Navegador<br/>192.168.1.20
+  participant n_s as Servidor HTTPS<br/>203.0.113.80:443
+  n_c ->> n_s:SYN
+  n_s ->> n_c:SYN, ACK
+  n_c ->> n_s:ACK
+  Note over n_c,n_s: 1. Handshake TLS: ClientHello
+  n_c ->> n_s:Client Hello
+  Note over n_c,n_s: 2. ServerHello e chaves de handshake
+  n_s ->> n_c:Server Hello
+  n_s ->> n_c:[cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
+  Note over n_c,n_s: 3. Finished e dados da aplicação
+  n_c ->> n_s:[cifrado] Certificate, CertificateVerify, Finished
+  n_c ->> n_s:[cifrado] HTTP/2 GET /
+  n_s ->> n_c:[cifrado] HTTP/2 200 OK
+  n_s ->> n_c:[cifrado] NewSessionTicket
+  Note over n_c,n_s: Encerramento
+  n_c ->> n_s:[cifrado] Alert: close_notify
+  n_s ->> n_c:[cifrado] Alert: close_notify
+  n_c ->> n_s:FIN, ACK
+  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s:ACK
+```
 
 **Mensagens**
 
@@ -258,6 +395,23 @@ Um navegador antigo (só TLS 1.0 e 1.1) tenta falar com um servidor moderno. Nã
 - O alerta em claro do servidor.
 - Nenhuma credencial ou dado foi enviado.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_c as Navegador<br/>192.168.1.20
+  participant n_s as Servidor HTTPS<br/>203.0.113.80:443
+  n_c ->> n_s:SYN
+  n_s ->> n_c:SYN, ACK
+  n_c ->> n_s:ACK
+  Note over n_c,n_s: 1. Handshake TLS: ClientHello
+  n_c ->> n_s:Client Hello
+  n_s ->> n_c:Alert: protocol_version (fatal)
+  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s:FIN, ACK
+  n_s ->> n_c:ACK
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -282,6 +436,23 @@ Há versão em comum, mas as únicas cifras de ambos usam troca RSA, e o certifi
 - A lista de cifras no ClientHello.
 - O alerta handshake_failure.
 - Mude "Chave do certificado" para RSA (Ajustes avançados) e veja funcionar.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_c as Navegador<br/>192.168.1.20
+  participant n_s as Servidor HTTPS<br/>203.0.113.80:443
+  n_c ->> n_s:SYN
+  n_s ->> n_c:SYN, ACK
+  n_c ->> n_s:ACK
+  Note over n_c,n_s: 1. Handshake TLS: ClientHello
+  n_c ->> n_s:Client Hello
+  n_s ->> n_c:Alert: handshake_failure (fatal)
+  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s:FIN, ACK
+  n_s ->> n_c:ACK
+```
 
 **Mensagens**
 
@@ -308,6 +479,35 @@ Os dois lados negociam TLS 1.1 com RSA e CBC. Funciona, mas o segredo viaja cifr
 - Estado "Sigilo futuro: NÃO (RSA)".
 - Nota de hardening baixa na aba Configuração.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_c as Navegador<br/>192.168.1.20
+  participant n_s as Servidor HTTPS<br/>203.0.113.80:443
+  n_c ->> n_s:SYN
+  n_s ->> n_c:SYN, ACK
+  n_c ->> n_s:ACK
+  Note over n_c,n_s: 1. Handshake TLS: ClientHello
+  n_c ->> n_s:Client Hello
+  Note over n_c,n_s: 2. ServerHello, certificado e troca de chaves (em claro)
+  n_s ->> n_c:Server Hello
+  n_s ->> n_c:Certificate, Server Hello Done
+  Note over n_c,n_s: 3. Troca de chaves do cliente e Finished
+  n_c ->> n_s:Client Key Exchange
+  n_c ->> n_s:[cifrado] Change Cipher Spec, Finished
+  n_s ->> n_c:[cifrado] New Session Ticket, Change Cipher Spec, Finished
+  Note over n_c,n_s: 4. Dados da aplicação
+  n_c ->> n_s:[cifrado] GET / HTTP/1.1
+  n_s ->> n_c:[cifrado] HTTP/1.1 200 OK
+  Note over n_c,n_s: Encerramento
+  n_c ->> n_s:[cifrado] Alert: close_notify
+  n_s ->> n_c:[cifrado] Alert: close_notify
+  n_c ->> n_s:FIN, ACK
+  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s:ACK
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -331,6 +531,25 @@ Um equipamento no caminho remove o TLS 1.3 do ClientHello para forçar o TLS 1.2
 - O sentinela no random do ServerHello (aba Mensagem).
 - O alerta do cliente e o evento de downgrade.
 - A conexão não segue em TLS 1.2.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_c as Navegador<br/>192.168.1.20
+  participant n_s as Servidor HTTPS<br/>203.0.113.80:443
+  n_c ->> n_s:SYN
+  n_s ->> n_c:SYN, ACK
+  n_c ->> n_s:ACK
+  Note over n_c,n_s: 1. Handshake TLS: ClientHello
+  n_c ->> n_s:Client Hello
+  Note over n_c,n_s: 2. ServerHello, certificado e troca de chaves (em claro)
+  n_s ->> n_c:Server Hello
+  n_c ->> n_s:Alert: illegal_parameter (fatal)
+  n_c ->> n_s:FIN, ACK
+  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s:ACK
+```
 
 **Mensagens**
 
@@ -362,6 +581,33 @@ O navegador valida a cadeia (leaf, intermediário, raiz), as assinaturas, a vali
 - O evento de validação no cliente.
 - Estado "Servidor autenticado".
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_c as Navegador<br/>192.168.1.20
+  participant n_s as Servidor HTTPS<br/>203.0.113.80:443
+  n_c ->> n_s:SYN
+  n_s ->> n_c:SYN, ACK
+  n_c ->> n_s:ACK
+  Note over n_c,n_s: 1. Handshake TLS: ClientHello
+  n_c ->> n_s:Client Hello
+  Note over n_c,n_s: 2. ServerHello e chaves de handshake
+  n_s ->> n_c:Server Hello
+  n_s ->> n_c:[cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
+  Note over n_c,n_s: 3. Finished e dados da aplicação
+  n_c ->> n_s:[cifrado] Finished
+  n_c ->> n_s:[cifrado] HTTP/2 GET /
+  n_s ->> n_c:[cifrado] HTTP/2 200 OK
+  n_s ->> n_c:[cifrado] NewSessionTicket
+  Note over n_c,n_s: Encerramento
+  n_c ->> n_s:[cifrado] Alert: close_notify
+  n_s ->> n_c:[cifrado] Alert: close_notify
+  n_c ->> n_s:FIN, ACK
+  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s:ACK
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -386,6 +632,26 @@ O certificado passou do notAfter. O navegador recusa, envia `certificate_expired
 - O teste de validade falha na aba Certificado.
 - O alerta certificate_expired do cliente.
 - O erro mostrado ao usuário.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_c as Navegador<br/>192.168.1.20
+  participant n_s as Servidor HTTPS<br/>203.0.113.80:443
+  n_c ->> n_s:SYN
+  n_s ->> n_c:SYN, ACK
+  n_c ->> n_s:ACK
+  Note over n_c,n_s: 1. Handshake TLS: ClientHello
+  n_c ->> n_s:Client Hello
+  Note over n_c,n_s: 2. ServerHello e chaves de handshake
+  n_s ->> n_c:Server Hello
+  n_s ->> n_c:[cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
+  n_c ->> n_s:[cifrado] Alert: certificate_expired (fatal)
+  n_c ->> n_s:FIN, ACK
+  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s:ACK
+```
 
 **Mensagens**
 
@@ -412,6 +678,26 @@ O certificado é válido, mas emitido para outro nome (shop.example.net). O SNI 
 - O teste "Nome do site na lista SAN" falha.
 - O alerta bad_certificate.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_c as Navegador<br/>192.168.1.20
+  participant n_s as Servidor HTTPS<br/>203.0.113.80:443
+  n_c ->> n_s:SYN
+  n_s ->> n_c:SYN, ACK
+  n_c ->> n_s:ACK
+  Note over n_c,n_s: 1. Handshake TLS: ClientHello
+  n_c ->> n_s:Client Hello
+  Note over n_c,n_s: 2. ServerHello e chaves de handshake
+  n_s ->> n_c:Server Hello
+  n_s ->> n_c:[cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
+  n_c ->> n_s:[cifrado] Alert: bad_certificate (fatal)
+  n_c ->> n_s:FIN, ACK
+  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s:ACK
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -436,6 +722,26 @@ O certificado é assinado por ele mesmo: nenhuma CA do repositório de confianç
 - O teste de cadeia falha na aba Certificado.
 - O alerta unknown_ca.
 - O que significa aceitar a exceção sem conferir o fingerprint.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_c as Navegador<br/>192.168.1.20
+  participant n_s as Servidor HTTPS<br/>203.0.113.80:443
+  n_c ->> n_s:SYN
+  n_s ->> n_c:SYN, ACK
+  n_c ->> n_s:ACK
+  Note over n_c,n_s: 1. Handshake TLS: ClientHello
+  n_c ->> n_s:Client Hello
+  Note over n_c,n_s: 2. ServerHello e chaves de handshake
+  n_s ->> n_c:Server Hello
+  n_s ->> n_c:[cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
+  n_c ->> n_s:[cifrado] Alert: unknown_ca (fatal)
+  n_c ->> n_s:FIN, ACK
+  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s:ACK
+```
 
 **Mensagens**
 
@@ -462,6 +768,26 @@ O servidor enviou só o certificado do site, sem o intermediário. Alguns client
 - O teste de cadeia falha.
 - O alerta unknown_ca.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_c as Navegador<br/>192.168.1.20
+  participant n_s as Servidor HTTPS<br/>203.0.113.80:443
+  n_c ->> n_s:SYN
+  n_s ->> n_c:SYN, ACK
+  n_c ->> n_s:ACK
+  Note over n_c,n_s: 1. Handshake TLS: ClientHello
+  n_c ->> n_s:Client Hello
+  Note over n_c,n_s: 2. ServerHello e chaves de handshake
+  n_s ->> n_c:Server Hello
+  n_s ->> n_c:[cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
+  n_c ->> n_s:[cifrado] Alert: unknown_ca (fatal)
+  n_c ->> n_s:FIN, ACK
+  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s:ACK
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -486,6 +812,26 @@ A CA revogou o certificado (chave comprometida). O servidor anexa a resposta OCS
 - O teste de revogação falha na aba Certificado.
 - O alerta certificate_revoked.
 - Nenhuma mensagem para a CA: a resposta já veio com o certificado.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_c as Navegador<br/>192.168.1.20
+  participant n_s as Servidor HTTPS<br/>203.0.113.80:443
+  n_c ->> n_s:SYN
+  n_s ->> n_c:SYN, ACK
+  n_c ->> n_s:ACK
+  Note over n_c,n_s: 1. Handshake TLS: ClientHello
+  n_c ->> n_s:Client Hello
+  Note over n_c,n_s: 2. ServerHello e chaves de handshake
+  n_s ->> n_c:Server Hello
+  n_s ->> n_c:[cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
+  n_c ->> n_s:[cifrado] Alert: certificate_revoked (fatal)
+  n_c ->> n_s:FIN, ACK
+  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s:ACK
+```
 
 **Mensagens**
 
@@ -516,6 +862,36 @@ Sem stapling, o navegador pergunta à CA, por conta própria, se o certificado f
 - O OCSP request e a resposta "good".
 - A latência extra antes do Finished.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_c as Navegador<br/>192.168.1.20
+  participant n_s as Servidor HTTPS<br/>203.0.113.80:443
+  participant n_o as CA (responder OCSP)<br/>ocsp.exampleca.org
+  n_c ->> n_s:SYN
+  n_s ->> n_c:SYN, ACK
+  n_c ->> n_s:ACK
+  Note over n_c,n_o: 1. Handshake TLS: ClientHello
+  n_c ->> n_s:Client Hello
+  Note over n_c,n_o: 2. ServerHello e chaves de handshake
+  n_s ->> n_c:Server Hello
+  n_s ->> n_c:[cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
+  n_c ->> n_o:OCSP request
+  n_o ->> n_c:OCSP response: good
+  Note over n_c,n_o: 3. Finished e dados da aplicação
+  n_c ->> n_s:[cifrado] Finished
+  n_c ->> n_s:[cifrado] HTTP/2 GET /
+  n_s ->> n_c:[cifrado] HTTP/2 200 OK
+  n_s ->> n_c:[cifrado] NewSessionTicket
+  Note over n_c,n_o: Encerramento
+  n_c ->> n_s:[cifrado] Alert: close_notify
+  n_s ->> n_c:[cifrado] Alert: close_notify
+  n_c ->> n_s:FIN, ACK
+  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s:ACK
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -540,6 +916,29 @@ O navegador consulta a CA (OCSP) e recebe "revoked". A recusa acontece, mas depo
 - O OCSP response "revoked".
 - O alerta do cliente depois da consulta.
 - Compare o tempo com o cenário com stapling.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_c as Navegador<br/>192.168.1.20
+  participant n_s as Servidor HTTPS<br/>203.0.113.80:443
+  participant n_o as CA (responder OCSP)<br/>ocsp.exampleca.org
+  n_c ->> n_s:SYN
+  n_s ->> n_c:SYN, ACK
+  n_c ->> n_s:ACK
+  Note over n_c,n_o: 1. Handshake TLS: ClientHello
+  n_c ->> n_s:Client Hello
+  Note over n_c,n_o: 2. ServerHello e chaves de handshake
+  n_s ->> n_c:Server Hello
+  n_s ->> n_c:[cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
+  n_c ->> n_o:OCSP request
+  n_o ->> n_c:OCSP response: revoked
+  n_c ->> n_s:[cifrado] Alert: certificate_revoked (fatal)
+  n_c ->> n_s:FIN, ACK
+  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s:ACK
+```
 
 **Mensagens**
 
@@ -570,6 +969,42 @@ O usuário digita só o nome do site. Sem HSTS, a primeira requisição sai em H
 - O cabeçalho HSTS na resposta HTTPS e o estado do HSTS.
 - O cenário "Com HSTS em cache" mostra a segunda visita.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_c as Navegador<br/>192.168.1.20
+  participant n_s as Servidor HTTPS<br/>203.0.113.80:443
+  Note over n_c,n_s: 1. Primeira requisição em HTTP (porta 80)
+  n_c ->> n_s:SYN
+  n_s ->> n_c:SYN, ACK
+  n_c ->> n_s:ACK
+  n_c ->> n_s:GET / HTTP/1.1
+  n_s ->> n_c:HTTP/1.1 301 Moved Permanently
+  n_c ->> n_s:FIN, ACK
+  n_s ->> n_c:FIN, ACK
+  Note over n_c,n_s: 2. Conexão HTTPS (porta 443)
+  n_c ->> n_s:SYN
+  n_s ->> n_c:SYN, ACK
+  n_c ->> n_s:ACK
+  Note over n_c,n_s: 1. Handshake TLS: ClientHello
+  n_c ->> n_s:Client Hello
+  Note over n_c,n_s: 2. ServerHello e chaves de handshake
+  n_s ->> n_c:Server Hello
+  n_s ->> n_c:[cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
+  Note over n_c,n_s: 3. Finished e dados da aplicação
+  n_c ->> n_s:[cifrado] Finished
+  n_c ->> n_s:[cifrado] HTTP/2 GET /
+  n_s ->> n_c:[cifrado] HTTP/2 200 OK
+  n_s ->> n_c:[cifrado] NewSessionTicket
+  Note over n_c,n_s: Encerramento
+  n_c ->> n_s:[cifrado] Alert: close_notify
+  n_s ->> n_c:[cifrado] Alert: close_notify
+  n_c ->> n_s:FIN, ACK
+  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s:ACK
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -596,6 +1031,35 @@ O navegador lembra do cabeçalho Strict-Transport-Security de uma visita anterio
 - O evento de upgrade interno.
 - A conexão começa direto no TLS.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_c as Navegador<br/>192.168.1.20
+  participant n_s as Servidor HTTPS<br/>203.0.113.80:443
+  Note over n_c,n_s: 1. O navegador aplica o HSTS
+  Note over n_c,n_s: 2. Conexão HTTPS (porta 443)
+  n_c ->> n_s:SYN
+  n_s ->> n_c:SYN, ACK
+  n_c ->> n_s:ACK
+  Note over n_c,n_s: 1. Handshake TLS: ClientHello
+  n_c ->> n_s:Client Hello
+  Note over n_c,n_s: 2. ServerHello e chaves de handshake
+  n_s ->> n_c:Server Hello
+  n_s ->> n_c:[cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
+  Note over n_c,n_s: 3. Finished e dados da aplicação
+  n_c ->> n_s:[cifrado] Finished
+  n_c ->> n_s:[cifrado] HTTP/2 GET /
+  n_s ->> n_c:[cifrado] HTTP/2 200 OK
+  n_s ->> n_c:[cifrado] NewSessionTicket
+  Note over n_c,n_s: Encerramento
+  n_c ->> n_s:[cifrado] Alert: close_notify
+  n_s ->> n_c:[cifrado] Alert: close_notify
+  n_c ->> n_s:FIN, ACK
+  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s:ACK
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -619,6 +1083,35 @@ O domínio consta na lista de preload embutida no navegador. O HTTPS é exigido 
 - Nenhum pacote HTTP, mesmo sem visita anterior.
 - O evento "Domínio na lista de preload".
 - O estado do HSTS: preload.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_c as Navegador<br/>192.168.1.20
+  participant n_s as Servidor HTTPS<br/>203.0.113.80:443
+  Note over n_c,n_s: 1. O navegador aplica o HSTS
+  Note over n_c,n_s: 2. Conexão HTTPS (porta 443)
+  n_c ->> n_s:SYN
+  n_s ->> n_c:SYN, ACK
+  n_c ->> n_s:ACK
+  Note over n_c,n_s: 1. Handshake TLS: ClientHello
+  n_c ->> n_s:Client Hello
+  Note over n_c,n_s: 2. ServerHello e chaves de handshake
+  n_s ->> n_c:Server Hello
+  n_s ->> n_c:[cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
+  Note over n_c,n_s: 3. Finished e dados da aplicação
+  n_c ->> n_s:[cifrado] Finished
+  n_c ->> n_s:[cifrado] HTTP/2 GET /
+  n_s ->> n_c:[cifrado] HTTP/2 200 OK
+  n_s ->> n_c:[cifrado] NewSessionTicket
+  Note over n_c,n_s: Encerramento
+  n_c ->> n_s:[cifrado] Alert: close_notify
+  n_s ->> n_c:[cifrado] Alert: close_notify
+  n_c ->> n_s:FIN, ACK
+  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s:ACK
+```
 
 **Mensagens**
 
@@ -648,6 +1141,20 @@ O site tem HTTPS, mas o servidor atende HTTP sem redirecionar e não há HSTS. Q
 - Os eventos de aviso.
 - Compare com o primeiro acesso com 301.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_c as Navegador<br/>192.168.1.20
+  participant n_s as Servidor HTTPS<br/>203.0.113.80:443
+  Note over n_c,n_s: 1. Requisição HTTP (porta 80)
+  n_c ->> n_s:SYN
+  n_s ->> n_c:SYN, ACK
+  n_c ->> n_s:ACK
+  n_c ->> n_s:GET / HTTP/1.1
+  n_s ->> n_c:HTTP/1.1 200 OK
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -672,6 +1179,20 @@ O site só existe em HTTP. Conteúdo, cookies e senhas trafegam em texto puro, s
 - O cookie de sessão em claro (aba Mensagem).
 - Os avisos de exposição.
 - Nenhum TLS na linha do tempo.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_c as Navegador<br/>192.168.1.20
+  participant n_s as Servidor HTTPS<br/>203.0.113.80:443
+  Note over n_c,n_s: 1. Somente HTTP (porta 80)
+  n_c ->> n_s:SYN
+  n_s ->> n_c:SYN, ACK
+  n_c ->> n_s:ACK
+  n_c ->> n_s:GET / HTTP/1.1
+  n_s ->> n_c:HTTP/1.1 200 OK
+```
 
 **Mensagens**
 
@@ -704,6 +1225,43 @@ O usuário faz login: um POST com usuário e senha e uma resposta com o cookie d
 - A aba "O que o observador vê": a captura de cada lado, com a senha destacada em vermelho no HTTP.
 - A aba "Comparação": tempo, bytes, confidencialidade, integridade e autenticação.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_c as Navegador<br/>192.168.1.20
+  participant n_o as Observador na rede<br/>Wi-Fi público ou provedor
+  participant n_s as Servidor<br/>203.0.113.80
+  Note over n_c,n_s: A. HTTP (porta 80, sem proteção)
+  n_c ->> n_s:SYN
+  n_s ->> n_c:SYN, ACK
+  n_c ->> n_s:ACK
+  n_c ->> n_s:POST /login
+  n_s ->> n_c:200 OK + Set-Cookie
+  n_c ->> n_s:FIN, ACK
+  n_s ->> n_c:FIN, ACK
+  Note over n_c,n_s: B. HTTPS (porta 443, TLS)
+  n_c ->> n_s:SYN
+  n_s ->> n_c:SYN, ACK
+  n_c ->> n_s:ACK
+  Note over n_c,n_s: 1. Handshake TLS: ClientHello
+  n_c ->> n_s:Client Hello
+  Note over n_c,n_s: 2. ServerHello e chaves de handshake
+  n_s ->> n_c:Server Hello
+  n_s ->> n_c:[cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
+  Note over n_c,n_s: 3. Finished e dados da aplicação
+  n_c ->> n_s:[cifrado] Finished
+  n_c ->> n_s:[cifrado] HTTP/2 POST /login
+  n_s ->> n_c:[cifrado] HTTP/2 200 OK
+  n_s ->> n_c:[cifrado] NewSessionTicket
+  Note over n_c,n_s: Encerramento
+  n_c ->> n_s:[cifrado] Alert: close_notify
+  n_s ->> n_c:[cifrado] Alert: close_notify
+  n_c ->> n_s:FIN, ACK
+  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s:ACK
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -730,6 +1288,43 @@ Uma busca com o termo na URL. Em HTTP, o observador sabe exatamente o que o usu�
 - No HTTPS, o SNI no ClientHello e nada da URL.
 - A linha "O observador lê" na aba Comparação.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_c as Navegador<br/>192.168.1.20
+  participant n_o as Observador na rede<br/>Wi-Fi público ou provedor
+  participant n_s as Servidor<br/>203.0.113.80
+  Note over n_c,n_s: A. HTTP (porta 80, sem proteção)
+  n_c ->> n_s:SYN
+  n_s ->> n_c:SYN, ACK
+  n_c ->> n_s:ACK
+  n_c ->> n_s:GET /busca?q=resultado+do+exame
+  n_s ->> n_c:200 OK (resultados)
+  n_c ->> n_s:FIN, ACK
+  n_s ->> n_c:FIN, ACK
+  Note over n_c,n_s: B. HTTPS (porta 443, TLS)
+  n_c ->> n_s:SYN
+  n_s ->> n_c:SYN, ACK
+  n_c ->> n_s:ACK
+  Note over n_c,n_s: 1. Handshake TLS: ClientHello
+  n_c ->> n_s:Client Hello
+  Note over n_c,n_s: 2. ServerHello e chaves de handshake
+  n_s ->> n_c:Server Hello
+  n_s ->> n_c:[cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
+  Note over n_c,n_s: 3. Finished e dados da aplicação
+  n_c ->> n_s:[cifrado] Finished
+  n_c ->> n_s:[cifrado] HTTP/2 GET /busca?q=resultado+do+exame
+  n_s ->> n_c:[cifrado] HTTP/2 200 OK
+  n_s ->> n_c:[cifrado] NewSessionTicket
+  Note over n_c,n_s: Encerramento
+  n_c ->> n_s:[cifrado] Alert: close_notify
+  n_s ->> n_c:[cifrado] Alert: close_notify
+  n_c ->> n_s:FIN, ACK
+  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s:ACK
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -754,6 +1349,43 @@ Uma página pessoal acessada com o cookie de sessão. Em HTTP, o cookie e a pág
 - O cabeçalho Cookie destacado na captura HTTP.
 - No HTTPS, o pedido e a resposta como "Application Data".
 - Estado "Observador lê o conteúdo?" no painel lateral.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_c as Navegador<br/>192.168.1.20
+  participant n_o as Observador na rede<br/>Wi-Fi público ou provedor
+  participant n_s as Servidor<br/>203.0.113.80
+  Note over n_c,n_s: A. HTTP (porta 80, sem proteção)
+  n_c ->> n_s:SYN
+  n_s ->> n_c:SYN, ACK
+  n_c ->> n_s:ACK
+  n_c ->> n_s:GET /notas
+  n_s ->> n_c:200 OK (notas)
+  n_c ->> n_s:FIN, ACK
+  n_s ->> n_c:FIN, ACK
+  Note over n_c,n_s: B. HTTPS (porta 443, TLS)
+  n_c ->> n_s:SYN
+  n_s ->> n_c:SYN, ACK
+  n_c ->> n_s:ACK
+  Note over n_c,n_s: 1. Handshake TLS: ClientHello
+  n_c ->> n_s:Client Hello
+  Note over n_c,n_s: 2. ServerHello e chaves de handshake
+  n_s ->> n_c:Server Hello
+  n_s ->> n_c:[cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
+  Note over n_c,n_s: 3. Finished e dados da aplicação
+  n_c ->> n_s:[cifrado] Finished
+  n_c ->> n_s:[cifrado] HTTP/2 GET /notas
+  n_s ->> n_c:[cifrado] HTTP/2 200 OK
+  n_s ->> n_c:[cifrado] NewSessionTicket
+  Note over n_c,n_s: Encerramento
+  n_c ->> n_s:[cifrado] Alert: close_notify
+  n_s ->> n_c:[cifrado] Alert: close_notify
+  n_c ->> n_s:FIN, ACK
+  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s:ACK
+```
 
 **Mensagens**
 
@@ -783,6 +1415,40 @@ Um equipamento no caminho (proxy ou Wi-Fi público) injeta um banner na resposta
 - A seta vermelha da resposta alterada em HTTP e em HTTPS.
 - O evento do cliente: "Exibe a página alterada" contra "Tag de autenticação inválida".
 - A linha de cada captura marcada como alterada.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_c as Navegador<br/>192.168.1.20
+  participant n_o as Observador na rede<br/>Wi-Fi público ou provedor
+  participant n_s as Servidor<br/>203.0.113.80
+  Note over n_c,n_s: A. HTTP (porta 80, sem proteção)
+  n_c ->> n_s:SYN
+  n_s ->> n_c:SYN, ACK
+  n_c ->> n_s:ACK
+  n_c ->> n_s:GET /notas
+  n_s ->> n_c:200 OK (notas) (+ conteúdo injetado)
+  n_c ->> n_s:FIN, ACK
+  n_s ->> n_c:FIN, ACK
+  Note over n_c,n_s: B. HTTPS (porta 443, TLS)
+  n_c ->> n_s:SYN
+  n_s ->> n_c:SYN, ACK
+  n_c ->> n_s:ACK
+  Note over n_c,n_s: 1. Handshake TLS: ClientHello
+  n_c ->> n_s:Client Hello
+  Note over n_c,n_s: 2. ServerHello e chaves de handshake
+  n_s ->> n_c:Server Hello
+  n_s ->> n_c:[cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
+  Note over n_c,n_s: 3. Finished e dados da aplicação
+  n_c ->> n_s:[cifrado] Finished
+  n_c ->> n_s:[cifrado] HTTP/2 GET /notas
+  n_s ->> n_c:[cifrado] HTTP/2 200 OK (alterada no caminho)
+  n_c ->> n_s:[cifrado] Alert: bad_record_mac (fatal)
+  n_c ->> n_s:FIN, ACK
+  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s:ACK
+```
 
 **Mensagens**
 
@@ -814,6 +1480,45 @@ Com TLS 1.2, o HTTPS precisa de 3 RTT até a requisição (TCP e dois do TLS). C
 - A linha "Tempo até a resposta": a diferença em ms.
 - Os bytes extras do handshake e do certificado.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_c as Navegador<br/>192.168.1.20
+  participant n_o as Observador na rede<br/>Wi-Fi público ou provedor
+  participant n_s as Servidor<br/>203.0.113.80
+  Note over n_c,n_s: A. HTTP (porta 80, sem proteção)
+  n_c ->> n_s:SYN
+  n_s ->> n_c:SYN, ACK
+  n_c ->> n_s:ACK
+  n_c ->> n_s:POST /login
+  n_s ->> n_c:200 OK + Set-Cookie
+  n_c ->> n_s:FIN, ACK
+  n_s ->> n_c:FIN, ACK
+  Note over n_c,n_s: B. HTTPS (porta 443, TLS)
+  n_c ->> n_s:SYN
+  n_s ->> n_c:SYN, ACK
+  n_c ->> n_s:ACK
+  Note over n_c,n_s: 1. Handshake TLS: ClientHello
+  n_c ->> n_s:Client Hello
+  Note over n_c,n_s: 2. ServerHello, certificado e troca de chaves (em claro)
+  n_s ->> n_c:Server Hello
+  n_s ->> n_c:Certificate, Server Key Exchange, Server Hello Done
+  Note over n_c,n_s: 3. Troca de chaves do cliente e Finished
+  n_c ->> n_s:Client Key Exchange
+  n_c ->> n_s:[cifrado] Change Cipher Spec, Finished
+  n_s ->> n_c:[cifrado] New Session Ticket, Change Cipher Spec, Finished
+  Note over n_c,n_s: 4. Dados da aplicação
+  n_c ->> n_s:[cifrado] HTTP/2 POST /login
+  n_s ->> n_c:[cifrado] HTTP/2 200 OK
+  Note over n_c,n_s: Encerramento
+  n_c ->> n_s:[cifrado] Alert: close_notify
+  n_s ->> n_c:[cifrado] Alert: close_notify
+  n_c ->> n_s:FIN, ACK
+  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s:ACK
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -838,6 +1543,43 @@ Com RTT de 200 ms, o TLS 1.3 acrescenta 1 RTT (200 ms) ao HTTP. É o preço da p
 - A diferença de tempo na aba Comparação (cerca de +1 RTT).
 - Compare com o cenário do TLS 1.2.
 - Retomada e 0-RTT no modo Handshake TLS.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_c as Navegador<br/>192.168.1.20
+  participant n_o as Observador na rede<br/>Wi-Fi público ou provedor
+  participant n_s as Servidor<br/>203.0.113.80
+  Note over n_c,n_s: A. HTTP (porta 80, sem proteção)
+  n_c ->> n_s:SYN
+  n_s ->> n_c:SYN, ACK
+  n_c ->> n_s:ACK
+  n_c ->> n_s:POST /login
+  n_s ->> n_c:200 OK + Set-Cookie
+  n_c ->> n_s:FIN, ACK
+  n_s ->> n_c:FIN, ACK
+  Note over n_c,n_s: B. HTTPS (porta 443, TLS)
+  n_c ->> n_s:SYN
+  n_s ->> n_c:SYN, ACK
+  n_c ->> n_s:ACK
+  Note over n_c,n_s: 1. Handshake TLS: ClientHello
+  n_c ->> n_s:Client Hello
+  Note over n_c,n_s: 2. ServerHello e chaves de handshake
+  n_s ->> n_c:Server Hello
+  n_s ->> n_c:[cifrado] EncryptedExtensions, Certificate, CertificateVerify, Finished
+  Note over n_c,n_s: 3. Finished e dados da aplicação
+  n_c ->> n_s:[cifrado] Finished
+  n_c ->> n_s:[cifrado] HTTP/2 POST /login
+  n_s ->> n_c:[cifrado] HTTP/2 200 OK
+  n_s ->> n_c:[cifrado] NewSessionTicket
+  Note over n_c,n_s: Encerramento
+  n_c ->> n_s:[cifrado] Alert: close_notify
+  n_s ->> n_c:[cifrado] Alert: close_notify
+  n_c ->> n_s:FIN, ACK
+  n_s ->> n_c:FIN, ACK
+  n_c ->> n_s:ACK
+```
 
 **Mensagens**
 
