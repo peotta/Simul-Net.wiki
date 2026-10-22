@@ -18,5 +18,11 @@
 
 ## Como esta wiki é gerada
 
-As páginas de cada simulador nativo são geradas a partir dos próprios módulos (`controls`, `scenarios`, `scenDoc`, `help` e `reference`), para que a wiki não divirja do código. Para atualizar a documentação, altere o conteúdo do módulo, gere de novo e publique. Edições manuais diretas nas páginas geradas serão sobrescritas na próxima geração.
+As páginas dos simuladores nativos são geradas a partir dos próprios módulos (`controls`, `scenarios`, `scenDoc`, `help` e `reference`), e as dos legados, a partir da execução da página (campos, ajuda, cenários e aba Referência). Assim a wiki não diverge do código.
+
+1. Altere o conteúdo do módulo ou da página legada.
+2. Gere as páginas: `npm run wiki -- <pasta-de-saida>`.
+3. Clone `Simul-Net.wiki.git`, copie os `.md` gerados, faça o commit e o push.
+
+Edições manuais diretas nas páginas geradas são sobrescritas na próxima geração. As páginas `Home`, `arquitetura` (cópia de `docs/arquitetura.md`), `simuladores`, `contribuindo`, `_Sidebar` e `_Footer` também são geradas.
 
