@@ -56,7 +56,3 @@ SSH, HTTPS e transferência de arquivos por dentro: negociação, troca de chave
 | Wi-Fi: segurança (WPA2 e WPA3) | - | planejado | IEEE 802.11i, IEEE 802.11w, IEEE 802.1X, RFC 3748 |
 | 802.1X e RADIUS (EAP) | - | planejado | RFC 3748, RFC 2865, IEEE 802.1X |
 
-
----
-
-*Simulador desenvolvido pelo Prof. Dr. Laerte Peotta de Melo. Conteúdo elaborado com apoio de IA generativa, sob revisão do autor. Uso exclusivo para fins de ensino e pesquisa.*

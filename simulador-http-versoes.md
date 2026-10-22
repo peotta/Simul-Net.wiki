@@ -557,7 +557,3 @@ A **semântica** do HTTP (RFC 9110) é a mesma nas três versões: métodos como
 - Não há cache, cookies reais, redirecionamentos, server push, priorização, migração de conexão nem retomada de sessão TLS no HTTP/1.1 e no HTTP/2.
 - Nenhuma criptografia real é feita: valores como chaves e identificadores são ilustrativos.
 
-
----
-
-*Simulador desenvolvido pelo Prof. Dr. Laerte Peotta de Melo. Conteúdo elaborado com apoio de IA generativa, sob revisão do autor. Uso exclusivo para fins de ensino e pesquisa.*

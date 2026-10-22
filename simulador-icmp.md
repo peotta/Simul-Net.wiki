@@ -599,7 +599,3 @@ Há duas famílias. As **consultas** (Echo Request/Reply) são iniciadas por um 
 5. **Proibido (3/13)** e **Filtro silencioso:** o que cada um revela a quem faz reconhecimento? Qual você usaria na borda de uma rede corporativa, e por quê?
 6. **Porta inalcançável** com `-p 9999` e com `-p 53`: como um scan UDP distingue porta aberta, fechada e filtrada?
 
-
----
-
-*Simulador desenvolvido pelo Prof. Dr. Laerte Peotta de Melo. Conteúdo elaborado com apoio de IA generativa, sob revisão do autor. Uso exclusivo para fins de ensino e pesquisa.*

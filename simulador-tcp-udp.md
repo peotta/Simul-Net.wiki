@@ -12,7 +12,3 @@ Camada de transporte em diagrama de sequência: handshake e estados do TCP, ACKs
   - Comparação TCP x UDP
 
 > A documentação detalhada de cenários e campos deste simulador ainda não foi migrada para a wiki. Ele será documentado quando for convertido ao motor nativo ou numa etapa própria.
-
----
-
-*Simulador desenvolvido pelo Prof. Dr. Laerte Peotta de Melo. Conteúdo elaborado com apoio de IA generativa, sob revisão do autor. Uso exclusivo para fins de ensino e pesquisa.*

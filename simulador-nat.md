@@ -800,7 +800,3 @@ O IPv6 tem endereços suficientes para dispensar o NAT como poupança de endere�
 9. Compare **ESP atrás de NAPT** com **NAT-T**: o que muda para o NAT?
 10. No **CGNAT**, acompanhe as duas traduções e a reversão em ordem inversa. Por que o CGN precisa registrar as traduções?
 
-
----
-
-*Simulador desenvolvido pelo Prof. Dr. Laerte Peotta de Melo. Conteúdo elaborado com apoio de IA generativa, sob revisão do autor. Uso exclusivo para fins de ensino e pesquisa.*

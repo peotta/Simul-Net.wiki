@@ -796,7 +796,3 @@ O ARP **não tem autenticação**: o host aceita qualquer resposta que pareça v
 
 O simulador mostra um único segmento Ethernet com três hosts (o switch não aparece, mas é ele que entrega o broadcast a todos). Os endereços são de documentação (RFC 5737 e RFC 7042), os tempos são didáticos e, no destino remoto, a resposta do ping é gerada pelo gateway, sem simular a rede além dele. No modo de conflito, os tempos da RFC 5227 são valores fixos (a RFC sorteia intervalos). Fora do escopo: o NDP do IPv6.
 
-
----
-
-*Simulador desenvolvido pelo Prof. Dr. Laerte Peotta de Melo. Conteúdo elaborado com apoio de IA generativa, sob revisão do autor. Uso exclusivo para fins de ensino e pesquisa.*

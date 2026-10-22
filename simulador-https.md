@@ -939,7 +939,3 @@ Não há criptografia real: chaves, assinaturas e hashes são valores ilustrativ
 9. **Comparação HTTP x HTTPS:** para cada ação (login, busca, página com cookie), liste o que o observador lê em HTTP e o que ainda consegue ver em HTTPS. Que informação sobra mesmo com HTTPS?
 10. **Conteúdo alterado no caminho:** o que acontece com a página em HTTP e em HTTPS? Que mecanismo do TLS detecta a alteração?
 
-
----
-
-*Simulador desenvolvido pelo Prof. Dr. Laerte Peotta de Melo. Conteúdo elaborado com apoio de IA generativa, sob revisão do autor. Uso exclusivo para fins de ensino e pesquisa.*

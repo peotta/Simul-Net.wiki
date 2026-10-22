@@ -20,7 +20,3 @@
 
 As páginas de cada simulador nativo são geradas a partir dos próprios módulos (`controls`, `scenarios`, `scenDoc`, `help` e `reference`), para que a wiki não divirja do código. Para atualizar a documentação, altere o conteúdo do módulo, gere de novo e publique. Edições manuais diretas nas páginas geradas serão sobrescritas na próxima geração.
 
-
----
-
-*Simulador desenvolvido pelo Prof. Dr. Laerte Peotta de Melo. Conteúdo elaborado com apoio de IA generativa, sob revisão do autor. Uso exclusivo para fins de ensino e pesquisa.*

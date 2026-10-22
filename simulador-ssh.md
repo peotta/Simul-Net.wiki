@@ -716,7 +716,3 @@ Não há criptografia real: chaves, fingerprints e hashes são valores determin�
 7. **Túnel local** e **Túnel remoto:** quais trechos estão cifrados? O que o destino enxerga como origem? Qual o risco do GatewayPorts?
 8. **ProxyJump:** por que é melhor que o ForwardAgent? Quem verifica a chave de host do alvo?
 
-
----
-
-*Simulador desenvolvido pelo Prof. Dr. Laerte Peotta de Melo. Conteúdo elaborado com apoio de IA generativa, sob revisão do autor. Uso exclusivo para fins de ensino e pesquisa.*

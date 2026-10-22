@@ -1060,7 +1060,3 @@ O **Domain Name System** (RFC 1034 e RFC 1035) traduz nomes em dados: endereços
 8. No modo **Amplificação**, calcule o fator em cada política e identifique qual controle atua na origem do problema.
 9. No modo **DoT e DoH**, compare o que o observador lê nos três transportes e discuta a política estrita contra a oportunista.
 
-
----
-
-*Simulador desenvolvido pelo Prof. Dr. Laerte Peotta de Melo. Conteúdo elaborado com apoio de IA generativa, sob revisão do autor. Uso exclusivo para fins de ensino e pesquisa.*
