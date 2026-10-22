@@ -142,6 +142,27 @@ Acompanhe o estado do cliente (INIT, SELECTING, REQUESTING, BOUND) no quadro de 
 - Na aba Mensagem: o xid igual em todas as mensagens e as opções do ACK (máscara, gateway, DNS, lease, T1 e T2).
 - Depois do ACK, o ARP Probe: o cliente confere se o endereço está livre antes de usá-lo.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_pc as PC-A<br/>cliente DHCP
+  participant n_s1 as DHCP-1<br/>servidor
+  participant n_pcb as PC-B<br/>IP estático
+  Note over n_pc,n_pcb: 1. DISCOVER (broadcast)
+  n_pc ->> n_s1: DISCOVER
+  n_pc ->> n_pcb: DISCOVER
+  Note over n_pc,n_pcb: 2. OFFER (servidores)
+  n_s1 ->> n_pc: OFFER
+  Note over n_pc,n_pcb: 3. REQUEST (broadcast)
+  n_pc ->> n_s1: REQUEST
+  n_pc ->> n_pcb: REQUEST
+  Note over n_pc,n_pcb: 4. ACK e ARP Probe
+  n_s1 ->> n_pc: ACK
+  n_pc ->> n_s1: ARP Probe
+  n_pc ->> n_pcb: ARP Probe
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -171,6 +192,32 @@ Repare que o servidor não escolhido devolve o endereço ao pool.
 - Na aba Mensagem do REQUEST: a opção 54 com o IP do servidor escolhido.
 - Na aba Leases: a oferta do servidor não escolhido some do pool.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_pc as PC-A<br/>cliente DHCP
+  participant n_s1 as DHCP-1<br/>servidor
+  participant n_s2 as DHCP-2<br/>servidor
+  participant n_pcb as PC-B<br/>IP estático
+  Note over n_pc,n_pcb: 1. DISCOVER (broadcast)
+  n_pc ->> n_s1: DISCOVER
+  n_pc ->> n_s2: DISCOVER
+  n_pc ->> n_pcb: DISCOVER
+  Note over n_pc,n_pcb: 2. OFFER (servidores)
+  n_s1 ->> n_pc: OFFER
+  n_s2 ->> n_pc: OFFER
+  Note over n_pc,n_pcb: 3. REQUEST (broadcast)
+  n_pc ->> n_s1: REQUEST
+  n_pc ->> n_s2: REQUEST
+  n_pc ->> n_pcb: REQUEST
+  Note over n_pc,n_pcb: 4. ACK e ARP Probe
+  n_s1 ->> n_pc: ACK
+  n_pc ->> n_s1: ARP Probe
+  n_pc ->> n_s2: ARP Probe
+  n_pc ->> n_pcb: ARP Probe
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -198,6 +245,27 @@ Leases curtos devolvem endereços ao pool mais rápido, ao custo de mais renova�
 - Na aba Mensagem do ACK: opção 51 com 3600 s, opção 58 com 1800 s e opção 59 com 3150 s.
 - Compare com o cenário DORA básico (8 horas).
 - No modo Ciclo do lease, o tempo simulado avança até o T1, aos 30 minutos.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_pc as PC-A<br/>cliente DHCP
+  participant n_s1 as DHCP-1<br/>servidor
+  participant n_pcb as PC-B<br/>IP estático
+  Note over n_pc,n_pcb: 1. DISCOVER (broadcast)
+  n_pc ->> n_s1: DISCOVER
+  n_pc ->> n_pcb: DISCOVER
+  Note over n_pc,n_pcb: 2. OFFER (servidores)
+  n_s1 ->> n_pc: OFFER
+  Note over n_pc,n_pcb: 3. REQUEST (broadcast)
+  n_pc ->> n_s1: REQUEST
+  n_pc ->> n_pcb: REQUEST
+  Note over n_pc,n_pcb: 4. ACK e ARP Probe
+  n_s1 ->> n_pc: ACK
+  n_pc ->> n_s1: ARP Probe
+  n_pc ->> n_pcb: ARP Probe
+```
 
 **Mensagens**
 
@@ -231,6 +299,41 @@ Na segunda negociação, o servidor oferece o endereço seguinte.
 - A mensagem DHCPDECLINE enviada ao servidor.
 - Na aba Leases: o endereço marcado como indisponível; na segunda tentativa, o servidor oferece o seguinte.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_pc as PC-A<br/>cliente DHCP
+  participant n_s1 as DHCP-1<br/>servidor
+  participant n_pcb as PC-B<br/>IP estático
+  Note over n_pc,n_pcb: 1. DISCOVER (broadcast)
+  n_pc ->> n_s1: DISCOVER
+  n_pc ->> n_pcb: DISCOVER
+  Note over n_pc,n_pcb: 2. OFFER (servidores)
+  n_s1 ->> n_pc: OFFER
+  Note over n_pc,n_pcb: 3. REQUEST (broadcast)
+  n_pc ->> n_s1: REQUEST
+  n_pc ->> n_pcb: REQUEST
+  Note over n_pc,n_pcb: 4. ACK e ARP Probe
+  n_s1 ->> n_pc: ACK
+  n_pc ->> n_s1: ARP Probe
+  n_pc ->> n_pcb: ARP Probe
+  n_pcb ->> n_pc: ARP Reply
+  n_pc ->> n_s1: DECLINE
+  Note over n_pc,n_pcb: 1. DISCOVER (broadcast)
+  n_pc ->> n_s1: DISCOVER
+  n_pc ->> n_pcb: DISCOVER
+  Note over n_pc,n_pcb: 2. OFFER (servidores)
+  n_s1 ->> n_pc: OFFER
+  Note over n_pc,n_pcb: 3. REQUEST (broadcast)
+  n_pc ->> n_s1: REQUEST
+  n_pc ->> n_pcb: REQUEST
+  Note over n_pc,n_pcb: 4. ACK e ARP Probe
+  n_s1 ->> n_pc: ACK
+  n_pc ->> n_s1: ARP Probe
+  n_pc ->> n_pcb: ARP Probe
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -258,6 +361,30 @@ Marque **DHCP-1 ativo** e execute de novo para ver a negociação funcionar.
 - No log: as tentativas sem resposta e o tempo de espera de cada uma.
 - Na Captura: vários DISCOVER com o campo secs aumentando.
 - Marque DHCP-1 ativo e execute de novo: a negociação segue normalmente.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_pc as PC-A<br/>cliente DHCP
+  participant n_s1 as DHCP-1<br/>servidor
+  participant n_pcb as PC-B<br/>IP estático
+  Note over n_pc,n_pcb: 1. DISCOVER (broadcast)
+  n_pc -x n_s1: DISCOVER
+  n_pc ->> n_pcb: DISCOVER
+  Note over n_pc,n_pcb: 2. OFFER (servidores)
+  Note over n_pc,n_pcb: Retransmissão do DISCOVER
+  n_pc -x n_s1: DISCOVER
+  n_pc ->> n_pcb: DISCOVER
+  Note over n_pc,n_pcb: 2. OFFER (servidores)
+  Note over n_pc,n_pcb: Retransmissão do DISCOVER
+  n_pc -x n_s1: DISCOVER
+  n_pc ->> n_pcb: DISCOVER
+  Note over n_pc,n_pcb: 2. OFFER (servidores)
+  Note over n_pc,n_pcb: Retransmissão do DISCOVER
+  n_pc -x n_s1: DISCOVER
+  n_pc ->> n_pcb: DISCOVER
+```
 
 **Mensagens**
 
@@ -292,6 +419,30 @@ O endereço continua o mesmo durante todo o processo.
 - Na Captura: o REQUEST da renovação vai em unicast, com origem no próprio IP do cliente.
 - O endereço não muda e o cliente nunca fica sem rede.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_pc as PC-A<br/>cliente DHCP
+  participant n_s1 as DHCP-1<br/>servidor
+  participant n_pcb as PC-B<br/>IP estático
+  Note over n_pc,n_pcb: 1. DISCOVER (broadcast)
+  n_pc ->> n_s1: DISCOVER
+  n_pc ->> n_pcb: DISCOVER
+  Note over n_pc,n_pcb: 2. OFFER (servidores)
+  n_s1 ->> n_pc: OFFER
+  Note over n_pc,n_pcb: 3. REQUEST (broadcast)
+  n_pc ->> n_s1: REQUEST
+  n_pc ->> n_pcb: REQUEST
+  Note over n_pc,n_pcb: 4. ACK e ARP Probe
+  n_s1 ->> n_pc: ACK
+  n_pc ->> n_s1: ARP Probe
+  n_pc ->> n_pcb: ARP Probe
+  Note over n_pc,n_pcb: 5. T1: renovação (RENEWING)
+  n_pc ->> n_s1: REQUEST
+  n_s1 ->> n_pc: ACK
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -316,6 +467,32 @@ O servidor cai depois da concessão. Sem resposta no T1, o cliente tenta qualque
 - No estado do protocolo: BOUND, RENEWING, REBINDING e INIT.
 - Na Captura: o REQUEST do T1 em unicast e o do T2 em broadcast.
 - Na aba Experimento: a linha do tempo com o tempo simulado de cada etapa.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_pc as PC-A<br/>cliente DHCP
+  participant n_s1 as DHCP-1<br/>servidor
+  participant n_pcb as PC-B<br/>IP estático
+  Note over n_pc,n_pcb: 1. DISCOVER (broadcast)
+  n_pc ->> n_s1: DISCOVER
+  n_pc ->> n_pcb: DISCOVER
+  Note over n_pc,n_pcb: 2. OFFER (servidores)
+  n_s1 ->> n_pc: OFFER
+  Note over n_pc,n_pcb: 3. REQUEST (broadcast)
+  n_pc ->> n_s1: REQUEST
+  n_pc ->> n_pcb: REQUEST
+  Note over n_pc,n_pcb: 4. ACK e ARP Probe
+  n_s1 ->> n_pc: ACK
+  n_pc ->> n_s1: ARP Probe
+  n_pc ->> n_pcb: ARP Probe
+  Note over n_pc,n_pcb: 5. T1: renovação (RENEWING)
+  n_pc -x n_s1: REQUEST
+  Note over n_pc,n_pcb: 6. T2: rebinding (REBINDING)
+  n_pc -x n_s1: REQUEST
+  n_pc ->> n_pcb: REQUEST
+```
 
 **Mensagens**
 
@@ -343,6 +520,29 @@ O servidor não responde ao RELEASE; veja na aba Leases o endereço voltar ao po
 - Na Captura: o DHCPRELEASE em unicast e nenhuma resposta.
 - Na aba Leases: o endereço volta a ficar livre.
 - No estado do protocolo: o cliente volta a INIT, sem endereço.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_pc as PC-A<br/>cliente DHCP
+  participant n_s1 as DHCP-1<br/>servidor
+  participant n_pcb as PC-B<br/>IP estático
+  Note over n_pc,n_pcb: 1. DISCOVER (broadcast)
+  n_pc ->> n_s1: DISCOVER
+  n_pc ->> n_pcb: DISCOVER
+  Note over n_pc,n_pcb: 2. OFFER (servidores)
+  n_s1 ->> n_pc: OFFER
+  Note over n_pc,n_pcb: 3. REQUEST (broadcast)
+  n_pc ->> n_s1: REQUEST
+  n_pc ->> n_pcb: REQUEST
+  Note over n_pc,n_pcb: 4. ACK e ARP Probe
+  n_s1 ->> n_pc: ACK
+  n_pc ->> n_s1: ARP Probe
+  n_pc ->> n_pcb: ARP Probe
+  Note over n_pc,n_pcb: 5. RELEASE
+  n_pc ->> n_s1: RELEASE
+```
 
 **Mensagens**
 

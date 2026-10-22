@@ -261,6 +261,50 @@ Observe no terminal **ttl=61**: o Linux do servidor começa em 64 e três rotead
 - Na Captura: pares de Echo Request e Echo Reply com o mesmo id e a mesma seq.
 - Na aba Mensagem: os campos Type, Code, Identifier, Sequence Number e o checksum.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_pc as PC-A<br/>Linux, 64
+  participant n_r1 as R1<br/>roteador, 255
+  participant n_r2 as R2<br/>roteador, 255
+  participant n_r3 as R3<br/>roteador, 255
+  participant n_srv as SRV<br/>Linux, 64
+  Note over n_pc,n_srv: Sondas (ping)
+  n_pc ->> n_r1: ECHO REQ ttl=64
+  n_r1 ->> n_r2: ECHO REQ ttl=63
+  n_r2 ->> n_r3: ECHO REQ ttl=62
+  n_r3 ->> n_srv: ECHO REQ ttl=61
+  n_srv ->> n_r3: ECHO REP ttl=64
+  n_r3 ->> n_r2: ECHO REP ttl=63
+  n_r2 ->> n_r1: ECHO REP ttl=62
+  n_r1 ->> n_pc: ECHO REP ttl=61
+  n_pc ->> n_r1: ECHO REQ ttl=64
+  n_r1 ->> n_r2: ECHO REQ ttl=63
+  n_r2 ->> n_r3: ECHO REQ ttl=62
+  n_r3 ->> n_srv: ECHO REQ ttl=61
+  n_srv ->> n_r3: ECHO REP ttl=64
+  n_r3 ->> n_r2: ECHO REP ttl=63
+  n_r2 ->> n_r1: ECHO REP ttl=62
+  n_r1 ->> n_pc: ECHO REP ttl=61
+  n_pc ->> n_r1: ECHO REQ ttl=64
+  n_r1 ->> n_r2: ECHO REQ ttl=63
+  n_r2 ->> n_r3: ECHO REQ ttl=62
+  n_r3 ->> n_srv: ECHO REQ ttl=61
+  n_srv ->> n_r3: ECHO REP ttl=64
+  n_r3 ->> n_r2: ECHO REP ttl=63
+  n_r2 ->> n_r1: ECHO REP ttl=62
+  n_r1 ->> n_pc: ECHO REP ttl=61
+  n_pc ->> n_r1: ECHO REQ ttl=64
+  n_r1 ->> n_r2: ECHO REQ ttl=63
+  n_r2 ->> n_r3: ECHO REQ ttl=62
+  n_r3 ->> n_srv: ECHO REQ ttl=61
+  n_srv ->> n_r3: ECHO REP ttl=64
+  n_r3 ->> n_r2: ECHO REP ttl=63
+  n_r2 ->> n_r1: ECHO REP ttl=62
+  n_r1 ->> n_pc: ECHO REP ttl=61
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -287,6 +331,26 @@ Abra o erro na aba Mensagem: o datagrama original citado mostra TTL 1 e o mesmo 
 - Na aba Terminal: "From 10.0.12.2 icmp_seq=1 Time to live exceeded".
 - O endereço que responde é o da interface de R2 voltada para o PC-A, não o do destino.
 - Na aba Mensagem do erro: o cabeçalho IP original citado, com TTL 1 e o mesmo id e seq do ping.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_pc as PC-A<br/>Linux, 64
+  participant n_r1 as R1<br/>roteador, 255
+  participant n_r2 as R2<br/>roteador, 255
+  participant n_r3 as R3<br/>roteador, 255
+  participant n_srv as SRV<br/>Linux, 64
+  Note over n_pc,n_srv: Sondas (ping)
+  n_pc ->> n_r1: ECHO REQ ttl=2
+  n_r1 ->> n_r2: ECHO REQ ttl=1
+  n_r2 ->> n_r1: TIME EXCEEDED ttl=255
+  n_r1 ->> n_pc: TIME EXCEEDED ttl=254
+  n_pc ->> n_r1: ECHO REQ ttl=2
+  n_r1 ->> n_r2: ECHO REQ ttl=1
+  n_r2 ->> n_r1: TIME EXCEEDED ttl=255
+  n_r1 ->> n_pc: TIME EXCEEDED ttl=254
+```
 
 **Mensagens**
 
@@ -319,6 +383,26 @@ O endereço de origem do erro mostra **onde** o caminho termina. Tente também d
 - O erro vem de R2: o endereço de origem do erro mostra **onde** o caminho termina.
 - Na aba Rotas: R1 encaminha pela rota padrão, mas R2 não tem rota para 192.168.50.0/24 nem rota padrão.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_pc as PC-A<br/>Linux, 64
+  participant n_r1 as R1<br/>roteador, 255
+  participant n_r2 as R2<br/>roteador, 255
+  participant n_r3 as R3<br/>roteador, 255
+  participant n_srv as SRV<br/>Linux, 64
+  Note over n_pc,n_srv: Sondas (ping)
+  n_pc ->> n_r1: ECHO REQ ttl=64
+  n_r1 ->> n_r2: ECHO REQ ttl=63
+  n_r2 ->> n_r1: UNREACH 3/0 ttl=255
+  n_r1 ->> n_pc: UNREACH 3/0 ttl=254
+  n_pc ->> n_r1: ECHO REQ ttl=64
+  n_r1 ->> n_r2: ECHO REQ ttl=63
+  n_r2 ->> n_r1: UNREACH 3/0 ttl=255
+  n_r1 ->> n_pc: UNREACH 3/0 ttl=254
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -345,6 +429,36 @@ Repare no tempo: o erro só chega cerca de 3 s depois, a espera do ARP.
 - Na Captura: três ARP Requests de R3 perguntando por 10.0.4.99, sem resposta.
 - O erro só chega cerca de 3 s depois: é o tempo das tentativas de ARP.
 - Na aba Terminal: "Destination Host Unreachable" vindo de R3.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_pc as PC-A<br/>Linux, 64
+  participant n_r1 as R1<br/>roteador, 255
+  participant n_r2 as R2<br/>roteador, 255
+  participant n_r3 as R3<br/>roteador, 255
+  participant n_srv as SRV<br/>Linux, 64
+  Note over n_pc,n_srv: Sondas (ping)
+  n_pc ->> n_r1: ECHO REQ ttl=64
+  n_r1 ->> n_r2: ECHO REQ ttl=63
+  n_r2 ->> n_r3: ECHO REQ ttl=62
+  n_r3 -x n_srv: ARP who-has 99
+  n_pc ->> n_r1: ECHO REQ ttl=64
+  n_r1 ->> n_r2: ECHO REQ ttl=63
+  n_r2 ->> n_r3: ECHO REQ ttl=62
+  n_r3 -x n_srv: ARP who-has 99
+  n_r3 -x n_srv: ARP who-has 99
+  n_r3 -x n_srv: ARP who-has 99
+  n_r3 -x n_srv: ARP who-has 99
+  n_r3 -x n_srv: ARP who-has 99
+  n_r3 ->> n_r2: UNREACH 3/1 ttl=255
+  n_r2 ->> n_r1: UNREACH 3/1 ttl=254
+  n_r1 ->> n_pc: UNREACH 3/1 ttl=253
+  n_r3 ->> n_r2: UNREACH 3/1 ttl=255
+  n_r2 ->> n_r1: UNREACH 3/1 ttl=254
+  n_r1 ->> n_pc: UNREACH 3/1 ttl=253
+```
 
 **Mensagens**
 
@@ -378,6 +492,34 @@ Veja os campos Flags e Fragment Offset na aba Mensagem.
 - Na Captura: R2 gera 2 fragmentos (offsets 0 e 172); na volta, R3 fragmenta o Echo Reply.
 - Na aba Mensagem: os campos Flags (MF) e Fragment Offset.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_pc as PC-A<br/>Linux, 64
+  participant n_r1 as R1<br/>roteador, 255
+  participant n_r2 as R2<br/>roteador, 255
+  participant n_r3 as R3<br/>roteador, 255
+  participant n_srv as SRV<br/>Linux, 64
+  Note over n_pc,n_srv: Sondas (ping)
+  n_pc ->> n_r1: ECHO REQ ttl=64
+  n_r1 ->> n_r2: ECHO REQ ttl=63
+  n_r2 ->> n_r3: ECHO REQ x2 frag ttl=62
+  n_r3 ->> n_srv: ECHO REQ x2 frag ttl=61
+  n_srv ->> n_r3: ECHO REP ttl=64
+  n_r3 ->> n_r2: ECHO REP x2 frag ttl=63
+  n_r2 ->> n_r1: ECHO REP x2 frag ttl=62
+  n_r1 ->> n_pc: ECHO REP x2 frag ttl=61
+  n_pc ->> n_r1: ECHO REQ ttl=64
+  n_r1 ->> n_r2: ECHO REQ ttl=63
+  n_r2 ->> n_r3: ECHO REQ x2 frag ttl=62
+  n_r3 ->> n_srv: ECHO REQ x2 frag ttl=61
+  n_srv ->> n_r3: ECHO REP ttl=64
+  n_r3 ->> n_r2: ECHO REP x2 frag ttl=63
+  n_r2 ->> n_r1: ECHO REP x2 frag ttl=62
+  n_r1 ->> n_pc: ECHO REP x2 frag ttl=61
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -404,6 +546,22 @@ Repita com **-M want** (padrão do Linux): depois de aprender a PMTU, o PC-A fra
 - Na aba Terminal: "Frag needed and DF set (mtu = 1400)" vindo de R2.
 - Os envios seguintes falham no próprio PC-A ("message too long"), porque -M do proíbe fragmentar localmente.
 - No estado do simulador, o "Cache de PMTU do PC-A" passa a mostrar 10.0.4.20 = 1400.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_pc as PC-A<br/>Linux, 64
+  participant n_r1 as R1<br/>roteador, 255
+  participant n_r2 as R2<br/>roteador, 255
+  participant n_r3 as R3<br/>roteador, 255
+  participant n_srv as SRV<br/>Linux, 64
+  Note over n_pc,n_srv: Sondas (ping)
+  n_pc ->> n_r1: ECHO REQ ttl=64
+  n_r1 ->> n_r2: ECHO REQ ttl=63
+  n_r2 ->> n_r1: UNREACH 3/4 ttl=255
+  n_r1 ->> n_pc: UNREACH 3/4 ttl=254
+```
 
 **Mensagens**
 
@@ -436,6 +594,30 @@ O erro deixa claro que existe um filtro e onde ele está.
 - O erro vem de R3, onde está a ACL de saída para a LAN do servidor.
 - No log: a ACL nega e responde com 3/13.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_pc as PC-A<br/>Linux, 64
+  participant n_r1 as R1<br/>roteador, 255
+  participant n_r2 as R2<br/>roteador, 255
+  participant n_r3 as R3<br/>roteador, 255
+  participant n_srv as SRV<br/>Linux, 64
+  Note over n_pc,n_srv: Sondas (ping)
+  n_pc ->> n_r1: ECHO REQ ttl=64
+  n_r1 ->> n_r2: ECHO REQ ttl=63
+  n_r2 ->> n_r3: ECHO REQ ttl=62
+  n_r3 ->> n_r2: UNREACH 3/13 ttl=255
+  n_r2 ->> n_r1: UNREACH 3/13 ttl=254
+  n_r1 ->> n_pc: UNREACH 3/13 ttl=253
+  n_pc ->> n_r1: ECHO REQ ttl=64
+  n_r1 ->> n_r2: ECHO REQ ttl=63
+  n_r2 ->> n_r3: ECHO REQ ttl=62
+  n_r3 ->> n_r2: UNREACH 3/13 ttl=255
+  n_r2 ->> n_r1: UNREACH 3/13 ttl=254
+  n_r1 ->> n_pc: UNREACH 3/13 ttl=253
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -463,6 +645,24 @@ Mude **Dados** para 56 e rode de novo: pacotes pequenos funcionam. Esse é o sin
 - Na Captura: o 3/4 **foi gerado** por R2, mas não chegou ao PC-A (a ACL de R1 o descartou).
 - Mude "Dados" para 56 e rode de novo: pacotes pequenos funcionam normalmente.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_pc as PC-A<br/>Linux, 64
+  participant n_r1 as R1<br/>roteador, 255
+  participant n_r2 as R2<br/>roteador, 255
+  participant n_r3 as R3<br/>roteador, 255
+  participant n_srv as SRV<br/>Linux, 64
+  Note over n_pc,n_srv: Sondas (ping)
+  n_pc ->> n_r1: ECHO REQ ttl=64
+  n_r1 ->> n_r2: ECHO REQ ttl=63
+  n_r2 ->> n_r1: UNREACH 3/4 ttl=255
+  n_pc ->> n_r1: ECHO REQ ttl=64
+  n_r1 ->> n_r2: ECHO REQ ttl=63
+  n_r2 ->> n_r1: UNREACH 3/4 ttl=255
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -489,6 +689,36 @@ O enlace da LAN do servidor caiu. R3 perde a rota conectada e usa a rota padrão
 - O enlace da LAN do servidor caiu: R3 perde a rota conectada e usa a rota padrão de volta para R2, que devolve o pacote para R3.
 - Na animação e no log: o pacote vai e volta entre R2 e R3 com o TTL diminuindo.
 - Na aba Terminal: o Time Exceeded vem de um dos dois roteadores do laço.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_pc as PC-A<br/>Linux, 64
+  participant n_r1 as R1<br/>roteador, 255
+  participant n_r2 as R2<br/>roteador, 255
+  participant n_r3 as R3<br/>roteador, 255
+  participant n_srv as SRV<br/>Linux, 64
+  Note over n_pc,n_srv: Sondas (ping)
+  n_pc ->> n_r1: ECHO REQ ttl=16
+  n_r1 ->> n_r2: ECHO REQ ttl=15
+  n_r2 ->> n_r3: ECHO REQ ttl=14
+  n_r3 ->> n_r2: ECHO REQ ttl=13
+  n_r2 ->> n_r3: ECHO REQ ttl=12
+  n_r3 ->> n_r2: ECHO REQ ttl=11
+  n_r2 ->> n_r3: ECHO REQ ttl=10
+  n_r3 ->> n_r2: ECHO REQ ttl=9
+  n_r2 ->> n_r3: ECHO REQ ttl=8
+  n_r3 ->> n_r2: ECHO REQ ttl=7
+  n_r2 ->> n_r3: ECHO REQ ttl=6
+  n_r3 ->> n_r2: ECHO REQ ttl=5
+  n_r2 ->> n_r3: ECHO REQ ttl=4
+  n_r3 ->> n_r2: ECHO REQ ttl=3
+  n_r2 ->> n_r3: ECHO REQ ttl=2
+  n_r3 ->> n_r2: ECHO REQ ttl=1
+  n_r2 ->> n_r1: TIME EXCEEDED ttl=255
+  n_r1 ->> n_pc: TIME EXCEEDED ttl=254
+```
 
 **Mensagens**
 
@@ -523,6 +753,38 @@ O simulador desenha a primeira sonda de cada salto; as três aparecem no termina
 - Cada linha tem 3 tempos: são 3 sondas por salto.
 - Na Captura: UDP com portas 33434, 33435..., Time Exceeded dos roteadores e Port Unreachable do SRV.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_pc as PC-A<br/>Linux, 64
+  participant n_r1 as R1<br/>roteador, 255
+  participant n_r2 as R2<br/>roteador, 255
+  participant n_r3 as R3<br/>roteador, 255
+  participant n_srv as SRV<br/>Linux, 64
+  Note over n_pc,n_srv: Rastreamento (traceroute)
+  n_pc ->> n_r1: UDP :33434 ttl=1
+  n_r1 ->> n_pc: TIME EXCEEDED ttl=255
+  n_pc ->> n_r1: UDP :33437 ttl=2
+  n_r1 ->> n_r2: UDP :33437 ttl=1
+  n_r2 ->> n_r1: TIME EXCEEDED ttl=255
+  n_r1 ->> n_pc: TIME EXCEEDED ttl=254
+  n_pc ->> n_r1: UDP :33440 ttl=3
+  n_r1 ->> n_r2: UDP :33440 ttl=2
+  n_r2 ->> n_r3: UDP :33440 ttl=1
+  n_r3 ->> n_r2: TIME EXCEEDED ttl=255
+  n_r2 ->> n_r1: TIME EXCEEDED ttl=254
+  n_r1 ->> n_pc: TIME EXCEEDED ttl=253
+  n_pc ->> n_r1: UDP :33443 ttl=4
+  n_r1 ->> n_r2: UDP :33443 ttl=3
+  n_r2 ->> n_r3: UDP :33443 ttl=2
+  n_r3 ->> n_srv: UDP :33443 ttl=1
+  n_srv ->> n_r3: UNREACH 3/3 ttl=64
+  n_r3 ->> n_r2: UNREACH 3/3 ttl=63
+  n_r2 ->> n_r1: UNREACH 3/3 ttl=62
+  n_r1 ->> n_pc: UNREACH 3/3 ttl=61
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -550,6 +812,38 @@ Compare com o traceroute do Linux: um firewall que bloqueia UDP mas libera ping 
 - Na aba Terminal: o formato do Windows, com "Tracing route to" e os tempos em ms.
 - Na Captura: Echo Requests com TTL crescente e, no último salto, um Echo Reply.
 - Compare com o cenário traceroute (UDP): o caminho é o mesmo, as mensagens são outras.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_pc as PC-A<br/>Linux, 64
+  participant n_r1 as R1<br/>roteador, 255
+  participant n_r2 as R2<br/>roteador, 255
+  participant n_r3 as R3<br/>roteador, 255
+  participant n_srv as SRV<br/>Linux, 64
+  Note over n_pc,n_srv: Rastreamento (tracert)
+  n_pc ->> n_r1: ECHO REQ ttl=1
+  n_r1 ->> n_pc: TIME EXCEEDED ttl=255
+  n_pc ->> n_r1: ECHO REQ ttl=2
+  n_r1 ->> n_r2: ECHO REQ ttl=1
+  n_r2 ->> n_r1: TIME EXCEEDED ttl=255
+  n_r1 ->> n_pc: TIME EXCEEDED ttl=254
+  n_pc ->> n_r1: ECHO REQ ttl=3
+  n_r1 ->> n_r2: ECHO REQ ttl=2
+  n_r2 ->> n_r3: ECHO REQ ttl=1
+  n_r3 ->> n_r2: TIME EXCEEDED ttl=255
+  n_r2 ->> n_r1: TIME EXCEEDED ttl=254
+  n_r1 ->> n_pc: TIME EXCEEDED ttl=253
+  n_pc ->> n_r1: ECHO REQ ttl=4
+  n_r1 ->> n_r2: ECHO REQ ttl=3
+  n_r2 ->> n_r3: ECHO REQ ttl=2
+  n_r3 ->> n_srv: ECHO REQ ttl=1
+  n_srv ->> n_r3: ECHO REP ttl=64
+  n_r3 ->> n_r2: ECHO REP ttl=63
+  n_r2 ->> n_r1: ECHO REP ttl=62
+  n_r1 ->> n_pc: ECHO REP ttl=61
+```
 
 **Mensagens**
 
@@ -583,6 +877,39 @@ Compare com o cenário 3/13.
 - Na Captura: sondas UDP sem nenhuma resposta depois de R3.
 - Compare com o cenário Proibido (3/13): o bloqueio é o mesmo, a resposta não.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_pc as PC-A<br/>Linux, 64
+  participant n_r1 as R1<br/>roteador, 255
+  participant n_r2 as R2<br/>roteador, 255
+  participant n_r3 as R3<br/>roteador, 255
+  participant n_srv as SRV<br/>Linux, 64
+  Note over n_pc,n_srv: Rastreamento (traceroute)
+  n_pc ->> n_r1: UDP :33434 ttl=1
+  n_r1 ->> n_pc: TIME EXCEEDED ttl=255
+  n_pc ->> n_r1: UDP :33437 ttl=2
+  n_r1 ->> n_r2: UDP :33437 ttl=1
+  n_r2 ->> n_r1: TIME EXCEEDED ttl=255
+  n_r1 ->> n_pc: TIME EXCEEDED ttl=254
+  n_pc ->> n_r1: UDP :33440 ttl=3
+  n_r1 ->> n_r2: UDP :33440 ttl=2
+  n_r2 ->> n_r3: UDP :33440 ttl=1
+  n_r3 ->> n_r2: TIME EXCEEDED ttl=255
+  n_r2 ->> n_r1: TIME EXCEEDED ttl=254
+  n_r1 ->> n_pc: TIME EXCEEDED ttl=253
+  n_pc ->> n_r1: UDP :33443 ttl=4
+  n_r1 ->> n_r2: UDP :33443 ttl=3
+  n_r2 ->> n_r3: UDP :33443 ttl=2
+  n_pc ->> n_r1: UDP :33446 ttl=5
+  n_r1 ->> n_r2: UDP :33446 ttl=4
+  n_r2 ->> n_r3: UDP :33446 ttl=3
+  n_pc ->> n_r1: UDP :33449 ttl=6
+  n_r1 ->> n_r2: UDP :33449 ttl=5
+  n_r2 ->> n_r3: UDP :33449 ttl=4
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -615,6 +942,34 @@ Troque para **-p 53**: a porta está aberta e não há resposta ICMP. É assim q
 - No hping3 (aba Terminal): "ICMP Port Unreachable from ip=10.0.4.20".
 - Troque para a porta 53 (DNS, aberta no SRV): a aplicação recebe e nada volta.
 - Na aba Mensagem do erro: o SRV cita uma parte maior do datagrama original (hosts Linux citam até 548 bytes).
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_pc as PC-A<br/>Linux, 64
+  participant n_r1 as R1<br/>roteador, 255
+  participant n_r2 as R2<br/>roteador, 255
+  participant n_r3 as R3<br/>roteador, 255
+  participant n_srv as SRV<br/>Linux, 64
+  Note over n_pc,n_srv: Sondas (hping3 --udp)
+  n_pc ->> n_r1: UDP :9999 ttl=64
+  n_r1 ->> n_r2: UDP :9999 ttl=63
+  n_r2 ->> n_r3: UDP :9999 ttl=62
+  n_r3 ->> n_srv: UDP :9999 ttl=61
+  n_srv ->> n_r3: UNREACH 3/3 ttl=64
+  n_r3 ->> n_r2: UNREACH 3/3 ttl=63
+  n_r2 ->> n_r1: UNREACH 3/3 ttl=62
+  n_r1 ->> n_pc: UNREACH 3/3 ttl=61
+  n_pc ->> n_r1: UDP :9999 ttl=64
+  n_r1 ->> n_r2: UDP :9999 ttl=63
+  n_r2 ->> n_r3: UDP :9999 ttl=62
+  n_r3 ->> n_srv: UDP :9999 ttl=61
+  n_srv ->> n_r3: UNREACH 3/3 ttl=64
+  n_r3 ->> n_r2: UNREACH 3/3 ttl=63
+  n_r2 ->> n_r1: UNREACH 3/3 ttl=62
+  n_r1 ->> n_pc: UNREACH 3/3 ttl=61
+```
 
 **Mensagens**
 

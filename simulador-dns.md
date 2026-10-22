@@ -234,6 +234,29 @@ Conte as consultas e some os tempos de cada salto.
 - Na aba Mensagem: o flag RD=1 na consulta do cliente e RD=0 nas do resolvedor; AA=1 só na resposta do autoritativo.
 - Na aba Cache: as delegações guardadas com TTL de 2 dias.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_cl as Cliente<br/>stub resolver
+  participant n_rs as Resolvedor<br/>recursivo
+  participant n_rt as Raiz<br/>a.root-servers.net
+  participant n_tl as .com<br/>a.gtld-servers.net
+  participant n_au as ns1<br/>autoritativo de example.com
+  Note over n_cl,n_au: 1. Consulta do cliente
+  n_cl ->> n_rs: A www.example.com
+  Note over n_cl,n_au: 2. Resolução iterativa
+  n_rs ->> n_rt: A www.example.com
+  n_rt ->> n_rs: Referral para .com
+  n_rs ->> n_tl: A www.example.com
+  n_tl ->> n_rs: Referral para example.com
+  Note over n_cl,n_au: 3. Servidor autoritativo
+  n_rs ->> n_au: A www.example.com
+  n_au ->> n_rs: Resposta autoritativa
+  Note over n_cl,n_au: 4. Resposta ao cliente
+  n_rs ->> n_cl: Resposta
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -260,6 +283,27 @@ O resolvedor já conhece o servidor do .com e **pula a raiz**.
 - O diagrama não tem consulta à raiz.
 - No log: a nota de que a delegação do .com já estava no cache.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_cl as Cliente<br/>stub resolver
+  participant n_rs as Resolvedor<br/>recursivo
+  participant n_rt as Raiz<br/>a.root-servers.net
+  participant n_tl as .com<br/>a.gtld-servers.net
+  participant n_au as ns1<br/>autoritativo de example.com
+  Note over n_cl,n_au: 1. Consulta do cliente
+  n_cl ->> n_rs: A www.example.com
+  Note over n_cl,n_au: 2. Resolução iterativa
+  n_rs ->> n_tl: A www.example.com
+  n_tl ->> n_rs: Referral para example.com
+  Note over n_cl,n_au: 3. Servidor autoritativo
+  n_rs ->> n_au: A www.example.com
+  n_au ->> n_rs: Resposta autoritativa
+  Note over n_cl,n_au: 4. Resposta ao cliente
+  n_rs ->> n_cl: Resposta
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -284,6 +328,25 @@ As delegações do .com e de example.com estão no cache: uma única consulta, d
 - Uma única consulta ao autoritativo.
 - Compare o tempo total com a resolução completa.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_cl as Cliente<br/>stub resolver
+  participant n_rs as Resolvedor<br/>recursivo
+  participant n_rt as Raiz<br/>a.root-servers.net
+  participant n_tl as .com<br/>a.gtld-servers.net
+  participant n_au as ns1<br/>autoritativo de example.com
+  Note over n_cl,n_au: 1. Consulta do cliente
+  n_cl ->> n_rs: A www.example.com
+  Note over n_cl,n_au: 2. Resolução iterativa
+  Note over n_cl,n_au: 3. Servidor autoritativo
+  n_rs ->> n_au: A www.example.com
+  n_au ->> n_rs: Resposta autoritativa
+  Note over n_cl,n_au: 4. Resposta ao cliente
+  n_rs ->> n_cl: Resposta
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -307,6 +370,21 @@ A resposta ainda está dentro do TTL: o resolvedor responde sozinho, sem consult
 
 - Nenhuma consulta é enviada ao lado da Internet.
 - O TTL da resposta é menor que o original.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_cl as Cliente<br/>stub resolver
+  participant n_rs as Resolvedor<br/>recursivo
+  participant n_rt as Raiz<br/>a.root-servers.net
+  participant n_tl as .com<br/>a.gtld-servers.net
+  participant n_au as ns1<br/>autoritativo de example.com
+  Note over n_cl,n_au: 1. Consulta do cliente
+  n_cl ->> n_rs: A www.example.com
+  Note over n_cl,n_au: 2. Resposta do cache
+  n_rs ->> n_cl: Resposta (cache)
+```
 
 **Mensagens**
 
@@ -335,6 +413,25 @@ A mesma pergunta, mas o tipo AAAA devolve o endereço IPv6 do nome.
 
 - Na aba Mensagem: o tipo AAAA na seção Pergunta e o endereço 2001:db8::80 na Resposta.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_cl as Cliente<br/>stub resolver
+  participant n_rs as Resolvedor<br/>recursivo
+  participant n_rt as Raiz<br/>a.root-servers.net
+  participant n_tl as .com<br/>a.gtld-servers.net
+  participant n_au as ns1<br/>autoritativo de example.com
+  Note over n_cl,n_au: 1. Consulta do cliente
+  n_cl ->> n_rs: AAAA www.example.com
+  Note over n_cl,n_au: 2. Resolução iterativa
+  Note over n_cl,n_au: 3. Servidor autoritativo
+  n_rs ->> n_au: AAAA www.example.com
+  n_au ->> n_rs: Resposta autoritativa
+  Note over n_cl,n_au: 4. Resposta ao cliente
+  n_rs ->> n_cl: Resposta
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -359,6 +456,25 @@ Quem entrega o e-mail de example.com? A resposta traz a preferência (10) e o no
 - Seção Resposta: MX 10 mail.example.com.
 - Seção Adicional: o A de mail.example.com.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_cl as Cliente<br/>stub resolver
+  participant n_rs as Resolvedor<br/>recursivo
+  participant n_rt as Raiz<br/>a.root-servers.net
+  participant n_tl as .com<br/>a.gtld-servers.net
+  participant n_au as ns1<br/>autoritativo de example.com
+  Note over n_cl,n_au: 1. Consulta do cliente
+  n_cl ->> n_rs: MX example.com
+  Note over n_cl,n_au: 2. Resolução iterativa
+  Note over n_cl,n_au: 3. Servidor autoritativo
+  n_rs ->> n_au: MX example.com
+  n_au ->> n_rs: Resposta autoritativa
+  Note over n_cl,n_au: 4. Resposta ao cliente
+  n_rs ->> n_cl: Resposta
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -381,6 +497,25 @@ Registro de texto usado como política SPF: quais endereços podem enviar e-mail
 **O que observar**
 
 - Seção Resposta: o texto entre aspas com a política SPF.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_cl as Cliente<br/>stub resolver
+  participant n_rs as Resolvedor<br/>recursivo
+  participant n_rt as Raiz<br/>a.root-servers.net
+  participant n_tl as .com<br/>a.gtld-servers.net
+  participant n_au as ns1<br/>autoritativo de example.com
+  Note over n_cl,n_au: 1. Consulta do cliente
+  n_cl ->> n_rs: TXT example.com
+  Note over n_cl,n_au: 2. Resolução iterativa
+  Note over n_cl,n_au: 3. Servidor autoritativo
+  n_rs ->> n_au: TXT example.com
+  n_au ->> n_rs: Resposta autoritativa
+  Note over n_cl,n_au: 4. Resposta ao cliente
+  n_rs ->> n_cl: Resposta
+```
 
 **Mensagens**
 
@@ -406,6 +541,25 @@ blog.example.com é um apelido de www.example.com. A resposta traz o CNAME e o r
 - Seção Resposta com dois registros: o CNAME e o A.
 - O cache guarda os dois.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_cl as Cliente<br/>stub resolver
+  participant n_rs as Resolvedor<br/>recursivo
+  participant n_rt as Raiz<br/>a.root-servers.net
+  participant n_tl as .com<br/>a.gtld-servers.net
+  participant n_au as ns1<br/>autoritativo de example.com
+  Note over n_cl,n_au: 1. Consulta do cliente
+  n_cl ->> n_rs: A blog.example.com
+  Note over n_cl,n_au: 2. Resolução iterativa
+  Note over n_cl,n_au: 3. Servidor autoritativo
+  n_rs ->> n_au: A blog.example.com
+  n_au ->> n_rs: Resposta autoritativa
+  Note over n_cl,n_au: 4. Resposta ao cliente
+  n_rs ->> n_cl: Resposta
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -429,6 +583,25 @@ O nome não existe. O autoritativo responde NXDOMAIN com o SOA, e o resolvedor g
 
 - O RCODE 3 (NXDOMAIN) e o SOA na seção Autoridade.
 - Na aba Cache: a entrada negativa.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_cl as Cliente<br/>stub resolver
+  participant n_rs as Resolvedor<br/>recursivo
+  participant n_rt as Raiz<br/>a.root-servers.net
+  participant n_tl as .com<br/>a.gtld-servers.net
+  participant n_au as ns1<br/>autoritativo de example.com
+  Note over n_cl,n_au: 1. Consulta do cliente
+  n_cl ->> n_rs: A nao-existe.example.com
+  Note over n_cl,n_au: 2. Resolução iterativa
+  Note over n_cl,n_au: 3. Servidor autoritativo
+  n_rs ->> n_au: A nao-existe.example.com
+  n_au ->> n_rs: NXDOMAIN
+  Note over n_cl,n_au: 4. Resposta ao cliente
+  n_rs ->> n_cl: NXDOMAIN
+```
 
 **Mensagens**
 
@@ -458,6 +631,26 @@ A primeira consulta ao autoritativo se perde. O resolvedor espera 800 ms e retra
 - Uma consulta marcada como perdida e a retransmissão 800 ms depois.
 - O tempo total subiu em 800 ms.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_cl as Cliente<br/>stub resolver
+  participant n_rs as Resolvedor<br/>recursivo
+  participant n_rt as Raiz<br/>a.root-servers.net
+  participant n_tl as .com<br/>a.gtld-servers.net
+  participant n_au as ns1<br/>autoritativo de example.com
+  Note over n_cl,n_au: 1. Consulta do cliente
+  n_cl ->> n_rs: A www.example.com
+  Note over n_cl,n_au: 2. Resolução iterativa
+  Note over n_cl,n_au: 3. Servidor autoritativo
+  n_rs -x n_au: A www.example.com
+  n_rs ->> n_au: A www.example.com
+  n_au ->> n_rs: Resposta autoritativa
+  Note over n_cl,n_au: 4. Resposta ao cliente
+  n_rs ->> n_cl: Resposta
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -483,6 +676,27 @@ O primeiro servidor autoritativo não responde. Depois do tempo limite, o resolv
 - A consulta sem resposta a ns1 e a seguinte a ns2.
 - O tempo limite de 800 ms antes da troca.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_cl as Cliente<br/>stub resolver
+  participant n_rs as Resolvedor<br/>recursivo
+  participant n_rt as Raiz<br/>a.root-servers.net
+  participant n_tl as .com<br/>a.gtld-servers.net
+  participant n_au as ns1<br/>autoritativo de example.com
+  participant n_a2 as ns2<br/>autoritativo (secundário)
+  Note over n_cl,n_a2: 1. Consulta do cliente
+  n_cl ->> n_rs: A www.example.com
+  Note over n_cl,n_a2: 2. Resolução iterativa
+  Note over n_cl,n_a2: 3. Servidor autoritativo
+  n_rs -x n_au: A www.example.com
+  n_rs ->> n_a2: A www.example.com
+  n_a2 ->> n_rs: Resposta autoritativa
+  Note over n_cl,n_a2: 4. Resposta ao cliente
+  n_rs ->> n_cl: Resposta
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -507,6 +721,29 @@ A resposta não cabe no UDP: o servidor marca TC=1 e o resolvedor repete a consu
 
 - A resposta com TC=1 e sem registros.
 - O handshake TCP (SYN e SYN+ACK) e a consulta repetida.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_cl as Cliente<br/>stub resolver
+  participant n_rs as Resolvedor<br/>recursivo
+  participant n_rt as Raiz<br/>a.root-servers.net
+  participant n_tl as .com<br/>a.gtld-servers.net
+  participant n_au as ns1<br/>autoritativo de example.com
+  Note over n_cl,n_au: 1. Consulta do cliente
+  n_cl ->> n_rs: A www.example.com
+  Note over n_cl,n_au: 2. Resolução iterativa
+  Note over n_cl,n_au: 3. Servidor autoritativo
+  n_rs ->> n_au: A www.example.com
+  n_au ->> n_rs: Truncada (TC=1)
+  n_rs ->> n_au: SYN
+  n_au ->> n_rs: SYN+ACK
+  n_rs ->> n_au: A www.example.com (TCP)
+  n_au ->> n_rs: Resposta autoritativa (TCP)
+  Note over n_cl,n_au: 4. Resposta ao cliente
+  n_rs ->> n_cl: Resposta
+```
 
 **Mensagens**
 
@@ -539,6 +776,36 @@ A zona está assinada e o DS no .com bate com a chave. O resolvedor percorre a c
 - A resposta ao cliente com AD=1.
 - A aba Cadeia: cada elo marcado como válido.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_cl as Cliente<br/>stub resolver
+  participant n_rs as Resolvedor<br/>recursivo
+  participant n_rt as Raiz<br/>a.root-servers.net
+  participant n_tl as .com<br/>a.gtld-servers.net
+  participant n_au as ns1<br/>autoritativo de example.com
+  Note over n_cl,n_au: 1. Consulta do cliente
+  n_cl ->> n_rs: A www.example.com
+  Note over n_cl,n_au: 2. Resolução com DO=1
+  n_rs ->> n_rt: A www.example.com
+  n_rt ->> n_rs: Referral + DS(com)
+  n_rs ->> n_tl: A www.example.com
+  n_tl ->> n_rs: Referral + DS(example.com)
+  Note over n_cl,n_au: 3. Resposta autoritativa assinada
+  n_rs ->> n_au: A www.example.com
+  n_au ->> n_rs: A + RRSIG
+  Note over n_cl,n_au: 4. Validação da cadeia de confiança
+  n_rs ->> n_rt: DNSKEY .
+  n_rt ->> n_rs: DNSKEY .
+  n_rs ->> n_tl: DNSKEY com
+  n_tl ->> n_rs: DNSKEY com
+  n_rs ->> n_au: DNSKEY example.com
+  n_au ->> n_rs: DNSKEY example.com
+  Note over n_cl,n_au: 5. Resposta ao cliente
+  n_rs ->> n_cl: Resposta (AD)
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -565,6 +832,36 @@ O nome não existe, e o NXDOMAIN vem com NSEC assinado: a inexistência é prova
 - A seção Autoridade com SOA, NSEC e as assinaturas.
 - AD=1 no NXDOMAIN entregue ao cliente.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_cl as Cliente<br/>stub resolver
+  participant n_rs as Resolvedor<br/>recursivo
+  participant n_rt as Raiz<br/>a.root-servers.net
+  participant n_tl as .com<br/>a.gtld-servers.net
+  participant n_au as ns1<br/>autoritativo de example.com
+  Note over n_cl,n_au: 1. Consulta do cliente
+  n_cl ->> n_rs: A nao-existe.example.com
+  Note over n_cl,n_au: 2. Resolução com DO=1
+  n_rs ->> n_rt: A nao-existe.example.com
+  n_rt ->> n_rs: Referral + DS(com)
+  n_rs ->> n_tl: A nao-existe.example.com
+  n_tl ->> n_rs: Referral + DS(example.com)
+  Note over n_cl,n_au: 3. Resposta autoritativa assinada
+  n_rs ->> n_au: A nao-existe.example.com
+  n_au ->> n_rs: NXDOMAIN + NSEC
+  Note over n_cl,n_au: 4. Validação da cadeia de confiança
+  n_rs ->> n_rt: DNSKEY .
+  n_rt ->> n_rs: DNSKEY .
+  n_rs ->> n_tl: DNSKEY com
+  n_tl ->> n_rs: DNSKEY com
+  n_rs ->> n_au: DNSKEY example.com
+  n_au ->> n_rs: DNSKEY example.com
+  Note over n_cl,n_au: 5. Resposta ao cliente
+  n_rs ->> n_cl: NXDOMAIN (AD)
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -590,6 +887,34 @@ O .com não tem DS para example.com. A cadeia termina no .com e a resposta é ac
 - A referência do .com sem DS, mas com NSEC3.
 - A aba Cadeia: a cadeia termina no .com.
 - A resposta sem AD.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_cl as Cliente<br/>stub resolver
+  participant n_rs as Resolvedor<br/>recursivo
+  participant n_rt as Raiz<br/>a.root-servers.net
+  participant n_tl as .com<br/>a.gtld-servers.net
+  participant n_au as ns1<br/>autoritativo de example.com
+  Note over n_cl,n_au: 1. Consulta do cliente
+  n_cl ->> n_rs: A www.example.com
+  Note over n_cl,n_au: 2. Resolução com DO=1
+  n_rs ->> n_rt: A www.example.com
+  n_rt ->> n_rs: Referral + DS(com)
+  n_rs ->> n_tl: A www.example.com
+  n_tl ->> n_rs: Referral sem DS
+  Note over n_cl,n_au: 3. Resposta autoritativa assinada
+  n_rs ->> n_au: A www.example.com
+  n_au ->> n_rs: A + RRSIG
+  Note over n_cl,n_au: 4. Validação da cadeia de confiança
+  n_rs ->> n_rt: DNSKEY .
+  n_rt ->> n_rs: DNSKEY .
+  n_rs ->> n_tl: DNSKEY com
+  n_tl ->> n_rs: DNSKEY com
+  Note over n_cl,n_au: 5. Resposta ao cliente
+  n_rs ->> n_cl: Resposta
+```
 
 **Mensagens**
 
@@ -620,6 +945,36 @@ O RRSIG do registro A venceu. O resolvedor que valida devolve **SERVFAIL**: o si
 - O SERVFAIL e o erro estendido 7 na resposta ao cliente.
 - Na aba Cadeia: o último elo marcado como falho.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_cl as Cliente<br/>stub resolver
+  participant n_rs as Resolvedor<br/>recursivo
+  participant n_rt as Raiz<br/>a.root-servers.net
+  participant n_tl as .com<br/>a.gtld-servers.net
+  participant n_au as ns1<br/>autoritativo de example.com
+  Note over n_cl,n_au: 1. Consulta do cliente
+  n_cl ->> n_rs: A www.example.com
+  Note over n_cl,n_au: 2. Resolução com DO=1
+  n_rs ->> n_rt: A www.example.com
+  n_rt ->> n_rs: Referral + DS(com)
+  n_rs ->> n_tl: A www.example.com
+  n_tl ->> n_rs: Referral + DS(example.com)
+  Note over n_cl,n_au: 3. Resposta autoritativa assinada
+  n_rs ->> n_au: A www.example.com
+  n_au ->> n_rs: A + RRSIG
+  Note over n_cl,n_au: 4. Validação da cadeia de confiança
+  n_rs ->> n_rt: DNSKEY .
+  n_rt ->> n_rs: DNSKEY .
+  n_rs ->> n_tl: DNSKEY com
+  n_tl ->> n_rs: DNSKEY com
+  n_rs ->> n_au: DNSKEY example.com
+  n_au ->> n_rs: DNSKEY example.com
+  Note over n_cl,n_au: 5. Resposta ao cliente
+  n_rs ->> n_cl: SERVFAIL
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -643,6 +998,36 @@ A chave do domínio mudou e o DS no .com ficou desatualizado. A cadeia quebra e 
 
 - A fase de validação: o hash da KSK difere do DS.
 - Na aba Cadeia: o elo de example.com falha e o registro final fica sem verificação.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_cl as Cliente<br/>stub resolver
+  participant n_rs as Resolvedor<br/>recursivo
+  participant n_rt as Raiz<br/>a.root-servers.net
+  participant n_tl as .com<br/>a.gtld-servers.net
+  participant n_au as ns1<br/>autoritativo de example.com
+  Note over n_cl,n_au: 1. Consulta do cliente
+  n_cl ->> n_rs: A www.example.com
+  Note over n_cl,n_au: 2. Resolução com DO=1
+  n_rs ->> n_rt: A www.example.com
+  n_rt ->> n_rs: Referral + DS(com)
+  n_rs ->> n_tl: A www.example.com
+  n_tl ->> n_rs: Referral + DS(example.com)
+  Note over n_cl,n_au: 3. Resposta autoritativa assinada
+  n_rs ->> n_au: A www.example.com
+  n_au ->> n_rs: A + RRSIG
+  Note over n_cl,n_au: 4. Validação da cadeia de confiança
+  n_rs ->> n_rt: DNSKEY .
+  n_rt ->> n_rs: DNSKEY .
+  n_rs ->> n_tl: DNSKEY com
+  n_tl ->> n_rs: DNSKEY com
+  n_rs ->> n_au: DNSKEY example.com
+  n_au ->> n_rs: DNSKEY example.com
+  Note over n_cl,n_au: 5. Resposta ao cliente
+  n_rs ->> n_cl: SERVFAIL
+```
 
 **Mensagens**
 
@@ -668,6 +1053,29 @@ Mesma assinatura vencida, mas o resolvedor **não valida**: entrega a resposta s
 
 - A mesma zona do cenário anterior, agora com resposta entregue.
 - A resposta ao cliente sem AD.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_cl as Cliente<br/>stub resolver
+  participant n_rs as Resolvedor<br/>recursivo
+  participant n_rt as Raiz<br/>a.root-servers.net
+  participant n_tl as .com<br/>a.gtld-servers.net
+  participant n_au as ns1<br/>autoritativo de example.com
+  Note over n_cl,n_au: 1. Consulta do cliente
+  n_cl ->> n_rs: A www.example.com
+  Note over n_cl,n_au: 2. Resolução com DO=1
+  n_rs ->> n_rt: A www.example.com
+  n_rt ->> n_rs: Referral + DS(com)
+  n_rs ->> n_tl: A www.example.com
+  n_tl ->> n_rs: Referral + DS(example.com)
+  Note over n_cl,n_au: 3. Resposta autoritativa assinada
+  n_rs ->> n_au: A www.example.com
+  n_au ->> n_rs: A + RRSIG
+  Note over n_cl,n_au: 5. Resposta ao cliente
+  n_rs ->> n_cl: Resposta
+```
 
 **Mensagens**
 
@@ -699,6 +1107,26 @@ Porta de origem fixa e ID previsível: uma resposta forjada que chegue antes da 
 - Na aba Cache: a entrada falsa com TTL de 24 horas.
 - A segunda consulta é respondida pelo cache envenenado.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_cl as Cliente<br/>stub resolver
+  participant n_rs as Resolvedor<br/>recursivo
+  participant n_au as ns1<br/>autoritativo legítimo
+  participant n_at as Atacante<br/>resposta forjada
+  Note over n_cl,n_at: 1. Consulta que abre a janela
+  n_cl ->> n_rs: A www.example.com
+  Note over n_cl,n_at: 2. Corrida entre a resposta legítima e a forjada
+  n_rs ->> n_au: A www.example.com
+  n_at ->> n_rs: Resposta forjada
+  n_au -x n_rs: Resposta legítima
+  n_rs ->> n_cl: Resposta (198.51.100.66)
+  Note over n_cl,n_at: 3. Efeito: o cache continua envenenado
+  n_cl ->> n_rs: A www.example.com (depois)
+  n_rs ->> n_cl: Resposta (198.51.100.66)
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -724,6 +1152,25 @@ Porta e ID aleatórios: as respostas forjadas não casam e são descartadas. A l
 - A porta de origem aleatória na consulta.
 - As respostas forjadas descartadas, sem alterar o cache.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_cl as Cliente<br/>stub resolver
+  participant n_rs as Resolvedor<br/>recursivo
+  participant n_au as ns1<br/>autoritativo legítimo
+  participant n_at as Atacante<br/>resposta forjada
+  Note over n_cl,n_at: 1. Consulta que abre a janela
+  n_cl ->> n_rs: A www.example.com
+  Note over n_cl,n_at: 2. Corrida entre a resposta legítima e a forjada
+  n_rs ->> n_au: A www.example.com
+  n_at -x n_rs: Forjada 1 (palpite)
+  n_at -x n_rs: Resposta forjada (palpite)
+  n_au ->> n_rs: Resposta legítima
+  Note over n_cl,n_at: 3. Resposta ao cliente
+  n_rs ->> n_cl: Resposta (192.0.2.80)
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -748,6 +1195,26 @@ O atacante tem sorte e acerta porta e ID. Aleatoriedade é probabilidade, não g
 
 - A resposta forjada é aceita.
 - Na aba Cache: a entrada falsa.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_cl as Cliente<br/>stub resolver
+  participant n_rs as Resolvedor<br/>recursivo
+  participant n_au as ns1<br/>autoritativo legítimo
+  participant n_at as Atacante<br/>resposta forjada
+  Note over n_cl,n_at: 1. Consulta que abre a janela
+  n_cl ->> n_rs: A www.example.com
+  Note over n_cl,n_at: 2. Corrida entre a resposta legítima e a forjada
+  n_rs ->> n_au: A www.example.com
+  n_at ->> n_rs: Resposta forjada
+  n_au -x n_rs: Resposta legítima
+  n_rs ->> n_cl: Resposta (198.51.100.66)
+  Note over n_cl,n_at: 3. Efeito: o cache continua envenenado
+  n_cl ->> n_rs: A www.example.com (depois)
+  n_rs ->> n_cl: Resposta (198.51.100.66)
+```
 
 **Mensagens**
 
@@ -777,6 +1244,25 @@ Mesmo acertando porta e ID, a resposta forjada tem a **caixa das letras** errada
 - O nome com caixa mista na consulta.
 - A resposta forjada descartada pela caixa diferente.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_cl as Cliente<br/>stub resolver
+  participant n_rs as Resolvedor<br/>recursivo
+  participant n_au as ns1<br/>autoritativo legítimo
+  participant n_at as Atacante<br/>resposta forjada
+  Note over n_cl,n_at: 1. Consulta que abre a janela
+  n_cl ->> n_rs: A www.example.com
+  Note over n_cl,n_at: 2. Corrida entre a resposta legítima e a forjada
+  n_rs ->> n_au: A www.example.com
+  n_at -x n_rs: Forjada 1 (palpite)
+  n_at -x n_rs: Resposta forjada (palpite)
+  n_au ->> n_rs: Resposta legítima
+  Note over n_cl,n_at: 3. Resposta ao cliente
+  n_rs ->> n_cl: Resposta (192.0.2.80)
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -800,6 +1286,25 @@ A resposta forjada passa em porta e ID, mas não tem RRSIG válido. A validaçã
 
 - A resposta forjada com porta e ID certos, descartada por não ter RRSIG válido.
 - A resposta legítima com RRSIG, aceita.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_cl as Cliente<br/>stub resolver
+  participant n_rs as Resolvedor<br/>recursivo
+  participant n_au as ns1<br/>autoritativo legítimo
+  participant n_at as Atacante<br/>resposta forjada
+  Note over n_cl,n_at: 1. Consulta que abre a janela
+  n_cl ->> n_rs: A www.example.com
+  Note over n_cl,n_at: 2. Corrida entre a resposta legítima e a forjada
+  n_rs ->> n_au: A www.example.com
+  n_at -x n_rs: Forjada 1 (palpite)
+  n_at -x n_rs: Resposta forjada (palpite)
+  n_au ->> n_rs: Resposta legítima
+  Note over n_cl,n_at: 3. Resposta ao cliente
+  n_rs ->> n_cl: Resposta (192.0.2.80)
+```
 
 **Mensagens**
 
@@ -830,6 +1335,23 @@ Consultas pequenas com a origem trocada pela da vítima: o resolvedor aberto res
 - As respostas grandes dirigidas à vítima.
 - O fator de amplificação no quadro de estados.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_at as Atacante<br/>origem forjada
+  participant n_rs as Resolvedor<br/>recursivo
+  participant n_vi as Vítima<br/>alvo da inundação
+  Note over n_at,n_vi: 1. Consultas com origem forjada
+  n_at ->> n_rs: ANY example.com
+  Note over n_at,n_vi: 2. O resolvedor responde à vítima
+  n_rs ->> n_vi: Resposta grande
+  n_at ->> n_rs: ANY example.com
+  n_rs ->> n_vi: Resposta grande
+  n_at ->> n_rs: ANY example.com
+  n_rs ->> n_vi: Resposta grande
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -852,6 +1374,23 @@ Uma consulta A gera uma resposta curta: o fator de amplificação é pequeno. O 
 **O que observar**
 
 - Compare o fator com o do cenário anterior.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_at as Atacante<br/>origem forjada
+  participant n_rs as Resolvedor<br/>recursivo
+  participant n_vi as Vítima<br/>alvo da inundação
+  Note over n_at,n_vi: 1. Consultas com origem forjada
+  n_at ->> n_rs: A example.com
+  Note over n_at,n_vi: 2. O resolvedor responde à vítima
+  n_rs ->> n_vi: Resposta grande
+  n_at ->> n_rs: A example.com
+  n_rs ->> n_vi: Resposta grande
+  n_at ->> n_rs: A example.com
+  n_rs ->> n_vi: Resposta grande
+```
 
 **Mensagens**
 
@@ -881,6 +1420,19 @@ O provedor do atacante descarta pacotes com origem forjada: a reflexão não che
 - As consultas descartadas na borda do provedor do atacante.
 - Nenhum tráfego chega ao resolvedor nem à vítima.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_at as Atacante<br/>origem forjada
+  participant n_rs as Resolvedor<br/>recursivo
+  participant n_vi as Vítima<br/>alvo da inundação
+  Note over n_at,n_vi: 1. Consultas com origem forjada
+  n_at -x n_rs: ANY example.com
+  n_at -x n_rs: ANY example.com
+  n_at -x n_rs: ANY example.com
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -902,6 +1454,23 @@ O resolvedor só atende a rede interna e responde REFUSED a quem é de fora: a v
 **O que observar**
 
 - Os REFUSED dirigidos à vítima, do tamanho da consulta.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_at as Atacante<br/>origem forjada
+  participant n_rs as Resolvedor<br/>recursivo
+  participant n_vi as Vítima<br/>alvo da inundação
+  Note over n_at,n_vi: 1. Consultas com origem forjada
+  n_at ->> n_rs: ANY example.com
+  Note over n_at,n_vi: 2. O resolvedor responde à vítima
+  n_rs ->> n_vi: REFUSED
+  n_at ->> n_rs: ANY example.com
+  n_rs ->> n_vi: REFUSED
+  n_at ->> n_rs: ANY example.com
+  n_rs ->> n_vi: REFUSED
+```
 
 **Mensagens**
 
@@ -925,6 +1494,21 @@ O limite de taxa deixa passar uma resposta truncada e descarta o resto: o ganho 
 **O que observar**
 
 - Uma resposta truncada pequena e as demais descartadas.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_at as Atacante<br/>origem forjada
+  participant n_rs as Resolvedor<br/>recursivo
+  participant n_vi as Vítima<br/>alvo da inundação
+  Note over n_at,n_vi: 1. Consultas com origem forjada
+  n_at ->> n_rs: ANY example.com
+  Note over n_at,n_vi: 2. O resolvedor responde à vítima
+  n_rs ->> n_vi: Truncada (TC=1)
+  n_at ->> n_rs: ANY example.com
+  n_at ->> n_rs: ANY example.com
+```
 
 **Mensagens**
 
@@ -954,6 +1538,18 @@ Consulta e resposta em texto claro: o observador lê o nome consultado e pode al
 - O observador registrando o nome consultado e a resposta.
 - A consulta e a resposta legíveis na aba Mensagem.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_cl as Cliente<br/>stub resolver
+  participant n_ob as Observador<br/>na rede (provedor, Wi-Fi)
+  participant n_rs as Resolvedor<br/>dns.example.net
+  Note over n_cl,n_rs: Consulta em texto claro (UDP 53)
+  n_cl ->> n_rs: A www.example.com
+  n_rs ->> n_cl: Resposta 192.0.2.80
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -979,6 +1575,24 @@ O DNS dentro do TLS, na porta 853. O observador vê a conexão e o SNI, mas não
 - O observador vê apenas dados cifrados.
 - A mensagem DNS na aba Mensagem, como cliente e resolvedor a enxergam.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_cl as Cliente<br/>stub resolver
+  participant n_ob as Observador<br/>na rede (provedor, Wi-Fi)
+  participant n_rs as Resolvedor<br/>dns.example.net
+  Note over n_cl,n_rs: 1. Conexão TCP e handshake TLS
+  n_cl ->> n_rs: SYN :853
+  n_rs ->> n_cl: SYN+ACK
+  n_cl ->> n_rs: ClientHello
+  n_rs ->> n_cl: [cifrado] ServerHello + Certificado
+  n_cl ->> n_rs: [cifrado] Finished
+  Note over n_cl,n_rs: 2. Consulta cifrada
+  n_cl ->> n_rs: [cifrado] A www.example.com (cifrada)
+  n_rs ->> n_cl: [cifrado] Resposta 192.0.2.80 (cifrada)
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -1003,6 +1617,24 @@ O DNS dentro de HTTPS, na porta 443, misturado ao tráfego web.
 
 - A requisição POST /dns-query com content-type application/dns-message.
 - O observador sem distinguir esse tráfego do restante do HTTPS.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_cl as Cliente<br/>stub resolver
+  participant n_ob as Observador<br/>na rede (provedor, Wi-Fi)
+  participant n_rs as Resolvedor<br/>dns.example.net
+  Note over n_cl,n_rs: 1. Conexão TCP e handshake TLS
+  n_cl ->> n_rs: SYN :443
+  n_rs ->> n_cl: SYN+ACK
+  n_cl ->> n_rs: ClientHello
+  n_rs ->> n_cl: [cifrado] ServerHello + Certificado
+  n_cl ->> n_rs: [cifrado] Finished
+  Note over n_cl,n_rs: 2. Consulta cifrada
+  n_cl ->> n_rs: [cifrado] A www.example.com (cifrada)
+  n_rs ->> n_cl: [cifrado] Resposta 192.0.2.80 (cifrada)
+```
 
 **Mensagens**
 
@@ -1034,6 +1666,17 @@ A rede bloqueia a 853. O cliente estrito prefere ficar sem resposta a consultar 
 - Nenhuma consulta em UDP 53.
 - O quadro de estados: sem resposta (falha fechada).
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_cl as Cliente<br/>stub resolver
+  participant n_ob as Observador<br/>na rede (provedor, Wi-Fi)
+  participant n_rs as Resolvedor<br/>dns.example.net
+  Note over n_cl,n_rs: 1. Tentativa de conexão DoT (porta 853)
+  n_cl -x n_rs: SYN :853
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -1056,6 +1699,20 @@ Com o bloqueio, o cliente oportunista volta ao UDP 53: o bloqueio força o rebai
 
 - O bloqueio da 853, seguido de uma consulta em UDP 53.
 - O observador lendo o nome.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_cl as Cliente<br/>stub resolver
+  participant n_ob as Observador<br/>na rede (provedor, Wi-Fi)
+  participant n_rs as Resolvedor<br/>dns.example.net
+  Note over n_cl,n_rs: 1. Tentativa de conexão DoT (porta 853)
+  n_cl -x n_rs: SYN :853
+  Note over n_cl,n_rs: Consulta em texto claro (UDP 53)
+  n_cl ->> n_rs: A www.example.com
+  n_rs ->> n_cl: Resposta 192.0.2.80
+```
 
 **Mensagens**
 

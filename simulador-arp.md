@@ -238,6 +238,23 @@ O host A quer fazer um ping no host B, na mesma rede, e **não tem o endereço f
 - O gateway também recebe a pergunta e a descarta.
 - B guarda o MAC de A ao receber a requisição, por isso o Echo Reply não precisa de outra consulta.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_a as Host A<br/>origem
+  participant n_b as Host B<br/>vizinho
+  participant n_g as Gateway<br/>roteador
+  Note over n_a,n_g: 1. Consulta à tabela ARP
+  Note over n_a,n_g: 2. Requisição em broadcast e resposta
+  n_a ->> n_g: ARP Request
+  n_a ->> n_b: ARP Request
+  n_b ->> n_a: ARP Reply
+  Note over n_a,n_g: 3. Envio do pacote IP
+  n_a ->> n_b: Echo Request
+  n_b ->> n_a: Echo Reply
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -263,6 +280,19 @@ A tabela ARP de A já tem o endereço de B. **Nenhuma mensagem ARP** é enviada:
 - Não há mensagem ARP no diagrama.
 - O primeiro quadro é o próprio Echo Request.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_a as Host A<br/>origem
+  participant n_b as Host B<br/>vizinho
+  participant n_g as Gateway<br/>roteador
+  Note over n_a,n_g: 1. Consulta à tabela ARP
+  Note over n_a,n_g: 3. Envio do pacote IP
+  n_a ->> n_b: Echo Request
+  n_b ->> n_a: Echo Reply
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -285,6 +315,22 @@ A entrada de B está **STALE**: o host ainda a usa, mas a confirma perguntando *
 
 - A requisição vai para o MAC de B, e não para ff:ff:ff:ff:ff:ff.
 - A resposta devolve a entrada a REACHABLE.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_a as Host A<br/>origem
+  participant n_b as Host B<br/>vizinho
+  participant n_g as Gateway<br/>roteador
+  Note over n_a,n_g: 1. Consulta à tabela ARP
+  Note over n_a,n_g: 2. Revalidação da entrada (unicast)
+  n_a ->> n_b: ARP Request (unicast)
+  n_b ->> n_a: ARP Reply
+  Note over n_a,n_g: 3. Envio do pacote IP
+  n_a ->> n_b: Echo Request
+  n_b ->> n_a: Echo Reply
+```
 
 **Mensagens**
 
@@ -314,6 +360,23 @@ O destino está em outra rede. O host A **não pergunta pelo IP remoto**: pergun
 - O Who has pergunta por 192.168.1.1, e não por 192.0.2.50.
 - No Echo Request, o MAC de destino é o do gateway e o IP de destino é o remoto.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_a as Host A<br/>origem
+  participant n_b as Host B<br/>vizinho
+  participant n_g as Gateway<br/>roteador
+  Note over n_a,n_g: 1. Consulta à tabela ARP
+  Note over n_a,n_g: 2. Requisição em broadcast e resposta
+  n_a ->> n_b: ARP Request
+  n_a ->> n_g: ARP Request
+  n_g ->> n_a: ARP Reply
+  Note over n_a,n_g: 3. Envio do pacote IP
+  n_a ->> n_g: Echo Request
+  n_g ->> n_a: Echo Reply
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -339,6 +402,23 @@ A máscara de A está errada e ele acha que o destino remoto é local. O roteado
 - O Who has pergunta por 192.0.2.50, que não está nesta rede.
 - A resposta traz o MAC do gateway, e não o do destino.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_a as Host A<br/>origem
+  participant n_b as Host B<br/>vizinho
+  participant n_g as Gateway<br/>roteador
+  Note over n_a,n_g: 1. Consulta à tabela ARP
+  Note over n_a,n_g: 2. Requisição em broadcast e resposta
+  n_a ->> n_b: ARP Request
+  n_a ->> n_g: ARP Request
+  n_g ->> n_a: ARP Reply
+  Note over n_a,n_g: 3. Envio do pacote IP
+  n_a ->> n_g: Echo Request
+  n_g ->> n_a: Echo Reply
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -362,6 +442,23 @@ Mesma máscara errada, mas o roteador **não faz proxy ARP**. Ninguém responde 
 
 - As três requisições seguem sem resposta.
 - A entrada de A vira FAILED.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_a as Host A<br/>origem
+  participant n_b as Host B<br/>vizinho
+  participant n_g as Gateway<br/>roteador
+  Note over n_a,n_g: 1. Consulta à tabela ARP
+  Note over n_a,n_g: 2. Requisição em broadcast e resposta
+  n_a ->> n_b: ARP Request
+  n_a ->> n_g: ARP Request
+  n_a ->> n_b: ARP Request
+  n_a ->> n_g: ARP Request
+  n_a ->> n_b: ARP Request
+  n_a ->> n_g: ARP Request
+```
 
 **Mensagens**
 
@@ -390,6 +487,23 @@ B está desligado. A repete a requisição **3 vezes**, com 1 s entre elas, e de
 - São 3 requisições, 1 s entre elas.
 - Nenhum ICMP circula na rede: o aviso é gerado em A.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_a as Host A<br/>origem
+  participant n_b as Host B<br/>vizinho
+  participant n_g as Gateway<br/>roteador
+  Note over n_a,n_g: 1. Consulta à tabela ARP
+  Note over n_a,n_g: 2. Requisição em broadcast e resposta
+  n_a ->> n_g: ARP Request
+  n_a -x n_b: ARP Request
+  n_a ->> n_g: ARP Request
+  n_a -x n_b: ARP Request
+  n_a ->> n_g: ARP Request
+  n_a -x n_b: ARP Request
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -412,6 +526,25 @@ A primeira requisição se perde. Sem resposta em 1 s, o host **retransmite** e 
 
 - A primeira requisição aparece com ✕.
 - O ping demora cerca de 1 s a mais.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_a as Host A<br/>origem
+  participant n_b as Host B<br/>vizinho
+  participant n_g as Gateway<br/>roteador
+  Note over n_a,n_g: 1. Consulta à tabela ARP
+  Note over n_a,n_g: 2. Requisição em broadcast e resposta
+  n_a -x n_g: ARP Request
+  n_a -x n_b: ARP Request
+  n_a ->> n_g: ARP Request
+  n_a ->> n_b: ARP Request
+  n_b ->> n_a: ARP Reply
+  Note over n_a,n_g: 3. Envio do pacote IP
+  n_a ->> n_b: Echo Request
+  n_b ->> n_a: Echo Reply
+```
 
 **Mensagens**
 
@@ -437,6 +570,18 @@ A tabela ainda guarda o endereço de B, que foi desligado. O ping sai sem consul
 
 - Não há mensagem ARP.
 - O Echo Request aparece com ✕.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_a as Host A<br/>origem
+  participant n_b as Host B<br/>vizinho
+  participant n_g as Gateway<br/>roteador
+  Note over n_a,n_g: 1. Consulta à tabela ARP
+  Note over n_a,n_g: 3. Envio do pacote IP
+  n_a -x n_b: Echo Request
+```
 
 **Mensagens**
 
@@ -468,6 +613,27 @@ O host A vai usar um endereço novo. Antes, faz **3 Probes** para saber se algu�
 - O Announce leva o mesmo IP como remetente e como alvo.
 - No gateway, a entrada do endereço passa do MAC antigo para o MAC de A.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_a as Host A<br/>configura o endereço
+  participant n_b as Host B<br/>vizinho
+  participant n_g as Gateway<br/>roteador
+  Note over n_a,n_g: 1. Verificação de conflito (ARP Probe)
+  n_a ->> n_b: ARP Probe
+  n_a ->> n_g: ARP Probe
+  n_a ->> n_b: ARP Probe
+  n_a ->> n_g: ARP Probe
+  n_a ->> n_b: ARP Probe
+  n_a ->> n_g: ARP Probe
+  Note over n_a,n_g: 2. Anúncio (ARP Announce)
+  n_a ->> n_b: ARP Announce
+  n_a ->> n_g: ARP Announce
+  n_a ->> n_b: ARP Announce
+  n_a ->> n_g: ARP Announce
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -491,6 +657,27 @@ Mesma sequência, mas nenhum vizinho tinha entrada para o endereço: o Announce 
 
 - Os vizinhos mostram "sem entrada: nada a atualizar".
 - A tabela do gateway continua vazia.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_a as Host A<br/>configura o endereço
+  participant n_b as Host B<br/>vizinho
+  participant n_g as Gateway<br/>roteador
+  Note over n_a,n_g: 1. Verificação de conflito (ARP Probe)
+  n_a ->> n_b: ARP Probe
+  n_a ->> n_g: ARP Probe
+  n_a ->> n_b: ARP Probe
+  n_a ->> n_g: ARP Probe
+  n_a ->> n_b: ARP Probe
+  n_a ->> n_g: ARP Probe
+  Note over n_a,n_g: 2. Anúncio (ARP Announce)
+  n_a ->> n_b: ARP Announce
+  n_a ->> n_g: ARP Announce
+  n_a ->> n_b: ARP Announce
+  n_a ->> n_g: ARP Announce
+```
 
 **Mensagens**
 
@@ -521,6 +708,19 @@ O endereço que A quer **já pertence ao host B**. B responde ao primeiro Probe 
 - O host A não chega a mandar nenhum Announce.
 - O endereço de A continua sem uso.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_a as Host A<br/>quer o endereço
+  participant n_b as Host B<br/>dono do endereço
+  participant n_g as Gateway<br/>roteador
+  Note over n_a,n_g: 1. Verificação de conflito (ARP Probe)
+  n_a ->> n_b: ARP Probe
+  n_a ->> n_g: ARP Probe
+  n_b ->> n_a: ARP Reply
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -545,6 +745,21 @@ B é configurado à mão com o endereço de A, sem verificar conflito. A **defen
 - O gateway troca a entrada para o MAC de B e depois a devolve para o MAC de A.
 - Entre as duas mensagens, o tráfego do gateway iria para o host errado.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_a as Host A<br/>dono do endereço
+  participant n_b as Host B<br/>configurou o mesmo endereço
+  participant n_g as Gateway<br/>roteador
+  Note over n_a,n_g: 1. Um segundo host configura o mesmo endereço
+  n_b ->> n_a: ARP Announce
+  n_b ->> n_g: ARP Announce
+  Note over n_a,n_g: 2. Defesa do endereço
+  n_a ->> n_b: ARP Announce (defesa)
+  n_a ->> n_g: ARP Announce (defesa)
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -568,6 +783,24 @@ B também defende o endereço. A recebe um **segundo conflito em menos de 10 s**
 
 - O gateway termina apontando para o MAC de B.
 - O estado final é "B ficou com o endereço".
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_a as Host A<br/>dono do endereço
+  participant n_b as Host B<br/>configurou o mesmo endereço
+  participant n_g as Gateway<br/>roteador
+  Note over n_a,n_g: 1. Um segundo host configura o mesmo endereço
+  n_b ->> n_a: ARP Announce
+  n_b ->> n_g: ARP Announce
+  Note over n_a,n_g: 2. Defesa do endereço
+  n_a ->> n_b: ARP Announce (defesa)
+  n_a ->> n_g: ARP Announce (defesa)
+  Note over n_a,n_g: 3. Os dois defendem o endereço
+  n_b ->> n_a: ARP Announce (defesa)
+  n_b ->> n_g: ARP Announce (defesa)
+```
 
 **Mensagens**
 
@@ -598,6 +831,22 @@ O principal cai e o reserva assume o IP. O reserva envia um **ARP gratuito**, o 
 - O ARP gratuito chega ao gateway, mas não a B, que está fora do ar.
 - A tabela do gateway muda para o MAC de A.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_a as Host A<br/>reserva
+  participant n_b as Host B<br/>principal (caiu)
+  participant n_g as Gateway<br/>roteador
+  Note over n_a,n_g: 1. O principal cai e o reserva assume o IP
+  Note over n_a,n_g: 2. ARP gratuito
+  n_a -x n_b: Gratuitous ARP (Reply)
+  n_a ->> n_g: Gratuitous ARP (Reply)
+  Note over n_a,n_g: 3. O tráfego volta
+  n_g ->> n_a: Echo Request
+  n_a ->> n_g: Echo Reply
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -621,6 +870,27 @@ O reserva assume o IP e **não avisa ninguém**. O gateway continua mandando ao 
 
 - O primeiro ping fica sem resposta.
 - As sondas unicast para B também ficam sem resposta e a entrada vira FAILED.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_a as Host A<br/>reserva
+  participant n_b as Host B<br/>principal (caiu)
+  participant n_g as Gateway<br/>roteador
+  Note over n_a,n_g: 1. O principal cai e o reserva assume o IP
+  Note over n_a,n_g: 2. Sem ARP gratuito
+  n_g -x n_b: Echo Request
+  Note over n_a,n_g: 3. A entrada expira e é revalidada
+  n_g -x n_b: ARP Request (unicast)
+  n_g -x n_b: ARP Request (unicast)
+  n_g -x n_b: ARP Request (unicast)
+  n_g ->> n_a: ARP Request
+  n_g -x n_b: ARP Request
+  n_a ->> n_g: ARP Reply
+  n_g ->> n_a: Echo Request
+  n_a ->> n_g: Echo Reply
+```
 
 **Mensagens**
 
@@ -653,6 +923,19 @@ A situação normal: as tabelas de A e do gateway estão corretas e o tráfego v
 - O MAC de destino dos quadros é sempre o do gateway ou o de A.
 - O host M não aparece no caminho.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_a as Host A<br/>vítima
+  participant n_m as Host M<br/>host malicioso
+  participant n_g as Gateway<br/>roteador
+  Note over n_a,n_g: 1. Situação normal
+  Note over n_a,n_g: 3. Tráfego da vítima para o servidor
+  n_a ->> n_g: HTTP GET
+  n_g ->> n_a: HTTP 200
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -681,6 +964,24 @@ O host M envia respostas ARP que ninguém pediu. A e o gateway as aceitam, e o t
 - A tabela de A passa a associar o IP do gateway ao MAC de M.
 - M repassa os quadros, e por isso a comunicação continua funcionando.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_a as Host A<br/>vítima
+  participant n_m as Host M<br/>host malicioso
+  participant n_g as Gateway<br/>roteador
+  Note over n_a,n_g: 1. Situação normal
+  Note over n_a,n_g: 2. Respostas ARP forjadas
+  n_m ->> n_a: ARP Reply (forjada)
+  n_m ->> n_g: ARP Reply (forjada)
+  Note over n_a,n_g: 3. Tráfego da vítima para o servidor
+  n_a ->> n_m: HTTP GET
+  n_m ->> n_g: HTTP GET (repassado)
+  n_g ->> n_m: HTTP 200
+  n_m ->> n_a: HTTP 200 (repassado)
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -704,6 +1005,22 @@ Só A recebe a resposta forjada. M vê **só a requisição**; a resposta do ser
 
 - A resposta do servidor não passa por M.
 - O estado diz "ida por M, volta direta".
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_a as Host A<br/>vítima
+  participant n_m as Host M<br/>host malicioso
+  participant n_g as Gateway<br/>roteador
+  Note over n_a,n_g: 1. Situação normal
+  Note over n_a,n_g: 2. Respostas ARP forjadas
+  n_m ->> n_a: ARP Reply (forjada)
+  Note over n_a,n_g: 3. Tráfego da vítima para o servidor
+  n_a ->> n_m: HTTP GET
+  n_m ->> n_g: HTTP GET (repassado)
+  n_g ->> n_a: HTTP 200
+```
 
 **Mensagens**
 
@@ -729,6 +1046,24 @@ O desvio acontece do mesmo jeito, mas o tráfego é **HTTPS**: M recebe os quadr
 
 - A tabela de A continua envenenada.
 - M vê só dados cifrados (TLS).
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_a as Host A<br/>vítima
+  participant n_m as Host M<br/>host malicioso
+  participant n_g as Gateway<br/>roteador
+  Note over n_a,n_g: 1. Situação normal
+  Note over n_a,n_g: 2. Respostas ARP forjadas
+  n_m ->> n_a: ARP Reply (forjada)
+  n_m ->> n_g: ARP Reply (forjada)
+  Note over n_a,n_g: 3. Tráfego da vítima para o servidor
+  n_a ->> n_m: [cifrado] TLS dados
+  n_m ->> n_g: [cifrado] TLS dados (repassado)
+  n_g ->> n_m: [cifrado] TLS dados
+  n_m ->> n_a: [cifrado] TLS dados (repassado)
+```
 
 **Mensagens**
 
@@ -758,6 +1093,22 @@ Com **entradas ARP estáticas** no host e no gateway, as respostas forjadas são
 - Os dois hosts ignoram a resposta forjada.
 - As tabelas ficam como estavam.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_a as Host A<br/>vítima
+  participant n_m as Host M<br/>host malicioso
+  participant n_g as Gateway<br/>roteador
+  Note over n_a,n_g: 1. Situação normal
+  Note over n_a,n_g: 2. Respostas ARP forjadas
+  n_m ->> n_a: ARP Reply (forjada)
+  n_m ->> n_g: ARP Reply (forjada)
+  Note over n_a,n_g: 3. Tráfego da vítima para o servidor
+  n_a ->> n_g: HTTP GET
+  n_g ->> n_a: HTTP 200
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -782,6 +1133,22 @@ O **switch com DAI** confere cada resposta ARP com a tabela do DHCP snooping e d
 - A resposta forjada para no switch (✕ no caminho).
 - As tabelas dos hosts continuam corretas.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_a as Host A<br/>vítima
+  participant n_m as Host M<br/>host malicioso
+  participant n_g as Gateway<br/>roteador
+  Note over n_a,n_g: 1. Situação normal
+  Note over n_a,n_g: 2. Respostas ARP forjadas
+  n_m -x n_a: ARP Reply (forjada)
+  n_m -x n_g: ARP Reply (forjada)
+  Note over n_a,n_g: 3. Tráfego da vítima para o servidor
+  n_a ->> n_g: HTTP GET
+  n_g ->> n_a: HTTP 200
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -805,6 +1172,24 @@ O **monitoramento** percebe que o MAC do gateway mudou e gera um alerta. Detecta
 
 - O alerta aparece no estado e no Log.
 - O tráfego já foi desviado.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_a as Host A<br/>vítima
+  participant n_m as Host M<br/>host malicioso
+  participant n_g as Gateway<br/>roteador
+  Note over n_a,n_g: 1. Situação normal
+  Note over n_a,n_g: 2. Respostas ARP forjadas
+  n_m ->> n_a: ARP Reply (forjada)
+  n_m ->> n_g: ARP Reply (forjada)
+  Note over n_a,n_g: 3. Tráfego da vítima para o servidor
+  n_a ->> n_m: HTTP GET
+  n_m ->> n_g: HTTP GET (repassado)
+  n_g ->> n_m: HTTP 200
+  n_m ->> n_a: HTTP 200 (repassado)
+```
 
 **Mensagens**
 

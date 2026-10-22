@@ -238,6 +238,26 @@ Só o endereço IP muda. As portas passam sem alteração.
 - Na aba Mensagem: a origem 192.168.1.10 vira 203.0.113.11 e a porta 50000 não muda; o checksum é recalculado.
 - Na aba Portas: nenhuma porta é consumida, só endereços.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_pc1 as PC1<br/>cliente interno
+  participant n_pc2 as PC2<br/>cliente interno
+  participant n_nat as R-NAT<br/>roteador NAT
+  participant n_srv as SRV<br/>servidor externo
+  Note over n_pc1,n_srv: 1. PC1 acessa o servidor (TCP)
+  n_pc1 ->> n_nat: SYN
+  n_nat ->> n_srv: SYN
+  n_srv ->> n_nat: SYN+ACK
+  n_nat ->> n_pc1: SYN+ACK
+  Note over n_pc1,n_srv: 2. PC2 acessa o servidor (TCP)
+  n_pc2 ->> n_nat: SYN
+  n_nat ->> n_srv: SYN
+  n_srv ->> n_nat: SYN+ACK
+  n_nat ->> n_pc2: SYN+ACK
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -266,6 +286,26 @@ Ao contrário do estático, a tabela começa vazia e os vínculos expiram quando
 - O endereço público de cada host é o primeiro livre do pool: .11 e .12.
 - Na aba Portas: o pool mostra 2 de 2 endereços em uso.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_pc1 as PC1<br/>cliente interno
+  participant n_pc2 as PC2<br/>cliente interno
+  participant n_nat as R-NAT<br/>roteador NAT
+  participant n_srv as SRV<br/>servidor externo
+  Note over n_pc1,n_srv: 1. PC1 acessa o servidor (TCP)
+  n_pc1 ->> n_nat: SYN
+  n_nat ->> n_srv: SYN
+  n_srv ->> n_nat: SYN+ACK
+  n_nat ->> n_pc1: SYN+ACK
+  Note over n_pc1,n_srv: 2. PC2 acessa o servidor (TCP)
+  n_pc2 ->> n_nat: SYN
+  n_nat ->> n_srv: SYN
+  n_srv ->> n_nat: SYN+ACK
+  n_nat ->> n_pc2: SYN+ACK
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -293,6 +333,23 @@ Só há um endereço público para dois hosts. O PC1 fica com ele e o PC2 não c
 - O PC1 recebe 203.0.113.11 e a resposta chega.
 - O pacote do PC2 é descartado: "pool de endereços públicos esgotado".
 - Na aba Portas: o pool aparece com 1 de 1 em uso.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_pc1 as PC1<br/>cliente interno
+  participant n_pc2 as PC2<br/>cliente interno
+  participant n_nat as R-NAT<br/>roteador NAT
+  participant n_srv as SRV<br/>servidor externo
+  Note over n_pc1,n_srv: 1. PC1 acessa o servidor (TCP)
+  n_pc1 ->> n_nat: SYN
+  n_nat ->> n_srv: SYN
+  n_srv ->> n_nat: SYN+ACK
+  n_nat ->> n_pc1: SYN+ACK
+  Note over n_pc1,n_srv: 2. PC2 acessa o servidor (TCP)
+  n_pc2 -x n_nat: SYN
+```
 
 **Mensagens**
 
@@ -325,6 +382,26 @@ Observe a tabela: duas entradas com o mesmo endereço externo e portas diferente
 - Na aba Mensagem: origem e porta de origem reescritas, com o checksum de TCP recalculado (ele cobre endereços e portas).
 - Na aba Portas: duas portas consumidas no mesmo endereço.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_pc1 as PC1<br/>cliente interno
+  participant n_pc2 as PC2<br/>cliente interno
+  participant n_nat as R-NAT<br/>roteador NAT
+  participant n_srv as SRV<br/>servidor externo
+  Note over n_pc1,n_srv: 1. PC1 acessa o servidor (TCP)
+  n_pc1 ->> n_nat: SYN
+  n_nat ->> n_srv: SYN
+  n_srv ->> n_nat: SYN+ACK
+  n_nat ->> n_pc1: SYN+ACK
+  Note over n_pc1,n_srv: 2. PC2 acessa o servidor (TCP)
+  n_pc2 ->> n_nat: SYN
+  n_nat ->> n_srv: SYN
+  n_srv ->> n_nat: SYN+ACK
+  n_nat ->> n_pc2: SYN+ACK
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -354,6 +431,26 @@ O host não percebe: só o NAT conhece a porta externa.
 - No log: "colisão: a porta 50000 já estava em uso".
 - Na aba Mensagem: a porta de origem aparece como reescrita.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_pc1 as PC1<br/>cliente interno
+  participant n_pc2 as PC2<br/>cliente interno
+  participant n_nat as R-NAT<br/>roteador NAT
+  participant n_srv as SRV<br/>servidor externo
+  Note over n_pc1,n_srv: 1. PC1 acessa o servidor (TCP)
+  n_pc1 ->> n_nat: SYN
+  n_nat ->> n_srv: SYN
+  n_srv ->> n_nat: SYN+ACK
+  n_nat ->> n_pc1: SYN+ACK
+  Note over n_pc1,n_srv: 2. PC2 acessa o servidor (TCP)
+  n_pc2 ->> n_nat: SYN
+  n_nat ->> n_srv: SYN
+  n_srv ->> n_nat: SYN+ACK
+  n_nat ->> n_pc2: SYN+ACK
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -378,6 +475,26 @@ O ICMP não tem portas. O NAPT usa o campo **Identifier** do Echo como se fosse 
 - Na Tabela NAT: a coluna de porta mostra o identificador (4660 e 22136).
 - Na aba Mensagem: o Identifier aparece sem tipo de porta, e é ele que muda se houver colisão.
 - No Echo Reply, o destino é o endereço público e o identificador casa com a entrada.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_pc1 as PC1<br/>cliente interno
+  participant n_pc2 as PC2<br/>cliente interno
+  participant n_nat as R-NAT<br/>roteador NAT
+  participant n_srv as SRV<br/>servidor externo
+  Note over n_pc1,n_srv: 1. PC1 acessa o servidor (ICMP)
+  n_pc1 ->> n_nat: Echo Request
+  n_nat ->> n_srv: Echo Request
+  n_srv ->> n_nat: Echo Reply
+  n_nat ->> n_pc1: Echo Reply
+  Note over n_pc1,n_srv: 2. PC2 acessa o servidor (ICMP)
+  n_pc2 ->> n_nat: Echo Request
+  n_nat ->> n_srv: Echo Request
+  n_srv ->> n_nat: Echo Reply
+  n_nat ->> n_pc2: Echo Reply
+```
 
 **Mensagens**
 
@@ -409,6 +526,25 @@ O PC1 envia, da mesma porta de origem, para duas portas do servidor. Com EIM, as
 - No log: "reaproveitou a porta externa 50000".
 - Na aba Portas: só uma porta é consumida.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_pc1 as PC1<br/>cliente interno
+  participant n_nat as R-NAT<br/>roteador NAT
+  participant n_srv as SRV<br/>servidor externo
+  Note over n_pc1,n_srv: 1. PC1 acessa o servidor (UDP)
+  n_pc1 ->> n_nat: UDP
+  n_nat ->> n_srv: UDP
+  n_srv ->> n_nat: UDP (resp.)
+  n_nat ->> n_pc1: UDP (resp.)
+  Note over n_pc1,n_srv: 2. PC1 acessa o servidor (UDP)
+  n_pc1 ->> n_nat: UDP
+  n_nat ->> n_srv: UDP
+  n_srv ->> n_nat: UDP (resp.)
+  n_nat ->> n_pc1: UDP (resp.)
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -434,6 +570,25 @@ O mesmo envio, agora com mapeamento dependente de endereço e porta: cada destin
 
 - Na Tabela NAT: duas entradas com portas externas diferentes (50000 e 50001), apesar da mesma porta interna.
 - Na aba Portas: duas portas consumidas.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_pc1 as PC1<br/>cliente interno
+  participant n_nat as R-NAT<br/>roteador NAT
+  participant n_srv as SRV<br/>servidor externo
+  Note over n_pc1,n_srv: 1. PC1 acessa o servidor (UDP)
+  n_pc1 ->> n_nat: UDP
+  n_nat ->> n_srv: UDP
+  n_srv ->> n_nat: UDP (resp.)
+  n_nat ->> n_pc1: UDP (resp.)
+  Note over n_pc1,n_srv: 2. PC1 acessa o servidor (UDP)
+  n_pc1 ->> n_nat: UDP
+  n_nat ->> n_srv: UDP
+  n_srv ->> n_nat: UDP (resp.)
+  n_nat ->> n_pc1: UDP (resp.)
+```
 
 **Mensagens**
 
@@ -468,6 +623,20 @@ A resposta é revertida sem regra extra, pela tabela de conexões.
 - Na Tabela NAT: a regra configurada no topo e a conexão ativa logo abaixo.
 - Nos eventos do R-NAT: "PREROUTING: DNAT ..." antes do envio ao servidor interno.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_srv as CLI<br/>cliente externo
+  participant n_nat as R-NAT<br/>roteador NAT
+  participant n_web as WEB<br/>servidor interno
+  Note over n_srv,n_web: 1. Cliente externo acessa o serviço publicado
+  n_srv ->> n_nat: SYN
+  n_nat ->> n_web: SYN
+  n_web ->> n_nat: SYN+ACK
+  n_nat ->> n_srv: SYN+ACK
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -495,6 +664,19 @@ O servidor interno tem outro gateway padrão. A resposta não passa pelo R-NAT, 
 - A origem na resposta é 192.168.1.50:8443, não 203.0.113.1:443.
 - O estado "pacotes descartados" sobe para 1.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_srv as CLI<br/>cliente externo
+  participant n_nat as R-NAT<br/>roteador NAT
+  participant n_web as WEB<br/>servidor interno
+  Note over n_srv,n_web: 1. Cliente externo acessa o serviço publicado
+  n_srv ->> n_nat: SYN
+  n_nat ->> n_web: SYN
+  n_web -x n_srv: SYN+ACK
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -519,6 +701,17 @@ Um cliente interno tenta acessar o endereço público do serviço. O roteador n�
 - O pacote do PC1 chega ao R-NAT e é descartado.
 - O estado "pacotes descartados" sobe para 1.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_pc1 as PC1<br/>cliente interno
+  participant n_nat as R-NAT<br/>roteador NAT
+  participant n_web as WEB<br/>servidor interno
+  Note over n_pc1,n_web: 1. Cliente interno acessa o endereço público do serviço
+  n_pc1 -x n_nat: SYN
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -541,6 +734,19 @@ O DNAT leva o pedido ao servidor, mas a origem continua sendo o cliente, na mesm
 
 - A resposta do WEB para o PC1 não passa pelo R-NAT.
 - A origem na resposta é privada e não casa com o que o cliente espera.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_pc1 as PC1<br/>cliente interno
+  participant n_nat as R-NAT<br/>roteador NAT
+  participant n_web as WEB<br/>servidor interno
+  Note over n_pc1,n_web: 1. Cliente interno acessa o endereço público do serviço
+  n_pc1 ->> n_nat: SYN
+  n_nat ->> n_web: SYN
+  n_web -x n_pc1: SYN+ACK
+```
 
 **Mensagens**
 
@@ -568,6 +774,20 @@ O roteador reescreve o destino (DNAT) e a origem (SNAT). O servidor responde ao 
 - Na aba Tabela NAT: a observação "DNAT + SNAT".
 - No retorno, o cliente vê 203.0.113.1:443 como origem.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_pc1 as PC1<br/>cliente interno
+  participant n_nat as R-NAT<br/>roteador NAT
+  participant n_web as WEB<br/>servidor interno
+  Note over n_pc1,n_web: 1. Cliente interno acessa o endereço público do serviço
+  n_pc1 ->> n_nat: SYN
+  n_nat ->> n_web: SYN
+  n_web ->> n_nat: SYN+ACK
+  n_nat ->> n_pc1: SYN+ACK
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -594,6 +814,21 @@ O roteador desvia o tráfego dos clientes internos para a porta 80 de qualquer s
 - O destino do pacote muda de 198.51.100.10:80 para 192.168.1.50:3128.
 - A origem do cliente não muda.
 - No retorno, a origem volta a ser 198.51.100.10:80.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_pc1 as PC1<br/>cliente interno
+  participant n_nat as R-NAT<br/>roteador NAT
+  participant n_web as WEB<br/>proxy interno
+  participant n_srv as SRV<br/>servidor externo
+  Note over n_pc1,n_srv: 1. Redirecionamento transparente para o proxy
+  n_pc1 ->> n_nat: SYN
+  n_nat ->> n_web: SYN
+  n_web ->> n_nat: SYN+ACK
+  n_nat ->> n_pc1: SYN+ACK
+```
 
 **Mensagens**
 
@@ -630,6 +865,33 @@ Em redes reais é o mesmo fenômeno, em escala de dezenas de milhares de portas 
 - O PC2 usa a 50002 e a quarta conexão é descartada: "sem porta livre".
 - Na aba Portas: 3 de 3 portas em uso.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_pc1 as PC1<br/>cliente interno
+  participant n_pc2 as PC2<br/>cliente interno
+  participant n_nat as R-NAT<br/>roteador NAT
+  participant n_srv as SRV<br/>servidor externo
+  Note over n_pc1,n_srv: 1. PC1 acessa o servidor (TCP)
+  n_pc1 ->> n_nat: SYN
+  n_nat ->> n_srv: SYN
+  n_srv ->> n_nat: SYN+ACK
+  n_nat ->> n_pc1: SYN+ACK
+  Note over n_pc1,n_srv: 2. PC1 acessa o servidor (TCP)
+  n_pc1 ->> n_nat: SYN
+  n_nat ->> n_srv: SYN
+  n_srv ->> n_nat: SYN+ACK
+  n_nat ->> n_pc1: SYN+ACK
+  Note over n_pc1,n_srv: 3. PC2 acessa o servidor (TCP)
+  n_pc2 ->> n_nat: SYN
+  n_nat ->> n_srv: SYN
+  n_srv ->> n_nat: SYN+ACK
+  n_nat ->> n_pc2: SYN+ACK
+  Note over n_pc1,n_srv: 4. PC2 acessa o servidor (TCP)
+  n_pc2 -x n_nat: SYN
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -654,6 +916,19 @@ O servidor responde depois do tempo de inatividade. A entrada já foi removida e
 - O tempo no diagrama salta mais que o timeout configurado.
 - Na Tabela NAT: a entrada desaparece no instante exato da expiração.
 - A resposta tardia é descartada: "a entrada expirou por inatividade".
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_pc1 as PC1<br/>cliente interno
+  participant n_nat as R-NAT<br/>roteador NAT
+  participant n_srv as SRV<br/>servidor externo
+  Note over n_pc1,n_srv: 1. PC1 acessa o servidor (TCP)
+  n_pc1 ->> n_nat: SYN
+  n_nat ->> n_srv: SYN
+  n_srv -x n_nat: SYN+ACK
+```
 
 **Mensagens**
 
@@ -682,6 +957,28 @@ Depois das conexões de saída, o servidor envia um pacote para uma porta que ni
 - Depois das conexões, um pacote para 203.0.113.1:8080 é descartado.
 - Motivo no log: "ninguém de dentro iniciou esta conexão".
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_pc1 as PC1<br/>cliente interno
+  participant n_pc2 as PC2<br/>cliente interno
+  participant n_nat as R-NAT<br/>roteador NAT
+  participant n_srv as SRV<br/>servidor externo
+  Note over n_pc1,n_srv: 1. PC1 acessa o servidor (TCP)
+  n_pc1 ->> n_nat: SYN
+  n_nat ->> n_srv: SYN
+  n_srv ->> n_nat: SYN+ACK
+  n_nat ->> n_pc1: SYN+ACK
+  Note over n_pc1,n_srv: 2. PC2 acessa o servidor (TCP)
+  n_pc2 ->> n_nat: SYN
+  n_nat ->> n_srv: SYN
+  n_srv ->> n_nat: SYN+ACK
+  n_nat ->> n_pc2: SYN+ACK
+  Note over n_pc1,n_srv: Pacote não solicitado de fora
+  n_srv -x n_nat: SYN
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -705,6 +1002,29 @@ No Basic NAT estático, o mapeamento é permanente e vale nos dois sentidos. Um 
 
 - O pacote não solicitado é entregue ao PC1 com o destino reescrito para 192.168.1.10.
 - O log registra a entrega como alerta.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_pc1 as PC1<br/>cliente interno
+  participant n_pc2 as PC2<br/>cliente interno
+  participant n_nat as R-NAT<br/>roteador NAT
+  participant n_srv as SRV<br/>servidor externo
+  Note over n_pc1,n_srv: 1. PC1 acessa o servidor (TCP)
+  n_pc1 ->> n_nat: SYN
+  n_nat ->> n_srv: SYN
+  n_srv ->> n_nat: SYN+ACK
+  n_nat ->> n_pc1: SYN+ACK
+  Note over n_pc1,n_srv: 2. PC2 acessa o servidor (TCP)
+  n_pc2 ->> n_nat: SYN
+  n_nat ->> n_srv: SYN
+  n_srv ->> n_nat: SYN+ACK
+  n_nat ->> n_pc2: SYN+ACK
+  Note over n_pc1,n_srv: Pacote não solicitado de fora
+  n_srv ->> n_nat: SYN
+  n_nat ->> n_pc1: SYN
+```
 
 **Mensagens**
 
@@ -735,6 +1055,23 @@ O ESP não tem portas. O NAPT cria uma entrada só com endereços e não tem com
 - O ESP do PC2 é descartado: "o ESP não tem porta".
 - Na aba Mensagem: o campo Portas aparece como "nenhuma".
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_pc1 as PC1<br/>cliente interno
+  participant n_pc2 as PC2<br/>cliente interno
+  participant n_nat as R-NAT<br/>roteador NAT
+  participant n_srv as SRV<br/>servidor externo
+  Note over n_pc1,n_srv: 1. PC1 acessa o servidor (ESP)
+  n_pc1 ->> n_nat: ESP
+  n_nat ->> n_srv: ESP
+  n_srv ->> n_nat: ESP
+  n_nat ->> n_pc1: ESP
+  Note over n_pc1,n_srv: 2. PC2 acessa o servidor (ESP)
+  n_pc2 -x n_nat: ESP
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -758,6 +1095,26 @@ Como o Basic NAT traduz só o endereço do cabeçalho IP, o ESP passa sem proble
 
 - O ESP dos dois hosts passa, cada um com seu endereço público fixo.
 - Na aba Mensagem: só a origem e o checksum do cabeçalho IP mudam.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_pc1 as PC1<br/>cliente interno
+  participant n_pc2 as PC2<br/>cliente interno
+  participant n_nat as R-NAT<br/>roteador NAT
+  participant n_srv as SRV<br/>servidor externo
+  Note over n_pc1,n_srv: 1. PC1 acessa o servidor (ESP)
+  n_pc1 ->> n_nat: ESP
+  n_nat ->> n_srv: ESP
+  n_srv ->> n_nat: ESP
+  n_nat ->> n_pc1: ESP
+  Note over n_pc1,n_srv: 2. PC2 acessa o servidor (ESP)
+  n_pc2 ->> n_nat: ESP
+  n_nat ->> n_srv: ESP
+  n_srv ->> n_nat: ESP
+  n_nat ->> n_pc2: ESP
+```
 
 **Mensagens**
 
@@ -785,6 +1142,26 @@ Com o ESP encapsulado em UDP, o NAPT passa a ver portas. Os dois hosts usam a po
 - Os dois hosts usam a porta 4500 e o PC2 recebe outra porta externa.
 - Na Tabela NAT: entradas UDP normais.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_pc1 as PC1<br/>cliente interno
+  participant n_pc2 as PC2<br/>cliente interno
+  participant n_nat as R-NAT<br/>roteador NAT
+  participant n_srv as SRV<br/>servidor externo
+  Note over n_pc1,n_srv: 1. PC1 acessa o servidor (UDP com ESP)
+  n_pc1 ->> n_nat: ESP em UDP
+  n_nat ->> n_srv: ESP em UDP
+  n_srv ->> n_nat: ESP em UDP
+  n_nat ->> n_pc1: ESP em UDP
+  Note over n_pc1,n_srv: 2. PC2 acessa o servidor (UDP com ESP)
+  n_pc2 ->> n_nat: ESP em UDP
+  n_nat ->> n_srv: ESP em UDP
+  n_srv ->> n_nat: ESP em UDP
+  n_nat ->> n_pc2: ESP em UDP
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -811,6 +1188,31 @@ Duas tabelas, duas traduções por pacote.
 - O pacote do PC1 é traduzido duas vezes: 192.168.1.10 para 100.64.10.2 e depois para 203.0.113.1.
 - No CGN, as portas 50000 e 50001 já estão em uso por outro assinante: o PC1 recebe a 50002.
 - A resposta é revertida na ordem inversa, primeiro no CGN e depois no CPE.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_pc1 as PC1<br/>cliente interno
+  participant n_pc2 as PC2<br/>cliente interno
+  participant n_nat as CPE<br/>roteador NAT
+  participant n_cgn as CGN<br/>NAT da operadora
+  participant n_srv as SRV<br/>servidor externo
+  Note over n_pc1,n_srv: 1. PC1 acessa o servidor (TCP)
+  n_pc1 ->> n_nat: SYN
+  n_nat ->> n_cgn: SYN
+  n_cgn ->> n_srv: SYN
+  n_srv ->> n_cgn: SYN+ACK
+  n_cgn ->> n_nat: SYN+ACK
+  n_nat ->> n_pc1: SYN+ACK
+  Note over n_pc1,n_srv: 2. PC2 acessa o servidor (TCP)
+  n_pc2 ->> n_nat: SYN
+  n_nat ->> n_cgn: SYN
+  n_cgn ->> n_srv: SYN
+  n_srv ->> n_cgn: SYN+ACK
+  n_cgn ->> n_nat: SYN+ACK
+  n_nat ->> n_pc2: SYN+ACK
+```
 
 **Mensagens**
 

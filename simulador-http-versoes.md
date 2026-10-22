@@ -188,6 +188,57 @@ Depois do HTML, ele abre mais 5 conexões. Cada uma paga o próprio handshake de
 - Na aba Cascata: cada recurso com a sua conexão; quando uma termina, ela pega o próximo da fila.
 - Na aba Mensagem de um pedido: os mesmos cabeçalhos (User-Agent, Accept, Cookie) repetidos em todo pedido.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_cli as Navegador<br/>cliente
+  participant n_srv as www.example.com<br/>servidor
+  Note over n_cli,n_srv: 1. Conexão TCP e TLS
+  n_cli ->> n_srv: SYN
+  n_srv ->> n_cli: SYN/ACK
+  n_cli ->> n_srv: ACK + ClientHello
+  n_srv ->> n_cli: [cifrado] ServerHello + Finished
+  Note over n_cli,n_srv: Documento HTML
+  n_cli ->> n_srv: [cifrado] GET /index.html
+  n_srv ->> n_cli: [cifrado] 200 /index.html
+  Note over n_cli,n_srv: 3. Subrecursos (6 conexões)
+  n_cli ->> n_srv: SYN
+  n_cli ->> n_srv: SYN
+  n_cli ->> n_srv: SYN
+  n_cli ->> n_srv: SYN
+  n_cli ->> n_srv: SYN
+  n_cli ->> n_srv: [cifrado] GET /style.css
+  n_srv ->> n_cli: SYN/ACK
+  n_srv ->> n_cli: SYN/ACK
+  n_srv ->> n_cli: SYN/ACK
+  n_srv ->> n_cli: SYN/ACK
+  n_srv ->> n_cli: SYN/ACK
+  n_srv ->> n_cli: [cifrado] 200 /style.css
+  n_cli ->> n_srv: ACK + ClientHello
+  n_cli ->> n_srv: ACK + ClientHello
+  n_cli ->> n_srv: ACK + ClientHello
+  n_cli ->> n_srv: ACK + ClientHello
+  n_cli ->> n_srv: ACK + ClientHello
+  n_srv ->> n_cli: [cifrado] ServerHello + Finished
+  n_srv ->> n_cli: [cifrado] ServerHello + Finished
+  n_srv ->> n_cli: [cifrado] ServerHello + Finished
+  n_srv ->> n_cli: [cifrado] ServerHello + Finished
+  n_srv ->> n_cli: [cifrado] ServerHello + Finished
+  n_cli ->> n_srv: [cifrado] GET /app.js
+  n_cli ->> n_srv: [cifrado] GET /logo.png
+  n_cli ->> n_srv: [cifrado] GET /foto1.jpg
+  n_cli ->> n_srv: [cifrado] GET /foto2.jpg
+  n_cli ->> n_srv: [cifrado] GET /fonte.woff2
+  n_cli ->> n_srv: [cifrado] GET /icones.svg
+  n_srv ->> n_cli: [cifrado] 200 /app.js
+  n_srv ->> n_cli: [cifrado] 200 /icones.svg
+  n_srv ->> n_cli: [cifrado] 200 /logo.png
+  n_srv ->> n_cli: [cifrado] 200 /fonte.woff2
+  n_srv ->> n_cli: [cifrado] 200 /foto1.jpg
+  n_srv ->> n_cli: [cifrado] 200 /foto2.jpg
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -217,6 +268,37 @@ Veja na aba Cascata os degraus, um recurso depois do outro.
 - Na Captura: cada GET sai logo depois da chegada da resposta anterior.
 - Mude para 6 conexões e compare o tempo da página completa na aba Comparação.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_cli as Navegador<br/>cliente
+  participant n_srv as www.example.com<br/>servidor
+  Note over n_cli,n_srv: 1. Conexão TCP e TLS
+  n_cli ->> n_srv: SYN
+  n_srv ->> n_cli: SYN/ACK
+  n_cli ->> n_srv: ACK + ClientHello
+  n_srv ->> n_cli: [cifrado] ServerHello + Finished
+  Note over n_cli,n_srv: Documento HTML
+  n_cli ->> n_srv: [cifrado] GET /index.html
+  n_srv ->> n_cli: [cifrado] 200 /index.html
+  Note over n_cli,n_srv: 3. Subrecursos (1 conexão)
+  n_cli ->> n_srv: [cifrado] GET /style.css
+  n_srv ->> n_cli: [cifrado] 200 /style.css
+  n_cli ->> n_srv: [cifrado] GET /app.js
+  n_srv ->> n_cli: [cifrado] 200 /app.js
+  n_cli ->> n_srv: [cifrado] GET /logo.png
+  n_srv ->> n_cli: [cifrado] 200 /logo.png
+  n_cli ->> n_srv: [cifrado] GET /foto1.jpg
+  n_srv ->> n_cli: [cifrado] 200 /foto1.jpg
+  n_cli ->> n_srv: [cifrado] GET /foto2.jpg
+  n_srv ->> n_cli: [cifrado] 200 /foto2.jpg
+  n_cli ->> n_srv: [cifrado] GET /fonte.woff2
+  n_srv ->> n_cli: [cifrado] 200 /fonte.woff2
+  n_cli ->> n_srv: [cifrado] GET /icones.svg
+  n_srv ->> n_cli: [cifrado] 200 /icones.svg
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -243,6 +325,43 @@ Duas conexões e uma imagem de 400 KB logo depois do HTML. A conexão que a rece
 - Na aba Cascata: uma barra longa (/hero.jpg) e, na outra conexão, os recursos pequenos em fila.
 - Na Captura: a resposta de /hero.jpg dura bastante, e a conexão não recebe outro GET nesse intervalo.
 - Aumente para 6 conexões: o efeito diminui, mas não desaparece.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_cli as Navegador<br/>cliente
+  participant n_srv as www.example.com<br/>servidor
+  Note over n_cli,n_srv: 1. Conexão TCP e TLS
+  n_cli ->> n_srv: SYN
+  n_srv ->> n_cli: SYN/ACK
+  n_cli ->> n_srv: ACK + ClientHello
+  n_srv ->> n_cli: [cifrado] ServerHello + Finished
+  Note over n_cli,n_srv: Documento HTML
+  n_cli ->> n_srv: [cifrado] GET /index.html
+  n_srv ->> n_cli: [cifrado] 200 /index.html
+  Note over n_cli,n_srv: 3. Subrecursos (2 conexões)
+  n_cli ->> n_srv: SYN
+  n_cli ->> n_srv: [cifrado] GET /hero.jpg
+  n_srv ->> n_cli: SYN/ACK
+  n_srv ->> n_cli: [cifrado] 200 /hero.jpg
+  n_cli ->> n_srv: ACK + ClientHello
+  n_srv ->> n_cli: [cifrado] ServerHello + Finished
+  n_cli ->> n_srv: [cifrado] GET /style.css
+  n_srv ->> n_cli: [cifrado] 200 /style.css
+  n_cli ->> n_srv: [cifrado] GET /app.js
+  n_srv ->> n_cli: [cifrado] 200 /app.js
+  n_cli ->> n_srv: [cifrado] GET /logo.png
+  n_srv ->> n_cli: [cifrado] 200 /logo.png
+  n_cli ->> n_srv: [cifrado] GET /foto1.jpg
+  n_cli ->> n_srv: [cifrado] GET /foto2.jpg
+  n_srv ->> n_cli: [cifrado] 200 /foto1.jpg
+  n_srv ->> n_cli: [cifrado] 200 /foto2.jpg
+  n_cli ->> n_srv: [cifrado] GET /fonte.woff2
+  n_cli ->> n_srv: [cifrado] GET /icones.svg
+  n_srv ->> n_cli: [cifrado] 200 /fonte.woff2
+  n_srv ->> n_cli: [cifrado] 200 /icones.svg
+```
 
 **Mensagens**
 
@@ -275,6 +394,45 @@ Compare a aba Mensagem de um pedido: os cabeçalhos aparecem legíveis, o que n�
 - Na Captura: não há mensagens de TLS e as mensagens não têm o cadeado.
 - O tempo até o primeiro pedido cai em 1 RTT, e é essa vantagem que o TLS 1.3 e o QUIC reduzem.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_cli as Navegador<br/>cliente
+  participant n_srv as www.example.com<br/>servidor
+  Note over n_cli,n_srv: 1. Conexão TCP
+  n_cli ->> n_srv: SYN
+  n_srv ->> n_cli: SYN/ACK
+  Note over n_cli,n_srv: Documento HTML
+  n_cli ->> n_srv: ACK + GET /index.html
+  n_srv ->> n_cli: 200 /index.html
+  Note over n_cli,n_srv: 3. Subrecursos (6 conexões)
+  n_cli ->> n_srv: SYN
+  n_cli ->> n_srv: SYN
+  n_cli ->> n_srv: SYN
+  n_cli ->> n_srv: SYN
+  n_cli ->> n_srv: SYN
+  n_cli ->> n_srv: GET /style.css
+  n_srv ->> n_cli: SYN/ACK
+  n_srv ->> n_cli: SYN/ACK
+  n_srv ->> n_cli: SYN/ACK
+  n_srv ->> n_cli: SYN/ACK
+  n_srv ->> n_cli: SYN/ACK
+  n_srv ->> n_cli: 200 /style.css
+  n_cli ->> n_srv: ACK + GET /app.js
+  n_cli ->> n_srv: ACK + GET /logo.png
+  n_cli ->> n_srv: ACK + GET /foto1.jpg
+  n_cli ->> n_srv: ACK + GET /foto2.jpg
+  n_cli ->> n_srv: ACK + GET /fonte.woff2
+  n_cli ->> n_srv: GET /icones.svg
+  n_srv ->> n_cli: 200 /logo.png
+  n_srv ->> n_cli: 200 /fonte.woff2
+  n_srv ->> n_cli: 200 /foto1.jpg
+  n_srv ->> n_cli: 200 /foto2.jpg
+  n_srv ->> n_cli: 200 /app.js
+  n_srv ->> n_cli: 200 /icones.svg
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -299,6 +457,60 @@ Um pacote de /app.js se perde. No HTTP/1.1 cada recurso tem a sua conexão TCP, 
 - Na Captura: o segmento perdido (vermelho), o ACK duplicado e a retransmissão.
 - No estado Rede: a perda e a retransmissão recebida.
 - Na aba Cascata: só a barra de /app.js é afetada.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_cli as Navegador<br/>cliente
+  participant n_srv as www.example.com<br/>servidor
+  Note over n_cli,n_srv: 1. Conexão TCP e TLS
+  n_cli ->> n_srv: SYN
+  n_srv ->> n_cli: SYN/ACK
+  n_cli ->> n_srv: ACK + ClientHello
+  n_srv ->> n_cli: [cifrado] ServerHello + Finished
+  Note over n_cli,n_srv: Documento HTML
+  n_cli ->> n_srv: [cifrado] GET /index.html
+  n_srv ->> n_cli: [cifrado] 200 /index.html
+  Note over n_cli,n_srv: 3. Subrecursos (6 conexões)
+  n_cli ->> n_srv: SYN
+  n_cli ->> n_srv: SYN
+  n_cli ->> n_srv: SYN
+  n_cli ->> n_srv: SYN
+  n_cli ->> n_srv: SYN
+  n_cli ->> n_srv: [cifrado] GET /style.css
+  n_srv ->> n_cli: SYN/ACK
+  n_srv ->> n_cli: SYN/ACK
+  n_srv ->> n_cli: SYN/ACK
+  n_srv ->> n_cli: SYN/ACK
+  n_srv ->> n_cli: SYN/ACK
+  n_srv ->> n_cli: [cifrado] 200 /style.css
+  n_cli ->> n_srv: ACK + ClientHello
+  n_cli ->> n_srv: ACK + ClientHello
+  n_cli ->> n_srv: ACK + ClientHello
+  n_cli ->> n_srv: ACK + ClientHello
+  n_cli ->> n_srv: ACK + ClientHello
+  n_cli ->> n_srv: [cifrado] GET /app.js
+  n_srv ->> n_cli: [cifrado] ServerHello + Finished
+  n_srv ->> n_cli: [cifrado] ServerHello + Finished
+  n_srv ->> n_cli: [cifrado] ServerHello + Finished
+  n_srv ->> n_cli: [cifrado] ServerHello + Finished
+  n_srv ->> n_cli: [cifrado] ServerHello + Finished
+  n_srv ->> n_cli: [cifrado] 200 /app.js
+  n_cli ->> n_srv: [cifrado] GET /logo.png
+  n_cli ->> n_srv: [cifrado] GET /foto1.jpg
+  n_cli ->> n_srv: [cifrado] GET /foto2.jpg
+  n_cli ->> n_srv: [cifrado] GET /fonte.woff2
+  n_cli ->> n_srv: [cifrado] GET /icones.svg
+  n_srv -x n_cli: segmento perdido
+  n_cli ->> n_srv: ACK duplicado (SACK)
+  n_srv ->> n_cli: [cifrado] 200 /icones.svg
+  n_srv ->> n_cli: [cifrado] 200 /logo.png
+  n_srv ->> n_cli: [cifrado] 200 /fonte.woff2
+  n_srv ->> n_cli: [cifrado] 200 /foto1.jpg
+  n_srv ->> n_cli: [cifrado] 200 /foto2.jpg
+  n_srv ->> n_cli: retransmissão
+```
 
 **Mensagens**
 
@@ -332,6 +544,39 @@ Repare no HPACK: o primeiro pedido tem cerca de 330 bytes de cabeçalho e os seg
 - Na aba Mensagem: o primeiro pedido tem cerca de 330 bytes de cabeçalho; os seguintes, cerca de 50.
 - Na aba Cascata: as barras começam juntas e terminam em tempos diferentes, conforme o tamanho.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_cli as Navegador<br/>cliente
+  participant n_srv as www.example.com<br/>servidor
+  Note over n_cli,n_srv: 1. Conexão TCP e TLS
+  n_cli ->> n_srv: SYN
+  n_srv ->> n_cli: SYN/ACK
+  n_cli ->> n_srv: ACK + ClientHello
+  n_srv ->> n_cli: [cifrado] ServerHello + Finished
+  Note over n_cli,n_srv: Documento HTML
+  n_cli ->> n_srv: [cifrado] SETTINGS (preface)
+  n_cli ->> n_srv: [cifrado] GET /index.html
+  n_srv ->> n_cli: [cifrado] SETTINGS
+  n_srv ->> n_cli: [cifrado] 200 /index.html
+  Note over n_cli,n_srv: 3. Subrecursos multiplexados
+  n_cli ->> n_srv: [cifrado] GET /style.css
+  n_cli ->> n_srv: [cifrado] GET /app.js
+  n_cli ->> n_srv: [cifrado] GET /logo.png
+  n_cli ->> n_srv: [cifrado] GET /foto1.jpg
+  n_cli ->> n_srv: [cifrado] GET /foto2.jpg
+  n_cli ->> n_srv: [cifrado] GET /fonte.woff2
+  n_cli ->> n_srv: [cifrado] GET /icones.svg
+  n_srv ->> n_cli: [cifrado] 200 /icones.svg
+  n_srv ->> n_cli: [cifrado] 200 /logo.png
+  n_srv ->> n_cli: [cifrado] 200 /fonte.woff2
+  n_srv ->> n_cli: [cifrado] 200 /style.css
+  n_srv ->> n_cli: [cifrado] 200 /foto1.jpg
+  n_srv ->> n_cli: [cifrado] 200 /foto2.jpg
+  n_srv ->> n_cli: [cifrado] 200 /app.js
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -357,6 +602,55 @@ Repare no HPACK: o primeiro pedido tem cerca de 330 bytes de cabeçalho e os seg
 - Na Captura: 15 pedidos saindo juntos depois do HTML.
 - Na aba Comparação: o HTTP/1.1 perde mais tempo quanto mais recursos a página tem.
 - Na aba Mensagem: o identificador dos fluxos (1, 3, 5...).
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_cli as Navegador<br/>cliente
+  participant n_srv as www.example.com<br/>servidor
+  Note over n_cli,n_srv: 1. Conexão TCP e TLS
+  n_cli ->> n_srv: SYN
+  n_srv ->> n_cli: SYN/ACK
+  n_cli ->> n_srv: ACK + ClientHello
+  n_srv ->> n_cli: [cifrado] ServerHello + Finished
+  Note over n_cli,n_srv: Documento HTML
+  n_cli ->> n_srv: [cifrado] SETTINGS (preface)
+  n_cli ->> n_srv: [cifrado] GET /index.html
+  n_srv ->> n_cli: [cifrado] SETTINGS
+  n_srv ->> n_cli: [cifrado] 200 /index.html
+  Note over n_cli,n_srv: 3. Subrecursos multiplexados
+  n_cli ->> n_srv: [cifrado] GET /style.css
+  n_cli ->> n_srv: [cifrado] GET /app.js
+  n_cli ->> n_srv: [cifrado] GET /logo.png
+  n_cli ->> n_srv: [cifrado] GET /foto1.jpg
+  n_cli ->> n_srv: [cifrado] GET /foto2.jpg
+  n_cli ->> n_srv: [cifrado] GET /fonte.woff2
+  n_cli ->> n_srv: [cifrado] GET /icones.svg
+  n_cli ->> n_srv: [cifrado] GET /img/p1.jpg
+  n_cli ->> n_srv: [cifrado] GET /img/p2.jpg
+  n_cli ->> n_srv: [cifrado] GET /img/p3.jpg
+  n_cli ->> n_srv: [cifrado] GET /img/p4.jpg
+  n_cli ->> n_srv: [cifrado] GET /img/p5.jpg
+  n_cli ->> n_srv: [cifrado] GET /img/p6.jpg
+  n_cli ->> n_srv: [cifrado] GET /api/dados.json
+  n_cli ->> n_srv: [cifrado] GET /analytics.js
+  n_srv ->> n_cli: [cifrado] 200 /api/dados.json
+  n_srv ->> n_cli: [cifrado] 200 /icones.svg
+  n_srv ->> n_cli: [cifrado] 200 /logo.png
+  n_srv ->> n_cli: [cifrado] 200 /img/p1.jpg
+  n_srv ->> n_cli: [cifrado] 200 /img/p2.jpg
+  n_srv ->> n_cli: [cifrado] 200 /img/p3.jpg
+  n_srv ->> n_cli: [cifrado] 200 /img/p4.jpg
+  n_srv ->> n_cli: [cifrado] 200 /img/p5.jpg
+  n_srv ->> n_cli: [cifrado] 200 /img/p6.jpg
+  n_srv ->> n_cli: [cifrado] 200 /fonte.woff2
+  n_srv ->> n_cli: [cifrado] 200 /analytics.js
+  n_srv ->> n_cli: [cifrado] 200 /style.css
+  n_srv ->> n_cli: [cifrado] 200 /foto1.jpg
+  n_srv ->> n_cli: [cifrado] 200 /foto2.jpg
+  n_srv ->> n_cli: [cifrado] 200 /app.js
+```
 
 **Mensagens**
 
@@ -384,6 +678,41 @@ A imagem fica pronta mais tarde porque disputa a banda, mas nada fica parado esp
 - Na aba Cascata: os recursos pequenos terminam cedo, a imagem grande, por último.
 - Compare com o cenário Imagem grande ocupa a conexão, do HTTP/1.1.
 - Na aba Mensagem da resposta: o número de quadros DATA do recurso.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_cli as Navegador<br/>cliente
+  participant n_srv as www.example.com<br/>servidor
+  Note over n_cli,n_srv: 1. Conexão TCP e TLS
+  n_cli ->> n_srv: SYN
+  n_srv ->> n_cli: SYN/ACK
+  n_cli ->> n_srv: ACK + ClientHello
+  n_srv ->> n_cli: [cifrado] ServerHello + Finished
+  Note over n_cli,n_srv: Documento HTML
+  n_cli ->> n_srv: [cifrado] SETTINGS (preface)
+  n_cli ->> n_srv: [cifrado] GET /index.html
+  n_srv ->> n_cli: [cifrado] SETTINGS
+  n_srv ->> n_cli: [cifrado] 200 /index.html
+  Note over n_cli,n_srv: 3. Subrecursos multiplexados
+  n_cli ->> n_srv: [cifrado] GET /hero.jpg
+  n_cli ->> n_srv: [cifrado] GET /style.css
+  n_cli ->> n_srv: [cifrado] GET /app.js
+  n_cli ->> n_srv: [cifrado] GET /logo.png
+  n_cli ->> n_srv: [cifrado] GET /foto1.jpg
+  n_cli ->> n_srv: [cifrado] GET /foto2.jpg
+  n_cli ->> n_srv: [cifrado] GET /fonte.woff2
+  n_cli ->> n_srv: [cifrado] GET /icones.svg
+  n_srv ->> n_cli: [cifrado] 200 /icones.svg
+  n_srv ->> n_cli: [cifrado] 200 /logo.png
+  n_srv ->> n_cli: [cifrado] 200 /fonte.woff2
+  n_srv ->> n_cli: [cifrado] 200 /style.css
+  n_srv ->> n_cli: [cifrado] 200 /foto1.jpg
+  n_srv ->> n_cli: [cifrado] 200 /foto2.jpg
+  n_srv ->> n_cli: [cifrado] 200 /app.js
+  n_srv ->> n_cli: [cifrado] 200 /hero.jpg
+```
 
 **Mensagens**
 
@@ -416,6 +745,39 @@ Compare com o HTTP/3 na aba Comparação.
 - Na aba Comparação: o HTTP/3 sai 1 RTT na frente.
 - O tempo do HTML (TTFB) não muda entre as versões; muda o instante em que o pedido pode sair.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_cli as Navegador<br/>cliente
+  participant n_srv as www.example.com<br/>servidor
+  Note over n_cli,n_srv: 1. Conexão TCP e TLS
+  n_cli ->> n_srv: SYN
+  n_srv ->> n_cli: SYN/ACK
+  n_cli ->> n_srv: ACK + ClientHello
+  n_srv ->> n_cli: [cifrado] ServerHello + Finished
+  Note over n_cli,n_srv: Documento HTML
+  n_cli ->> n_srv: [cifrado] SETTINGS (preface)
+  n_cli ->> n_srv: [cifrado] GET /index.html
+  n_srv ->> n_cli: [cifrado] SETTINGS
+  n_srv ->> n_cli: [cifrado] 200 /index.html
+  Note over n_cli,n_srv: 3. Subrecursos multiplexados
+  n_cli ->> n_srv: [cifrado] GET /style.css
+  n_cli ->> n_srv: [cifrado] GET /app.js
+  n_cli ->> n_srv: [cifrado] GET /logo.png
+  n_cli ->> n_srv: [cifrado] GET /foto1.jpg
+  n_cli ->> n_srv: [cifrado] GET /foto2.jpg
+  n_cli ->> n_srv: [cifrado] GET /fonte.woff2
+  n_cli ->> n_srv: [cifrado] GET /icones.svg
+  n_srv ->> n_cli: [cifrado] 200 /icones.svg
+  n_srv ->> n_cli: [cifrado] 200 /logo.png
+  n_srv ->> n_cli: [cifrado] 200 /fonte.woff2
+  n_srv ->> n_cli: [cifrado] 200 /style.css
+  n_srv ->> n_cli: [cifrado] 200 /foto1.jpg
+  n_srv ->> n_cli: [cifrado] 200 /foto2.jpg
+  n_srv ->> n_cli: [cifrado] 200 /app.js
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -442,6 +804,42 @@ Um pacote de /app.js se perde. Como todos os fluxos compartilham uma só conexã
 - Na Captura: o segmento perdido, o ACK duplicado e a retransmissão.
 - Na aba Cascata: as barras vermelhas de /app.js e de outros fluxos cuja entrega foi retida.
 - Na aba Comparação: o número de fluxos atrasados pela perda no HTTP/2 e no HTTP/3.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_cli as Navegador<br/>cliente
+  participant n_srv as www.example.com<br/>servidor
+  Note over n_cli,n_srv: 1. Conexão TCP e TLS
+  n_cli ->> n_srv: SYN
+  n_srv ->> n_cli: SYN/ACK
+  n_cli ->> n_srv: ACK + ClientHello
+  n_srv ->> n_cli: [cifrado] ServerHello + Finished
+  Note over n_cli,n_srv: Documento HTML
+  n_cli ->> n_srv: [cifrado] SETTINGS (preface)
+  n_cli ->> n_srv: [cifrado] GET /index.html
+  n_srv ->> n_cli: [cifrado] SETTINGS
+  n_srv ->> n_cli: [cifrado] 200 /index.html
+  Note over n_cli,n_srv: 3. Subrecursos multiplexados
+  n_cli ->> n_srv: [cifrado] GET /style.css
+  n_cli ->> n_srv: [cifrado] GET /app.js
+  n_cli ->> n_srv: [cifrado] GET /logo.png
+  n_cli ->> n_srv: [cifrado] GET /foto1.jpg
+  n_cli ->> n_srv: [cifrado] GET /foto2.jpg
+  n_cli ->> n_srv: [cifrado] GET /fonte.woff2
+  n_cli ->> n_srv: [cifrado] GET /icones.svg
+  n_srv ->> n_cli: [cifrado] 200 /icones.svg
+  n_srv ->> n_cli: [cifrado] 200 /logo.png
+  n_srv ->> n_cli: [cifrado] 200 /fonte.woff2
+  n_srv ->> n_cli: [cifrado] 200 /style.css
+  n_srv ->> n_cli: [cifrado] 200 /app.js
+  n_srv ->> n_cli: [cifrado] 200 /foto1.jpg
+  n_srv ->> n_cli: [cifrado] 200 /foto2.jpg
+  n_srv -x n_cli: segmento perdido
+  n_cli ->> n_srv: ACK duplicado (SACK)
+  n_srv ->> n_cli: retransmissão
+```
 
 **Mensagens**
 
@@ -475,6 +873,36 @@ Cada pedido usa um fluxo QUIC próprio, com ordem e recuperação de perda indep
 - Na aba Mensagem: o pacote QUIC e o fluxo, com identificador múltiplo de 4.
 - No estado Conexões: a conexão pronta depois de 1 RTT.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_cli as Navegador<br/>cliente
+  participant n_srv as www.example.com<br/>servidor
+  Note over n_cli,n_srv: 1. Handshake QUIC (1 RTT)
+  n_cli ->> n_srv: Initial (ClientHello)
+  n_srv ->> n_cli: [cifrado] Initial + Handshake
+  Note over n_cli,n_srv: Documento HTML
+  n_cli ->> n_srv: [cifrado] Handshake (Finished)
+  n_cli ->> n_srv: [cifrado] GET /index.html
+  n_srv ->> n_cli: [cifrado] 200 /index.html
+  Note over n_cli,n_srv: 3. Subrecursos multiplexados
+  n_cli ->> n_srv: [cifrado] GET /style.css
+  n_cli ->> n_srv: [cifrado] GET /app.js
+  n_cli ->> n_srv: [cifrado] GET /logo.png
+  n_cli ->> n_srv: [cifrado] GET /foto1.jpg
+  n_cli ->> n_srv: [cifrado] GET /foto2.jpg
+  n_cli ->> n_srv: [cifrado] GET /fonte.woff2
+  n_cli ->> n_srv: [cifrado] GET /icones.svg
+  n_srv ->> n_cli: [cifrado] 200 /icones.svg
+  n_srv ->> n_cli: [cifrado] 200 /logo.png
+  n_srv ->> n_cli: [cifrado] 200 /fonte.woff2
+  n_srv ->> n_cli: [cifrado] 200 /style.css
+  n_srv ->> n_cli: [cifrado] 200 /foto1.jpg
+  n_srv ->> n_cli: [cifrado] 200 /foto2.jpg
+  n_srv ->> n_cli: [cifrado] 200 /app.js
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -503,6 +931,36 @@ Os dados 0-RTT podem ser reenviados por um atacante; por isso só pedidos que n�
 - A tag 0-RTT na mensagem Initial.
 - Na Referência: por que só pedidos idempotentes são aceitos em 0-RTT.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_cli as Navegador<br/>cliente
+  participant n_srv as www.example.com<br/>servidor
+  Note over n_cli,n_srv: 1. QUIC com 0-RTT
+  Note over n_cli,n_srv: Documento HTML
+  n_cli ->> n_srv: Initial + 0-RTT
+  n_cli ->> n_srv: [cifrado] GET /index.html
+  n_srv ->> n_cli: [cifrado] Initial + Handshake
+  n_srv ->> n_cli: [cifrado] 200 /index.html
+  n_cli ->> n_srv: [cifrado] Handshake (Finished)
+  Note over n_cli,n_srv: 3. Subrecursos multiplexados
+  n_cli ->> n_srv: [cifrado] GET /style.css
+  n_cli ->> n_srv: [cifrado] GET /app.js
+  n_cli ->> n_srv: [cifrado] GET /logo.png
+  n_cli ->> n_srv: [cifrado] GET /foto1.jpg
+  n_cli ->> n_srv: [cifrado] GET /foto2.jpg
+  n_cli ->> n_srv: [cifrado] GET /fonte.woff2
+  n_cli ->> n_srv: [cifrado] GET /icones.svg
+  n_srv ->> n_cli: [cifrado] 200 /icones.svg
+  n_srv ->> n_cli: [cifrado] 200 /logo.png
+  n_srv ->> n_cli: [cifrado] 200 /fonte.woff2
+  n_srv ->> n_cli: [cifrado] 200 /style.css
+  n_srv ->> n_cli: [cifrado] 200 /foto1.jpg
+  n_srv ->> n_cli: [cifrado] 200 /foto2.jpg
+  n_srv ->> n_cli: [cifrado] 200 /app.js
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -526,6 +984,36 @@ Mesmo cenário do HTTP/2 em rede de 200 ms. O handshake de 1 RTT poupa 200 ms an
 
 - Na Captura: o primeiro GET sai em 200 ms, em vez de 400 ms.
 - Na aba Comparação: a diferença entre as três versões no tempo da página completa.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_cli as Navegador<br/>cliente
+  participant n_srv as www.example.com<br/>servidor
+  Note over n_cli,n_srv: 1. Handshake QUIC (1 RTT)
+  n_cli ->> n_srv: Initial (ClientHello)
+  n_srv ->> n_cli: [cifrado] Initial + Handshake
+  Note over n_cli,n_srv: Documento HTML
+  n_cli ->> n_srv: [cifrado] Handshake (Finished)
+  n_cli ->> n_srv: [cifrado] GET /index.html
+  n_srv ->> n_cli: [cifrado] 200 /index.html
+  Note over n_cli,n_srv: 3. Subrecursos multiplexados
+  n_cli ->> n_srv: [cifrado] GET /style.css
+  n_cli ->> n_srv: [cifrado] GET /app.js
+  n_cli ->> n_srv: [cifrado] GET /logo.png
+  n_cli ->> n_srv: [cifrado] GET /foto1.jpg
+  n_cli ->> n_srv: [cifrado] GET /foto2.jpg
+  n_cli ->> n_srv: [cifrado] GET /fonte.woff2
+  n_cli ->> n_srv: [cifrado] GET /icones.svg
+  n_srv ->> n_cli: [cifrado] 200 /icones.svg
+  n_srv ->> n_cli: [cifrado] 200 /logo.png
+  n_srv ->> n_cli: [cifrado] 200 /fonte.woff2
+  n_srv ->> n_cli: [cifrado] 200 /style.css
+  n_srv ->> n_cli: [cifrado] 200 /foto1.jpg
+  n_srv ->> n_cli: [cifrado] 200 /foto2.jpg
+  n_srv ->> n_cli: [cifrado] 200 /app.js
+```
 
 **Mensagens**
 
@@ -558,6 +1046,39 @@ Os outros fluxos entregam seus dados normalmente. Compare com o cenário de perd
 - Na aba Cascata: só a barra de /app.js fica vermelha.
 - Na aba Comparação: um fluxo atrasado no HTTP/3, contra mais de um no HTTP/2.
 
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_cli as Navegador<br/>cliente
+  participant n_srv as www.example.com<br/>servidor
+  Note over n_cli,n_srv: 1. Handshake QUIC (1 RTT)
+  n_cli ->> n_srv: Initial (ClientHello)
+  n_srv ->> n_cli: [cifrado] Initial + Handshake
+  Note over n_cli,n_srv: Documento HTML
+  n_cli ->> n_srv: [cifrado] Handshake (Finished)
+  n_cli ->> n_srv: [cifrado] GET /index.html
+  n_srv ->> n_cli: [cifrado] 200 /index.html
+  Note over n_cli,n_srv: 3. Subrecursos multiplexados
+  n_cli ->> n_srv: [cifrado] GET /style.css
+  n_cli ->> n_srv: [cifrado] GET /app.js
+  n_cli ->> n_srv: [cifrado] GET /logo.png
+  n_cli ->> n_srv: [cifrado] GET /foto1.jpg
+  n_cli ->> n_srv: [cifrado] GET /foto2.jpg
+  n_cli ->> n_srv: [cifrado] GET /fonte.woff2
+  n_cli ->> n_srv: [cifrado] GET /icones.svg
+  n_srv ->> n_cli: [cifrado] 200 /icones.svg
+  n_srv ->> n_cli: [cifrado] 200 /logo.png
+  n_srv ->> n_cli: [cifrado] 200 /fonte.woff2
+  n_srv ->> n_cli: [cifrado] 200 /style.css
+  n_srv ->> n_cli: [cifrado] 200 /foto1.jpg
+  n_srv ->> n_cli: [cifrado] 200 /foto2.jpg
+  n_srv ->> n_cli: [cifrado] 200 /app.js
+  n_srv -x n_cli: pacote QUIC perdido
+  n_cli ->> n_srv: ACK com intervalo
+  n_srv ->> n_cli: retransmissão (novo pacote)
+```
+
 **Mensagens**
 
 | Mensagem | Significado | Origem |
@@ -585,6 +1106,41 @@ Por isso o HTTP/3 é sempre uma melhoria opcional: a página carrega mesmo sem e
 - Na Captura: o QUIC Initial perdido (vermelho) e, 300 ms depois, o handshake TCP e TLS.
 - No estado Protocolo: de tentando HTTP/3 para HTTP/2 (fallback).
 - Na aba Comparação: o tempo da página completa passa a incluir a espera.
+
+**Diagrama de sequência**
+
+```mermaid
+sequenceDiagram
+  participant n_cli as Navegador<br/>cliente
+  participant n_srv as www.example.com<br/>servidor
+  Note over n_cli,n_srv: 1. Tentativa de QUIC (UDP 443)
+  n_cli -x n_srv: QUIC Initial
+  Note over n_cli,n_srv: 2. Fallback: TCP e TLS (HTTP/2)
+  n_cli ->> n_srv: SYN
+  n_srv ->> n_cli: SYN/ACK
+  n_cli ->> n_srv: ACK + ClientHello
+  n_srv ->> n_cli: [cifrado] ServerHello + Finished
+  Note over n_cli,n_srv: Documento HTML
+  n_cli ->> n_srv: [cifrado] SETTINGS (preface)
+  n_cli ->> n_srv: [cifrado] GET /index.html
+  n_srv ->> n_cli: [cifrado] SETTINGS
+  n_srv ->> n_cli: [cifrado] 200 /index.html
+  Note over n_cli,n_srv: 3. Subrecursos multiplexados
+  n_cli ->> n_srv: [cifrado] GET /style.css
+  n_cli ->> n_srv: [cifrado] GET /app.js
+  n_cli ->> n_srv: [cifrado] GET /logo.png
+  n_cli ->> n_srv: [cifrado] GET /foto1.jpg
+  n_cli ->> n_srv: [cifrado] GET /foto2.jpg
+  n_cli ->> n_srv: [cifrado] GET /fonte.woff2
+  n_cli ->> n_srv: [cifrado] GET /icones.svg
+  n_srv ->> n_cli: [cifrado] 200 /icones.svg
+  n_srv ->> n_cli: [cifrado] 200 /logo.png
+  n_srv ->> n_cli: [cifrado] 200 /fonte.woff2
+  n_srv ->> n_cli: [cifrado] 200 /style.css
+  n_srv ->> n_cli: [cifrado] 200 /foto1.jpg
+  n_srv ->> n_cli: [cifrado] 200 /foto2.jpg
+  n_srv ->> n_cli: [cifrado] 200 /app.js
+```
 
 **Mensagens**
 
