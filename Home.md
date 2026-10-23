@@ -24,8 +24,9 @@ Simuladores visuais de redes e protocolos seguros, desenvolvidos para ensino e p
 - [HTTPS e TLS](simulador-https) (nativo)
 - [FTP, FTPS e SFTP](simulador-ftp) (nativo)
 - [DNS e DNSSEC](simulador-dns) (nativo)
+- [Firewall: filtragem e estado](simulador-firewall) (nativo)
 - [ARP](simulador-arp) (nativo)
 - [NAT (SNAT, DNAT e NAPT)](simulador-nat) (nativo)
 - [HTTP/1.1, HTTP/2 e HTTP/3](simulador-http-versoes) (nativo)
 
-São 14 simuladores disponíveis (9 nativos, com 182 cenários documentados) e 12 planejados.
+São 15 simuladores disponíveis (10 nativos, com 212 cenários documentados) e 13 planejados.

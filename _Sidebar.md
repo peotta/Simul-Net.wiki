@@ -26,3 +26,4 @@
 - [HTTPS e TLS](simulador-https)
 - [FTP, FTPS e SFTP](simulador-ftp)
 - [DNS e DNSSEC](simulador-dns)
+- [Firewall: filtragem e estado](simulador-firewall)
