@@ -4,6 +4,11 @@
 - [Simuladores](simuladores)
 - [Contribuindo](contribuindo)
 
+**Camada de enlace e redes locais**
+
+- [Switching e aprendizado de MAC](simulador-switching)
+- [STP, RSTP e MSTP](simulador-stp)
+
 **Roteamento e serviços de rede**
 
 - [Roteamento (OSPF e RIPv2)](simulador-roteamento)
