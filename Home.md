@@ -31,5 +31,6 @@ Simuladores visuais de redes e protocolos seguros, desenvolvidos para ensino e p
 - [ARP](simulador-arp) (nativo)
 - [NAT (SNAT, DNAT e NAPT)](simulador-nat) (nativo)
 - [HTTP/1.1, HTTP/2 e HTTP/3](simulador-http-versoes) (nativo)
+- [802.1X e RADIUS (EAP)](simulador-802-1x) (nativo)
 
-São 18 simuladores disponíveis (13 nativos, com 264 cenários documentados) e 10 planejados.
+São 19 simuladores disponíveis (14 nativos, com 280 cenários documentados) e 9 planejados.
