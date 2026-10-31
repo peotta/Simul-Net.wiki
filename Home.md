@@ -27,8 +27,9 @@ Simuladores visuais de redes e protocolos seguros, desenvolvidos para ensino e p
 - [Firewall: filtragem e estado](simulador-firewall) (nativo)
 - [Switching e aprendizado de MAC](simulador-switching) (nativo)
 - [STP, RSTP e MSTP](simulador-stp) (nativo)
+- [VLAN e trunking (802.1Q)](simulador-vlan) (nativo)
 - [ARP](simulador-arp) (nativo)
 - [NAT (SNAT, DNAT e NAPT)](simulador-nat) (nativo)
 - [HTTP/1.1, HTTP/2 e HTTP/3](simulador-http-versoes) (nativo)
 
-São 17 simuladores disponíveis (12 nativos, com 247 cenários documentados) e 11 planejados.
+São 18 simuladores disponíveis (13 nativos, com 264 cenários documentados) e 10 planejados.
