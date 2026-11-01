@@ -9,6 +9,7 @@
 - [Switching e aprendizado de MAC](simulador-switching)
 - [STP, RSTP e MSTP](simulador-stp)
 - [VLAN e trunking (802.1Q)](simulador-vlan)
+- [Wi-Fi: operação (802.11)](simulador-wifi)
 
 **Roteamento e serviços de rede**
 
