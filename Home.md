@@ -13,6 +13,7 @@ Simuladores visuais de redes e protocolos seguros, desenvolvidos para ensino e p
 
 ## Simuladores disponíveis
 
+- [Modelo OSI (jornada de um quadro)](simulador-osi) (nativo)
 - [OSPF (estado de enlace)](simulador-ospf) (nativo)
 - [RIP (vetor de distância)](simulador-rip) (nativo)
 - [DHCP (DORA)](simulador-dhcp) (nativo)
@@ -35,4 +36,4 @@ Simuladores visuais de redes e protocolos seguros, desenvolvidos para ensino e p
 - [HTTP/1.1, HTTP/2 e HTTP/3](simulador-http-versoes) (nativo)
 - [802.1X e RADIUS (EAP)](simulador-802-1x) (nativo)
 
-São 21 simuladores disponíveis (21 nativos, com 370 cenários documentados) e 8 planejados.
+São 22 simuladores disponíveis (22 nativos, com 372 cenários documentados) e 8 planejados.

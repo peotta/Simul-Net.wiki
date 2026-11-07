@@ -4,6 +4,10 @@
 - [Simuladores](simuladores)
 - [Contribuindo](contribuindo)
 
+**Fundamentos e modelo de camadas**
+
+- [Modelo OSI (jornada de um quadro)](simulador-osi)
+
 **Camada de enlace e redes locais**
 
 - [Switching e aprendizado de MAC](simulador-switching)
