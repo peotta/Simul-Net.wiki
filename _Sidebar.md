@@ -13,7 +13,8 @@
 
 **Roteamento e serviços de rede**
 
-- [Roteamento (OSPF e RIPv2)](simulador-roteamento)
+- [OSPF (estado de enlace)](simulador-ospf)
+- [RIP (vetor de distância)](simulador-rip)
 - [DHCP (DORA)](simulador-dhcp)
 - [ICMP (ping e traceroute)](simulador-icmp)
 - [BGP (sessões e seleção de caminho)](simulador-bgp)
