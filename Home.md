@@ -18,6 +18,7 @@ Simuladores visuais de redes e protocolos seguros, desenvolvidos para ensino e p
 - [RIP (vetor de distância)](simulador-rip) (nativo)
 - [DHCP (DORA)](simulador-dhcp) (nativo)
 - [IPv4 (encaminhamento e endereçamento)](simulador-ipv4) (nativo)
+- [IPv6 (fundamentos)](simulador-ipv6) (nativo)
 - [ICMP (ping e traceroute)](simulador-icmp) (nativo)
 - [BGP (sessões e seleção de caminho)](simulador-bgp) (nativo)
 - [MPLS (LDP e L3VPN)](simulador-mpls) (nativo)
@@ -38,4 +39,4 @@ Simuladores visuais de redes e protocolos seguros, desenvolvidos para ensino e p
 - [HTTP/1.1, HTTP/2 e HTTP/3](simulador-http-versoes) (nativo)
 - [802.1X e RADIUS (EAP)](simulador-802-1x) (nativo)
 
-São 24 simuladores disponíveis (24 nativos, com 404 cenários documentados) e 8 planejados.
+São 25 simuladores disponíveis (25 nativos, com 422 cenários documentados) e 8 planejados.
