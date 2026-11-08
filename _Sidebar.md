@@ -28,7 +28,8 @@
 
 **Camada de transporte e segurança**
 
-- [TCP e UDP](simulador-tcp-udp)
+- [TCP](simulador-tcp)
+- [UDP](simulador-udp)
 - [Ataques e defesas TCP/UDP](simulador-ataques-tcp-udp)
 - [HTTP/1.1, HTTP/2 e HTTP/3](simulador-http-versoes)
 

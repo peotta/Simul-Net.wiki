@@ -1,12 +1,12 @@
-# TCP e UDP
+# TCP
 
-Camada de transporte em diagrama de sequência: handshake e estados do TCP, ACKs, RTO, fast retransmit, SACK, slow start e gráfico da cwnd, UDP com perdas e DNS, comparação TCP x UDP, download de arquivo por TCP e vídeo em streaming por UDP.
+TCP em diagrama de sequência: handshake e estados, ACKs, RTO, fast retransmit, SACK, slow start e gráfico da cwnd, download de arquivo e comparação com o UDP sob perda e reordenação.
 
 - **Categoria:** Camada de transporte e segurança
 - **Motor:** nativo (TypeScript puro, apresentado pela bancada genérica)
-- **Código-fonte:** `src/sims/tcp-udp/`
-- **RFCs e padrões:** [RFC 9293](https://www.rfc-editor.org/rfc/rfc9293) (TCP), [RFC 5681](https://www.rfc-editor.org/rfc/rfc5681) (cwnd), [RFC 6298](https://www.rfc-editor.org/rfc/rfc6298) (RTO), [RFC 2018](https://www.rfc-editor.org/rfc/rfc2018) (SACK), [RFC 8985](https://www.rfc-editor.org/rfc/rfc8985) (RACK e TLP), [RFC 768](https://www.rfc-editor.org/rfc/rfc768) (UDP), [RFC 3550](https://www.rfc-editor.org/rfc/rfc3550) (RTP), [RFC 1035](https://www.rfc-editor.org/rfc/rfc1035) (DNS)
-- **Tópicos:** Handshake e estados; Controle de congestionamento e SACK; Download TCP e vídeo UDP; Comparação TCP x UDP
+- **Código-fonte:** `src/sims/tcp/`
+- **RFCs e padrões:** [RFC 9293](https://www.rfc-editor.org/rfc/rfc9293) (TCP), [RFC 5681](https://www.rfc-editor.org/rfc/rfc5681) (cwnd), [RFC 6298](https://www.rfc-editor.org/rfc/rfc6298) (RTO), [RFC 2018](https://www.rfc-editor.org/rfc/rfc2018) (SACK), [RFC 8985](https://www.rfc-editor.org/rfc/rfc8985) (RACK e TLP), [RFC 768](https://www.rfc-editor.org/rfc/rfc768) (UDP (comparação))
+- **Tópicos:** Handshake e estados; Controle de congestionamento e SACK; Download de arquivo; Comparação com o UDP
 
 ## 1. Modos
 
@@ -14,10 +14,7 @@ Camada de transporte em diagrama de sequência: handshake e estados do TCP, ACKs
 | --- | --- | --- |
 | TCP: conexão | Handshake e encerramento | 5.1.1 a 5.1.8 |
 | TCP: download | Download de arquivo | 5.2.1 a 5.2.4 |
-| UDP: fluxo | Fluxo com perdas | 5.3.1 |
-| UDP: DNS | DNS com repetição | 5.4.1 |
-| UDP: vídeo | Vídeo em streaming | 5.5.1 a 5.5.4 |
-| Comparação TCP x UDP | TCP x UDP: 10% de perda | 5.6.1 e 5.6.2 |
+| Comparação TCP x UDP | TCP x UDP: 10% de perda | 5.3.1 e 5.3.2 |
 
 ## 2. Como ler os diagramas
 
@@ -53,24 +50,18 @@ Este documento usa até dois tipos de diagrama. Cada figura traz uma legenda com
 - [Figura 5.2.2](#522-download-com-perdas): sequência de "Download com perdas"
 - [Figura 5.2.3](#523-download-limitado-pela-janela): sequência de "Download limitado pela janela"
 - [Figura 5.2.4](#524-download-com-rtt-alto): sequência de "Download com RTT alto"
-- [Figura 5.3.1](#531-fluxo-com-perdas): sequência de "Fluxo com perdas"
-- [Figura 5.4.1](#541-dns-com-repetição): sequência de "DNS com repetição"
-- [Figura 5.5.1](#551-vídeo-em-streaming): sequência de "Vídeo em streaming"
-- [Figura 5.5.2](#552-vídeo-com-perdas): sequência de "Vídeo com perdas"
-- [Figura 5.5.3](#553-vídeo-acima-da-capacidade): sequência de "Vídeo acima da capacidade"
-- [Figura 5.5.4](#554-jitter-e-buffer-do-player): sequência de "Jitter e buffer do player"
-- [Figura 5.6.1](#561-tcp-x-udp-10-de-perda): sequência de "TCP x UDP: 10% de perda"
-- [Figura 5.6.2](#562-tcp-x-udp-reordenação): sequência de "TCP x UDP: reordenação"
+- [Figura 5.3.1](#531-tcp-x-udp-10-de-perda): sequência de "TCP x UDP: 10% de perda"
+- [Figura 5.3.2](#532-tcp-x-udp-reordenação): sequência de "TCP x UDP: reordenação"
 
 ## 3. Abas da bancada
 
-Cenário, Captura, Mensagem, Janela (cwnd) (modos: TCP: conexão; TCP: download; Comparação TCP x UDP), Taxa do vídeo (modos: UDP: vídeo), Resultados, Experimento, Referência e Log.
+Cenário, Captura, Mensagem, Janela (cwnd) (modos: TCP: conexão; TCP: download; Comparação TCP x UDP), Resultados, Experimento, Referência e Log.
 
 ## 4. Configurações (campos do painel)
 
 ### 4.1 Transferência
 
-- **Segmentos**. Valores: 1; 2; 3; 4; 5; 6; 8; 10; 12; 15; 20; 25; 30; 40. Padrão: 20. Modos: TCP: conexão; Comparação TCP x UDP; UDP: fluxo.
+- **Segmentos**. Valores: 1; 2; 3; 4; 5; 6; 8; 10; 12; 15; 20; 25; 30; 40. Padrão: 20. Modos: TCP: conexão; Comparação TCP x UDP.
   - Quantos segmentos (TCP) ou datagramas (UDP) de 1000 bytes serão enviados.
   - Cada segmento carrega 1000 bytes de dados (o MSS). 20 segmentos equivalem a um arquivo de 20 kB.
   - Com mais segmentos, o crescimento da janela de congestionamento fica mais visível.
@@ -86,7 +77,7 @@ Cenário, Captura, Mensagem, Janela (cwnd) (modos: TCP: conexão; TCP: download;
   - Metade do RTT é o atraso de propagação em cada sentido.
   - Ele define o custo do handshake (1 RTT antes do primeiro dado), o ritmo do slow start (a janela dobra a cada RTT) e o valor do RTO.
   - Referências: cerca de 1 ms em rede local, 15 ms em uma rede metropolitana e de 100 a 200 ms entre continentes.
-- **Banda (Mbps)**. Valores: 1; 2; 5; 10; 20; 50. Padrão: 1. Modos: TCP: conexão; Comparação TCP x UDP; UDP: fluxo; TCP: download; UDP: vídeo.
+- **Banda (Mbps)**. Valores: 1; 2; 5; 10; 20; 50. Padrão: 1. Modos: TCP: conexão; Comparação TCP x UDP; TCP: download.
   - Capacidade do enlace em megabits por segundo.
   - Define o tempo de transmissão de cada segmento: 1000 bytes levam 8 ms a 1 Mbps e 1,6 ms a 5 Mbps. Por isso as setas saem espaçadas no diagrama. Os valores de 10 a 50 Mbps servem ao download e ao vídeo.
   - O produto banda × RTT indica quantos dados precisam estar em voo para ocupar o enlace inteiro.
@@ -100,12 +91,12 @@ Cenário, Captura, Mensagem, Janela (cwnd) (modos: TCP: conexão; TCP: download;
   - A mesma semente gera sempre as mesmas perdas: a simulação se repete igual em aula.
   - No modo Comparação, TCP e UDP sofrem exatamente as mesmas perdas.
   - Troque o valor para ver outra sequência de perdas com a mesma taxa.
-- **Reordenação (%)** (ajuste avançado). Valores: 0; 5; 10; 15; 20; 30. Padrão: 0. Modos: TCP: conexão; Comparação TCP x UDP; UDP: fluxo; UDP: vídeo.
+- **Reordenação (%)** (ajuste avançado). Valores: 0; 5; 10; 15; 20; 30. Padrão: 0. Modos: TCP: conexão; Comparação TCP x UDP.
   - Probabilidade de um pacote atrasar e chegar depois dos seguintes.
   - Simula pacotes que seguem caminhos diferentes ou ficam mais tempo em uma fila.
   - No TCP, o receptor guarda o pacote adiantado e repete o ACK do que falta (ACK duplicado). Se a desordem gerar 3 ACKs duplicados, o emissor retransmite sem necessidade.
   - No UDP, a aplicação recebe os datagramas fora de ordem.
-- **Descartar na 1ª transmissão (nº)** (ajuste avançado). Valores: nenhum; #1; #3; #5; #6; #8; #10; #15; #5, #7 e #9; #3, #6 e #9. Padrão: nenhum. Modos: TCP: conexão; Comparação TCP x UDP; UDP: fluxo; UDP: DNS; TCP: download.
+- **Descartar na 1ª transmissão (nº)** (ajuste avançado). Valores: nenhum; #1; #3; #5; #6; #8; #10; #15; #5, #7 e #9; #3, #6 e #9. Padrão: nenhum. Modos: TCP: conexão; Comparação TCP x UDP; TCP: download.
   - Números dos segmentos que se perdem na primeira vez que são enviados.
   - Escolha o número do segmento (ou uma combinação pronta). A retransmissão desses segmentos não é descartada, a não ser pela perda aleatória.
   - Permite criar situações exatas: perder um segmento do meio provoca fast retransmit; perder o último provoca timeout.
@@ -115,26 +106,7 @@ Cenário, Captura, Mensagem, Janela (cwnd) (modos: TCP: conexão; TCP: download;
   - Como o ACK do TCP é cumulativo, o ACK seguinte confirma também o que o ACK perdido confirmaria.
   - Por isso a perda de ACKs raramente causa retransmissão; na maioria das vezes, só atrasa um pouco o crescimento da janela.
 
-### 4.3 Vídeo
-
-- **Taxa do vídeo**. Valores: 500 kbit/s; 1000 kbit/s; 2500 kbit/s; 4000 kbit/s. Padrão: 2500 kbit/s. Modos: UDP: vídeo.
-  - Quantos kbit/s o codificador produz, em média.
-  - O vídeo tem 25 quadros por segundo. O quadro I (um por segundo) carrega cerca de 6 vezes mais dados que um quadro P.
-  - Se a taxa passar da banda do enlace, o UDP não reduz o envio e o excesso é descartado na fila.
-- **Duração**. Valores: 2 s; 5 s; 10 s. Padrão: 5 s. Modos: UDP: vídeo.
-  - Quanto tempo de vídeo é transmitido.
-  - Cada segundo tem 25 quadros: 5 s equivalem a 125 quadros.
-  - Durações maiores mostram mais ciclos de quadros I.
-- **Jitter da rede**. Valores: 0 ms; 10 ms; 20 ms; 40 ms; 80 ms. Padrão: 20 ms. Modos: UDP: vídeo.
-  - Variação aleatória do atraso de cada pacote.
-  - Cada pacote recebe um atraso extra sorteado entre 0 e o valor escolhido, somado ao atraso da fila.
-  - O buffer do player precisa cobrir essa variação. Se não cobrir, os pacotes chegam depois do prazo e são descartados.
-- **Buffer do player**. Valores: 20 ms; 60 ms; 100 ms; 200 ms; 400 ms. Padrão: 100 ms. Modos: UDP: vídeo.
-  - Tempo que o player espera antes de exibir cada quadro.
-  - É o buffer de jitter. Cada quadro é exibido no instante do envio + 40 ms (duração do quadro) + atraso de propagação + buffer.
-  - O pacote que chega depois desse prazo é descartado. Buffer maior perde menos pacotes, mas aumenta o atraso entre a captura e a imagem.
-
-### 4.4 TCP
+### 4.3 TCP
 
 - **SACK (confirmação seletiva)**. Valores: caixa de seleção. Padrão: não. Modos: TCP: conexão; Comparação TCP x UDP; TCP: download.
   - Liga a opção SACK do TCP ([RFC 2018](https://www.rfc-editor.org/rfc/rfc2018)).
@@ -1472,796 +1444,29 @@ sequenceDiagram
 
 **Por que importa.** É a razão de HTTP/2, conexões persistentes, TLS 1.3, TCP Fast Open e QUIC: evitar pagar novos RTTs de handshake e partir de uma janela maior.
 
-### 5.3 Modo: UDP: fluxo
-
-> **Grupo:** UDP
-
-Datagramas sem conexão: o que a aplicação ganha em rapidez e o que precisa fazer por conta própria.
-
-#### 5.3.1 Fluxo com perdas
-
-*Datagramas sem conexão: perdas e desordem chegam à aplicação.*
-
-**Configuração aplicada:** Segmentos = 20; Perda (%) = 10; Descartar na 1ª transmissão (nº) = ; Reordenação (%) = 10
-
-Vinte datagramas de mídia saem sem handshake e sem esperar confirmação. Os perdidos não são recuperados e os atrasados chegam fora de ordem.
-
-Para voz e vídeo, isso é aceitável: um áudio atrasado já não serve.
-
-**Conceito.** O **UDP** não tem conexão, confirmação nem retransmissão: cada datagrama é independente. O que se perde não volta, e o que atrasa chega fora de ordem. Para mídia em tempo real (RTP sobre UDP), isso é melhor do que esperar: um áudio atrasado já não serve.
-
-**O que observar**
-
-- No diagrama: nenhum handshake e nenhum ACK; o envio segue no ritmo do enlace.
-- Os datagramas perdidos não são reenviados.
-- Na aba Resultados: quantos chegaram e quantos chegaram fora de ordem.
-
-```mermaid
-sequenceDiagram
-  autonumber
-  participant n_c as Cliente<br/>192.168.10.10:50432
-  participant n_s as Servidor<br/>203.0.113.80:5004 (RTP)
-  Note over n_c,n_s: Envio
-  n_c ->> n_s: Datagrama nº 1
-  n_c ->> n_s: Datagrama nº 2
-  n_c ->> n_s: Datagrama nº 3
-  n_c ->> n_s: Datagrama nº 4
-  n_c -x n_s: Datagrama nº 5
-  n_c ->> n_s: Datagrama nº 6
-  n_c ->> n_s: Datagrama nº 7
-  n_c ->> n_s: Datagrama nº 8
-  n_c -x n_s: Datagrama nº 9
-  n_c ->> n_s: Datagrama nº 10
-  n_c -x n_s: Datagrama nº 11
-  n_c ->> n_s: Datagrama nº 12
-  n_c ->> n_s: Datagrama nº 13
-  n_c ->> n_s: Datagrama nº 14
-  n_c ->> n_s: Datagrama nº 15
-  n_c ->> n_s: Datagrama nº 16
-  n_c ->> n_s: Datagrama nº 17
-  n_c ->> n_s: Datagrama nº 18
-  n_c ->> n_s: Datagrama nº 19
-  n_c ->> n_s: Datagrama nº 20
-```
-
-*Figura 5.3.1 (Tipo B, sequência).* Mensagens do cenário "Fluxo com perdas", na ordem do tempo, entre Cliente, Servidor: 20 mensagens, numeradas de 1 a 20 na ordem da comunicação (em 2 fases; 3 perdidas). Corresponde ao diagrama de sequência e à aba Captura, no modo "UDP: fluxo", com a configuração aplicada acima.
-
-**Mensagens**
-
-| Mensagem | Significado | Origem |
-| --- | --- | --- |
-| UDP | mídia para a porta 5004 (RTP) | cliente |
-
-**Por que importa.** Como não confirma nada, o UDP também não verifica a origem: é a base da falsificação, da reflexão e da amplificação (veja o simulador de Ataques e defesas TCP/UDP).
-
-### 5.4 Modo: UDP: DNS
-
-> **Grupo:** UDP
-
-Datagramas sem conexão: o que a aplicação ganha em rapidez e o que precisa fazer por conta própria.
-
-#### 5.4.1 DNS com repetição
-
-*A aplicação, não o UDP, percebe a perda e repete a consulta.*
-
-**Configuração aplicada:** Perda (%) = 0; Descartar na 1ª transmissão (nº) = 1; Reordenação (%) = 0
-
-A primeira consulta se perde. O UDP não percebe; quem percebe é o resolvedor, que espera 1 s (valor didático; a [RFC 1035](https://www.rfc-editor.org/rfc/rfc1035), seção 7.2, sugere intervalo mínimo de 2 a 5 s) e repete a consulta.
-
-É o padrão de quem usa UDP: a confiabilidade, quando necessária, fica com a aplicação.
-
-**Conceito.** O **DNS** usa UDP na porta 53, com uma consulta e uma resposta. Se a resposta não chega no tempo limite, o UDP não faz nada: é o **resolvedor** (a aplicação) que repete a consulta.
-
-**O que observar**
-
-- No diagrama: a primeira consulta se perde e nada volta.
-- Depois de 1 s, a aplicação envia a mesma consulta de novo.
-- O tempo total inclui essa espera.
-
-```mermaid
-sequenceDiagram
-  autonumber
-  participant n_c as Cliente<br/>192.168.10.10:50432
-  participant n_s as Servidor<br/>203.0.113.80:53 (DNS)
-  Note over n_c,n_s: Consulta
-  n_c -x n_s: Consulta A www.unb.br id=0x2f1a
-  n_c ->> n_s: ↻ Consulta A www.unb.br id=0x2f1a
-  n_s ->> n_c: Resposta A 164.41.101.12
-```
-
-*Figura 5.4.1 (Tipo B, sequência).* Mensagens do cenário "DNS com repetição", na ordem do tempo, entre Cliente, Servidor: 3 mensagens, numeradas de 1 a 3 na ordem da comunicação (em 2 fases; 1 perdida). Corresponde ao diagrama de sequência e à aba Captura, no modo "UDP: DNS", com a configuração aplicada acima.
-
-**Mensagens**
-
-| Mensagem | Significado | Origem |
-| --- | --- | --- |
-| Consulta DNS | UDP para a porta 53 | cliente |
-| Resposta DNS | UDP a partir da porta 53 | servidor |
-
-**Por que importa.** Quem usa UDP assume a confiabilidade de que precisa. O DNS sobre UDP também é alvo de amplificação e de respostas forjadas; o identificador da consulta e a porta de origem aleatória dificultam o envenenamento de cache.
-
-### 5.5 Modo: UDP: vídeo
-
-> **Grupo:** Vídeo
-
-Vídeo ao vivo por UDP (RTP): quadros I e P, perdas sem retransmissão, jitter e buffer do player.
-
-#### 5.5.1 Vídeo em streaming
-
-*25 quadros por segundo sobre UDP, sem handshake, com buffer no player.*
-
-**Configuração aplicada:** Taxa do vídeo = 2500; Duração = 5; RTT (ms) = 50; Banda (Mbps) = 5; Perda (%) = 0; Descartar na 1ª transmissão (nº) = ; Reordenação (%) = 0; Jitter da rede = 20; Buffer do player = 100
-
-Cinco segundos de vídeo a 2500 kbit/s, 25 quadros por segundo, num enlace de 5 Mbps com jitter de até 20 ms e buffer de 100 ms no player.
-
-O quadro I, bem maior, cria um pico de envio a cada segundo e uma fila momentânea, mas o buffer absorve a variação e todos os quadros saem sem defeito.
-
-**Conceito.** O **streaming de vídeo ao vivo** envia os quadros em pacotes **RTP** sobre UDP. Há um quadro **I** por segundo (completo e grande) e quadros **P** (só a diferença para o anterior). O servidor espaça os pacotes ao longo de cada quadro, e o **player** mantém um pequeno buffer (aqui, 100 ms) para absorver as variações de atraso (jitter).
-
-**O que observar**
-
-- No diagrama: uma seta por quadro. Os quadros I (rotulados) são maiores e demoram mais para chegar.
-- Na aba Vazão e qualidade: o pico de envio a cada segundo (quadro I) e a faixa de quadros toda verde.
-- Na aba Resultados: jitter, atraso até a exibição e nenhum quadro com defeito.
-
-```mermaid
-sequenceDiagram
-  autonumber
-  participant n_c as Cliente (player)<br/>192.168.10.10:50432
-  participant n_s as Servidor de vídeo<br/>203.0.113.80:5004 (RTP)
-  Note over n_c,n_s: Envio
-  n_s ->> n_c: I nº 1 (53 pacotes)
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 2: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 3: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 4: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 5: 9 pacotes, 10417 bytes
-  Note over n_c,n_s: Primeiro quadro
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 6: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 7: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 8: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 9: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 10: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 11: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 12: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 13: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 14: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 15: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 16: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 17: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 18: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 19: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 20: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 21: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 22: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 23: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 24: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 25: 9 pacotes, 10417 bytes
-  n_s ->> n_c: I nº 26 (53 pacotes)
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 27: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 28: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 29: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 30: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 31: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 32: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 33: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 34: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 35: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 36: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 37: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 38: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 39: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 40: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 41: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 42: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 43: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 44: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 45: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 46: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 47: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 48: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 49: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 50: 9 pacotes, 10417 bytes
-  n_s ->> n_c: I nº 51 (53 pacotes)
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 52: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 53: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 54: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 55: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 56: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 57: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 58: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 59: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 60: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 61: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 62: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 63: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 64: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 65: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 66: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 67: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 68: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 69: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 70: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 71: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 72: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 73: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 74: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 75: 9 pacotes, 10417 bytes
-  n_s ->> n_c: I nº 76 (53 pacotes)
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 77: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 78: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 79: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 80: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 81: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 82: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 83: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 84: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 85: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 86: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 87: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 88: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 89: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 90: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 91: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 92: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 93: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 94: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 95: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 96: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 97: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 98: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 99: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 100: 9 pacotes, 10417 bytes
-  n_s ->> n_c: I nº 101 (53 pacotes)
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 102: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 103: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 104: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 105: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 106: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 107: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 108: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 109: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 110: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 111: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 112: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 113: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 114: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 115: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 116: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 117: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 118: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 119: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 120: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 121: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 122: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 123: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 124: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 125: 9 pacotes, 10417 bytes
-```
-
-*Figura 5.5.1 (Tipo B, sequência).* Mensagens do cenário "Vídeo em streaming", na ordem do tempo, entre Cliente (player), Servidor de vídeo: 125 mensagens, numeradas de 1 a 125 na ordem da comunicação (em 4 fases). Corresponde ao diagrama de sequência e à aba Captura, no modo "UDP: vídeo", com a configuração aplicada acima.
-
-**Mensagens**
-
-| Mensagem | Significado | Origem |
-| --- | --- | --- |
-| Quadro I | imagem completa, a cada 25 quadros (1 s) | servidor |
-| Quadro P | diferença em relação ao quadro anterior | servidor |
-| Pacote RTP (UDP) | até 1200 bytes, com sequência e marca de tempo | servidor |
-
-**Por que importa.** Em vídeo ao vivo, é melhor perder um pacote do que esperar a retransmissão: o quadro atrasado já não pode ser exibido. Por isso voz, vídeo e videoconferência preferem o UDP.
-
-#### 5.5.2 Vídeo com perdas
-
-*Cada pacote perdido deixa um quadro incompleto, e o erro se propaga.*
-
-**Configuração aplicada:** Taxa do vídeo = 2500; Duração = 5; RTT (ms) = 50; Banda (Mbps) = 5; Perda (%) = 3; Descartar na 1ª transmissão (nº) = ; Reordenação (%) = 0; Jitter da rede = 20; Buffer do player = 100
-
-O mesmo vídeo, agora com 3% de perda aleatória. Nada é retransmitido.
-
-Pacotes perdidos deixam quadros incompletos: os P viram artefatos que se propagam até o próximo I, e um I incompleto congela a imagem. Troque a semente para ver onde caem as perdas.
-
-**Conceito.** Com 3% de perda aleatória, alguns pacotes não chegam e **ninguém os repõe**. Se faltar pacote de um quadro P, o player o exibe com artefatos e os quadros seguintes herdam o erro até o próximo I. Se faltar pacote de um quadro I, a imagem congela até o próximo I (até 1 s). Os quadros I pesam mais porque têm mais pacotes (maior chance de perder algum) e porque os outros dependem deles.
-
-**O que observar**
-
-- No diagrama: setas vermelhas nos quadros com problema.
-- Na aba Vazão e qualidade: trechos âmbar (artefatos) e vermelhos (congelados) na faixa inferior.
-- Na aba Resultados: quantos quadros ficaram sem defeito apesar de poucos pacotes perdidos.
-
-```mermaid
-sequenceDiagram
-  autonumber
-  participant n_c as Cliente (player)<br/>192.168.10.10:50432
-  participant n_s as Servidor de vídeo<br/>203.0.113.80:5004 (RTP)
-  Note over n_c,n_s: Envio
-  n_s ->> n_c: I nº 1 (53 pacotes)
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 2: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 3: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 4: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 5: 9 pacotes, 10417 bytes
-  Note over n_c,n_s: Primeiro quadro
-  n_s ->> n_c: P nº 6 incompleto: artefatos
-  n_s ->> n_c: P nº 7 incompleto: artefatos
-  n_s ->> n_c: P nº 8 incompleto: artefatos
-  n_s ->> n_c: P nº 9 incompleto: artefatos
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 10: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 11: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 12: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 13: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 14: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 15: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 16: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 17: 9 pacotes, 10417 bytes
-  n_s ->> n_c: P nº 18 incompleto: artefatos
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 19: 9 pacotes, 10417 bytes
-  n_s ->> n_c: P nº 20 incompleto: artefatos
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 21: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 22: 9 pacotes, 10417 bytes
-  n_s ->> n_c: P nº 23 incompleto: artefatos
-  n_s ->> n_c: P nº 24 incompleto: artefatos
-  n_s ->> n_c: P nº 25 incompleto: artefatos
-  n_s ->> n_c: I nº 26 (53 pacotes)
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 27: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 28: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 29: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 30: 9 pacotes, 10417 bytes
-  n_s ->> n_c: P nº 31 incompleto: artefatos
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 32: 9 pacotes, 10417 bytes
-  n_s ->> n_c: P nº 33 incompleto: artefatos
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 34: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 35: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 36: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 37: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 38: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 39: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 40: 9 pacotes, 10417 bytes
-  n_s ->> n_c: P nº 41 incompleto: artefatos
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 42: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 43: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 44: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 45: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 46: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 47: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 48: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 49: 9 pacotes, 10417 bytes
-  n_s ->> n_c: P nº 50 incompleto: artefatos
-  n_s ->> n_c: I nº 51 incompleto: congela
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 52: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 53: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 54: 9 pacotes, 10417 bytes (1 pacote(s) perdido(s) na rede, q
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 55: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 56: 9 pacotes, 10417 bytes (1 pacote(s) perdido(s) na rede, q
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 57: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 58: 9 pacotes, 10417 bytes (1 pacote(s) perdido(s) na rede, q
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 59: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 60: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 61: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 62: 9 pacotes, 10417 bytes (1 pacote(s) perdido(s) na rede, q
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 63: 9 pacotes, 10417 bytes (1 pacote(s) perdido(s) na rede, q
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 64: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 65: 9 pacotes, 10417 bytes (1 pacote(s) perdido(s) na rede, q
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 66: 9 pacotes, 10417 bytes (1 pacote(s) perdido(s) na rede, q
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 67: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 68: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 69: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 70: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 71: 9 pacotes, 10417 bytes (1 pacote(s) perdido(s) na rede, q
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 72: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 73: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 74: 9 pacotes, 10417 bytes (1 pacote(s) perdido(s) na rede, q
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 75: 9 pacotes, 10417 bytes
-  n_s ->> n_c: I nº 76 (53 pacotes)
-  n_s ->> n_c: P nº 77 incompleto: artefatos
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 78: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 79: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 80: 9 pacotes, 10417 bytes
-  n_s ->> n_c: P nº 81 incompleto: artefatos
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 82: 9 pacotes, 10417 bytes
-  n_s ->> n_c: P nº 83 incompleto: artefatos
-  n_s ->> n_c: P nº 84 incompleto: artefatos
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 85: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 86: 9 pacotes, 10417 bytes
-  n_s ->> n_c: P nº 87 incompleto: artefatos
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 88: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 89: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 90: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 91: 9 pacotes, 10417 bytes
-  n_s ->> n_c: P nº 92 incompleto: artefatos
-  n_s ->> n_c: P nº 93 incompleto: artefatos
-  n_s ->> n_c: P nº 94 incompleto: artefatos
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 95: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 96: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 97: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 98: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 99: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 100: 9 pacotes, 10417 bytes
-  n_s ->> n_c: I nº 101 (53 pacotes)
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 102: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 103: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 104: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 105: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 106: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 107: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 108: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 109: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 110: 9 pacotes, 10417 bytes
-  n_s ->> n_c: P nº 111 incompleto: artefatos
-  n_s ->> n_c: P nº 112 incompleto: artefatos
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 113: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 114: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 115: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 116: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 117: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 118: 9 pacotes, 10417 bytes
-  n_s ->> n_c: P nº 119 incompleto: artefatos
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 120: 9 pacotes, 10417 bytes
-  n_s ->> n_c: P nº 121 incompleto: artefatos
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 122: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 123: 9 pacotes, 10417 bytes
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 124: 9 pacotes, 10417 bytes
-  n_s ->> n_c: P nº 125 incompleto: artefatos
-```
-
-*Figura 5.5.2 (Tipo B, sequência).* Mensagens do cenário "Vídeo com perdas", na ordem do tempo, entre Cliente (player), Servidor de vídeo: 125 mensagens, numeradas de 1 a 125 na ordem da comunicação (em 4 fases). Corresponde ao diagrama de sequência e à aba Captura, no modo "UDP: vídeo", com a configuração aplicada acima.
-
-**Mensagens**
-
-| Mensagem | Significado | Origem |
-| --- | --- | --- |
-| Quadro I | perdas aqui congelam a imagem até o próximo I | servidor |
-| Quadro P | perdas aqui geram artefatos que se propagam | servidor |
-
-**Por que importa.** Mostra por que redes de vídeo usam FEC (redundância), retransmissão seletiva e quadros I mais frequentes, e por que 3% de perda já degrada muito a experiência.
-
-#### 5.5.3 Vídeo acima da capacidade
-
-*O UDP não reduz a taxa: o excesso de vídeo é descartado na fila.*
-
-**Configuração aplicada:** Taxa do vídeo = 4000; Duração = 5; RTT (ms) = 50; Banda (Mbps) = 2; Perda (%) = 0; Descartar na 1ª transmissão (nº) = ; Reordenação (%) = 0; Jitter da rede = 20; Buffer do player = 100
-
-O vídeo precisa de 4000 kbit/s, mas o enlace entrega 2 Mbps. O UDP não reduz o envio.
-
-A fila do roteador enche, passa de 100 ms e o excesso é descartado em todos os quadros. O resultado é uma imagem quase sempre congelada ou com artefatos.
-
-**Conceito.** O vídeo precisa de 4000 kbit/s, mas o enlace entrega 2000. O UDP não tem **controle de congestionamento** e continua enviando na mesma taxa. A fila do roteador enche, passa de 100 ms e os pacotes excedentes são descartados em todos os quadros, inclusive nos I. A imagem fica quase sempre congelada ou com artefatos.
-
-**O que observar**
-
-- Na aba Resultados: os pacotes descartados na fila e a taxa entregue, limitada a cerca de 2000 kbit/s.
-- Na aba Vazão e qualidade: a taxa enviada acima da linha tracejada (capacidade do enlace).
-- Compare com o download: o TCP reduziria a janela e dividiria o enlace; o UDP não.
-
-```mermaid
-sequenceDiagram
-  autonumber
-  participant n_c as Cliente (player)<br/>192.168.10.10:50432
-  participant n_s as Servidor de vídeo<br/>203.0.113.80:5004 (RTP)
-  Note over n_c,n_s: Envio
-  n_s ->> n_c: I nº 1 incompleto: congela
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 2: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlace
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 3: 14 pacotes, 16667 bytes (5 descartado(s) na fila do enlace
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 4: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlace
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 5: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlace
-  Note over n_c,n_s: Primeiro quadro
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 6: 14 pacotes, 16667 bytes (5 descartado(s) na fila do enlace
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 7: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlace
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 8: 14 pacotes, 16667 bytes (5 descartado(s) na fila do enlace
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 9: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlace
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 10: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 11: 14 pacotes, 16667 bytes (5 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 12: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 13: 14 pacotes, 16667 bytes (5 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 14: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 15: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 16: 14 pacotes, 16667 bytes (5 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 17: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 18: 14 pacotes, 16667 bytes (5 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 19: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 20: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 21: 14 pacotes, 16667 bytes (5 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 22: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 23: 14 pacotes, 16667 bytes (5 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 24: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 25: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: I nº 26 incompleto: congela
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 27: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 28: 14 pacotes, 16667 bytes (5 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 29: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 30: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 31: 14 pacotes, 16667 bytes (5 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 32: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 33: 14 pacotes, 16667 bytes (5 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 34: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 35: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 36: 14 pacotes, 16667 bytes (5 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 37: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 38: 14 pacotes, 16667 bytes (5 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 39: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 40: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 41: 14 pacotes, 16667 bytes (5 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 42: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 43: 14 pacotes, 16667 bytes (5 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 44: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 45: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 46: 14 pacotes, 16667 bytes (5 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 47: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 48: 14 pacotes, 16667 bytes (5 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 49: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 50: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: I nº 51 incompleto: congela
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 52: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 53: 14 pacotes, 16667 bytes (5 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 54: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 55: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 56: 14 pacotes, 16667 bytes (5 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 57: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 58: 14 pacotes, 16667 bytes (5 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 59: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 60: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 61: 14 pacotes, 16667 bytes (5 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 62: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 63: 14 pacotes, 16667 bytes (5 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 64: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 65: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 66: 14 pacotes, 16667 bytes (5 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 67: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 68: 14 pacotes, 16667 bytes (5 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 69: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 70: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 71: 14 pacotes, 16667 bytes (5 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 72: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 73: 14 pacotes, 16667 bytes (5 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 74: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 75: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: I nº 76 incompleto: congela
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 77: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 78: 14 pacotes, 16667 bytes (5 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 79: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 80: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 81: 14 pacotes, 16667 bytes (5 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 82: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 83: 14 pacotes, 16667 bytes (5 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 84: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 85: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 86: 14 pacotes, 16667 bytes (5 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 87: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 88: 14 pacotes, 16667 bytes (5 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 89: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 90: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 91: 14 pacotes, 16667 bytes (5 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 92: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 93: 14 pacotes, 16667 bytes (5 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 94: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 95: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 96: 14 pacotes, 16667 bytes (5 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 97: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 98: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 99: 14 pacotes, 16667 bytes (5 descartado(s) na fila do enlac
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 100: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enla
-  n_s ->> n_c: I nº 101 incompleto: congela
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 102: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enla
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 103: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enla
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 104: 14 pacotes, 16667 bytes (5 descartado(s) na fila do enla
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 105: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enla
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 106: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enla
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 107: 14 pacotes, 16667 bytes (5 descartado(s) na fila do enla
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 108: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enla
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 109: 14 pacotes, 16667 bytes (5 descartado(s) na fila do enla
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 110: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enla
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 111: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enla
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 112: 14 pacotes, 16667 bytes (5 descartado(s) na fila do enla
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 113: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enla
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 114: 14 pacotes, 16667 bytes (5 descartado(s) na fila do enla
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 115: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enla
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 116: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enla
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 117: 14 pacotes, 16667 bytes (5 descartado(s) na fila do enla
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 118: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enla
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 119: 14 pacotes, 16667 bytes (5 descartado(s) na fila do enla
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 120: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enla
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 121: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enla
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 122: 14 pacotes, 16667 bytes (5 descartado(s) na fila do enla
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 123: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enla
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 124: 14 pacotes, 16667 bytes (5 descartado(s) na fila do enla
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 125: 14 pacotes, 16667 bytes (6 descartado(s) na fila do enla
-```
-
-*Figura 5.5.3 (Tipo B, sequência).* Mensagens do cenário "Vídeo acima da capacidade", na ordem do tempo, entre Cliente (player), Servidor de vídeo: 125 mensagens, numeradas de 1 a 125 na ordem da comunicação (em 4 fases). Corresponde ao diagrama de sequência e à aba Captura, no modo "UDP: vídeo", com a configuração aplicada acima.
-
-**Mensagens**
-
-| Mensagem | Significado | Origem |
-| --- | --- | --- |
-| Quadros I e P | enviados na taxa do vídeo, sem adaptação | servidor |
-| Pacotes excedentes | descartados na fila do roteador | rede |
-
-**Por que importa.** Aplicações de mídia sobre UDP precisam implementar a própria adaptação (taxa adaptativa, RTCP, controle de congestionamento do WebRTC). Sem isso, um fluxo UDP pode sufocar os fluxos TCP que dividem o enlace.
-
-#### 5.5.4 Jitter e buffer do player
-
-*Se o atraso varia mais do que o buffer cobre, pacotes chegam tarde demais.*
-
-**Configuração aplicada:** Taxa do vídeo = 2500; Duração = 5; RTT (ms) = 50; Banda (Mbps) = 5; Perda (%) = 0; Descartar na 1ª transmissão (nº) = ; Reordenação (%) = 0; Jitter da rede = 80; Buffer do player = 20
-
-A rede agora acrescenta até 80 ms de jitter a cada pacote, mas o buffer do player tem só 20 ms.
-
-Muitos pacotes chegam depois do prazo de exibição e são descartados. Aumente o buffer para 200 ms e compare: menos defeitos, porém mais atraso até a imagem.
-
-**Conceito.** **Jitter** é a variação do atraso entre pacotes. O player compensa com um **buffer de reprodução**: cada quadro só é exibido depois de um intervalo fixo, esperando os pacotes atrasados. Um pacote que chega depois do seu prazo é descartado. Aqui o jitter da rede chega a 80 ms e o buffer é de apenas 20 ms, então muitos pacotes chegam tarde.
-
-**O que observar**
-
-- Na aba Resultados: os pacotes fora do prazo e o jitter medido ([RFC 3550](https://www.rfc-editor.org/rfc/rfc3550)).
-- Aumente o buffer para 200 ms e veja os atrasos deixarem de causar defeitos.
-- Compare o atraso até a exibição nos dois casos: o buffer maior custa tempo.
-
-```mermaid
-sequenceDiagram
-  autonumber
-  participant n_c as Cliente (player)<br/>192.168.10.10:50432
-  participant n_s as Servidor de vídeo<br/>203.0.113.80:5004 (RTP)
-  Note over n_c,n_s: Envio
-  n_s ->> n_c: I nº 1 incompleto: congela
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 2: 9 pacotes, 10417 bytes (9 fora do prazo (descartado(s) pel
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 3: 9 pacotes, 10417 bytes (9 fora do prazo (descartado(s) pel
-  Note over n_c,n_s: Primeiro quadro
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 4: 9 pacotes, 10417 bytes (5 fora do prazo (descartado(s) pel
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 5: 9 pacotes, 10417 bytes (2 fora do prazo (descartado(s) pel
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 6: 9 pacotes, 10417 bytes (6 fora do prazo (descartado(s) pel
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 7: 9 pacotes, 10417 bytes (4 fora do prazo (descartado(s) pel
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 8: 9 pacotes, 10417 bytes (5 fora do prazo (descartado(s) pel
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 9: 9 pacotes, 10417 bytes (4 fora do prazo (descartado(s) pel
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 10: 9 pacotes, 10417 bytes (1 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 11: 9 pacotes, 10417 bytes (4 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 12: 9 pacotes, 10417 bytes (6 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 13: 9 pacotes, 10417 bytes (5 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 14: 9 pacotes, 10417 bytes (3 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 15: 9 pacotes, 10417 bytes (6 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 16: 9 pacotes, 10417 bytes (4 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 17: 9 pacotes, 10417 bytes (4 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 18: 9 pacotes, 10417 bytes (3 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 19: 9 pacotes, 10417 bytes (4 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 20: 9 pacotes, 10417 bytes (5 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 21: 9 pacotes, 10417 bytes (6 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 22: 9 pacotes, 10417 bytes (7 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 23: 9 pacotes, 10417 bytes (5 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 24: 9 pacotes, 10417 bytes (3 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 25: 9 pacotes, 10417 bytes (6 fora do prazo (descartado(s) pe
-  n_s ->> n_c: I nº 26 incompleto: congela
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 27: 9 pacotes, 10417 bytes (9 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 28: 9 pacotes, 10417 bytes (5 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 29: 9 pacotes, 10417 bytes (5 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 30: 9 pacotes, 10417 bytes (4 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 31: 9 pacotes, 10417 bytes (5 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 32: 9 pacotes, 10417 bytes (5 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 33: 9 pacotes, 10417 bytes (4 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 34: 9 pacotes, 10417 bytes (6 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 35: 9 pacotes, 10417 bytes (4 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 36: 9 pacotes, 10417 bytes (5 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 37: 9 pacotes, 10417 bytes (5 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 38: 9 pacotes, 10417 bytes (1 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 39: 9 pacotes, 10417 bytes (4 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 40: 9 pacotes, 10417 bytes (5 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 41: 9 pacotes, 10417 bytes (3 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 42: 9 pacotes, 10417 bytes (8 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 43: 9 pacotes, 10417 bytes (5 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 44: 9 pacotes, 10417 bytes (5 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 45: 9 pacotes, 10417 bytes (3 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 46: 9 pacotes, 10417 bytes (6 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 47: 9 pacotes, 10417 bytes (2 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 48: 9 pacotes, 10417 bytes (5 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 49: 9 pacotes, 10417 bytes (4 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 50: 9 pacotes, 10417 bytes (5 fora do prazo (descartado(s) pe
-  n_s ->> n_c: I nº 51 incompleto: congela
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 52: 9 pacotes, 10417 bytes (9 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 53: 9 pacotes, 10417 bytes (5 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 54: 9 pacotes, 10417 bytes (5 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 55: 9 pacotes, 10417 bytes (7 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 56: 9 pacotes, 10417 bytes (7 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 57: 9 pacotes, 10417 bytes (3 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 58: 9 pacotes, 10417 bytes (5 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 59: 9 pacotes, 10417 bytes (6 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 60: 9 pacotes, 10417 bytes (7 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 61: 9 pacotes, 10417 bytes (4 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 62: 9 pacotes, 10417 bytes (5 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 63: 9 pacotes, 10417 bytes (2 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 64: 9 pacotes, 10417 bytes (3 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 65: 9 pacotes, 10417 bytes (4 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 66: 9 pacotes, 10417 bytes (3 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 67: 9 pacotes, 10417 bytes (4 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 68: 9 pacotes, 10417 bytes (3 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 69: 9 pacotes, 10417 bytes (4 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 70: 9 pacotes, 10417 bytes (5 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 71: 9 pacotes, 10417 bytes (5 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 72: 9 pacotes, 10417 bytes (4 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 73: 9 pacotes, 10417 bytes (4 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 74: 9 pacotes, 10417 bytes (2 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 75: 9 pacotes, 10417 bytes (3 fora do prazo (descartado(s) pe
-  n_s ->> n_c: I nº 76 incompleto: congela
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 77: 9 pacotes, 10417 bytes (9 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 78: 9 pacotes, 10417 bytes (7 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 79: 9 pacotes, 10417 bytes (6 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 80: 9 pacotes, 10417 bytes (6 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 81: 9 pacotes, 10417 bytes (5 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 82: 9 pacotes, 10417 bytes (5 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 83: 9 pacotes, 10417 bytes (5 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 84: 9 pacotes, 10417 bytes (7 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 85: 9 pacotes, 10417 bytes (4 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 86: 9 pacotes, 10417 bytes (6 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 87: 9 pacotes, 10417 bytes (6 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 88: 9 pacotes, 10417 bytes (4 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 89: 9 pacotes, 10417 bytes (6 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 90: 9 pacotes, 10417 bytes (6 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 91: 9 pacotes, 10417 bytes (7 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 92: 9 pacotes, 10417 bytes (5 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 93: 9 pacotes, 10417 bytes (3 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 94: 9 pacotes, 10417 bytes (5 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 95: 9 pacotes, 10417 bytes (3 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 96: 9 pacotes, 10417 bytes (4 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 97: 9 pacotes, 10417 bytes (4 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 98: 9 pacotes, 10417 bytes (2 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 99: 9 pacotes, 10417 bytes (3 fora do prazo (descartado(s) pe
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 100: 9 pacotes, 10417 bytes (7 fora do prazo (descartado(s) p
-  n_s ->> n_c: I nº 101 incompleto: congela
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 102: 9 pacotes, 10417 bytes (9 fora do prazo (descartado(s) p
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 103: 9 pacotes, 10417 bytes (5 fora do prazo (descartado(s) p
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 104: 9 pacotes, 10417 bytes (4 fora do prazo (descartado(s) p
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 105: 9 pacotes, 10417 bytes (6 fora do prazo (descartado(s) p
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 106: 9 pacotes, 10417 bytes (2 fora do prazo (descartado(s) p
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 107: 9 pacotes, 10417 bytes (5 fora do prazo (descartado(s) p
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 108: 9 pacotes, 10417 bytes (4 fora do prazo (descartado(s) p
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 109: 9 pacotes, 10417 bytes (5 fora do prazo (descartado(s) p
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 110: 9 pacotes, 10417 bytes (6 fora do prazo (descartado(s) p
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 111: 9 pacotes, 10417 bytes (4 fora do prazo (descartado(s) p
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 112: 9 pacotes, 10417 bytes (2 fora do prazo (descartado(s) p
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 113: 9 pacotes, 10417 bytes (4 fora do prazo (descartado(s) p
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 114: 9 pacotes, 10417 bytes (7 fora do prazo (descartado(s) p
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 115: 9 pacotes, 10417 bytes (3 fora do prazo (descartado(s) p
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 116: 9 pacotes, 10417 bytes (4 fora do prazo (descartado(s) p
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 117: 9 pacotes, 10417 bytes (2 fora do prazo (descartado(s) p
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 118: 9 pacotes, 10417 bytes (5 fora do prazo (descartado(s) p
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 119: 9 pacotes, 10417 bytes (2 fora do prazo (descartado(s) p
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 120: 9 pacotes, 10417 bytes (4 fora do prazo (descartado(s) p
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 121: 9 pacotes, 10417 bytes (7 fora do prazo (descartado(s) p
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 122: 9 pacotes, 10417 bytes (5 fora do prazo (descartado(s) p
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 123: 9 pacotes, 10417 bytes (4 fora do prazo (descartado(s) p
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 124: 9 pacotes, 10417 bytes (4 fora do prazo (descartado(s) p
-  n_s ->> n_c: 5004 → 50432 RTP quadro P nº 125: 9 pacotes, 10417 bytes (4 fora do prazo (descartado(s) p
-```
-
-*Figura 5.5.4 (Tipo B, sequência).* Mensagens do cenário "Jitter e buffer do player", na ordem do tempo, entre Cliente (player), Servidor de vídeo: 125 mensagens, numeradas de 1 a 125 na ordem da comunicação (em 4 fases). Corresponde ao diagrama de sequência e à aba Captura, no modo "UDP: vídeo", com a configuração aplicada acima.
-
-**Mensagens**
-
-| Mensagem | Significado | Origem |
-| --- | --- | --- |
-| Pacote RTP | chega com atraso variável | servidor |
-| Buffer do player | segura os quadros até o prazo de exibição | cliente |
-
-**Por que importa.** Em vídeo ao vivo e em chamadas, o tamanho do buffer é um compromisso entre fluidez e latência. Chamadas de voz toleram poucos milissegundos; transmissões gravadas toleram segundos.
-
-### 5.6 Modo: Comparação TCP x UDP
+### 5.3 Modo: Comparação TCP x UDP
 
 > **Grupo:** Comparação
 
 Os dois protocolos lado a lado, na mesma rede e com as mesmas perdas.
 
-#### 5.6.1 TCP x UDP: 10% de perda
+#### 5.3.1 TCP x UDP: 10% de perda
 
-*Mesmas perdas, lado a lado: a rapidez do UDP contra a garantia do TCP.*
+*O que o TCP faz para entregar tudo, comparado ao UDP sem garantias.*
 
 **Configuração aplicada:** Segmentos = 20; Perda (%) = 10; Descartar na 1ª transmissão (nº) = ; Janela inicial = 4; rwnd (seg.) = 16; ssthresh inicial = 64; Reordenação (%) = 0
 
-Os dois protocolos enviam 20 segmentos pela mesma rede, com as mesmas perdas. O UDP termina antes e entrega o que chegou; o TCP leva mais tempo e entrega tudo, em ordem.
+O TCP e o UDP enviam 20 segmentos pela mesma rede, com as mesmas perdas. Observe o que só o **TCP** faz: detecta cada perda, retransmite e entrega tudo em ordem, ao custo de mais tempo.
 
 Veja a aba Resultados.
 
-**Conceito.** No modo **Comparação**, TCP e UDP enviam o mesmo volume pela mesma rede, com **as mesmas perdas** (mesma semente). O UDP termina antes e entrega o que chegou; o TCP demora mais, mas entrega tudo, em ordem.
+**Conceito.** O TCP e o UDP enviam o mesmo volume pela mesma rede, com **as mesmas perdas** (mesma semente). O UDP serve só de referência: termina antes e entrega o que chegou. O TCP detecta cada perda por ACKs duplicados ou por timeout, retransmite e entrega todos os dados, em ordem, e por isso demora mais.
 
 **O que observar**
 
-- Na aba Resultados: tempo total e quantidade entregue por cada protocolo.
-- No diagrama: as retransmissões do TCP e as lacunas do UDP.
-- Na aba Experimento: a comparação explicada a partir da execução.
+- No diagrama: as retransmissões do TCP, que o UDP não faz.
+- Na aba Janela (cwnd): como cada perda reduz a janela do TCP.
+- Na aba Resultados: o tempo extra do TCP e o fato de ele entregar 100% dos dados.
 
 ```mermaid
 sequenceDiagram
@@ -2345,32 +1550,32 @@ sequenceDiagram
   n_c ->> n_s: ACK=2
 ```
 
-*Figura 5.6.1 (Tipo B, sequência).* Mensagens do cenário "TCP x UDP: 10% de perda", na ordem do tempo, entre Cliente (TCP), Servidor (TCP), Cliente (UDP), Servidor (UDP): 70 mensagens, numeradas de 1 a 70 na ordem da comunicação (em 4 fases; 6 perdidas). Corresponde ao diagrama de sequência e à aba Captura, no modo "Comparação TCP x UDP", com a configuração aplicada acima.
+*Figura 5.3.1 (Tipo B, sequência).* Mensagens do cenário "TCP x UDP: 10% de perda", na ordem do tempo, entre Cliente (TCP), Servidor (TCP), Cliente (UDP), Servidor (UDP): 70 mensagens, numeradas de 1 a 70 na ordem da comunicação (em 4 fases; 6 perdidas). Corresponde ao diagrama de sequência e à aba Captura, no modo "Comparação TCP x UDP", com a configuração aplicada acima.
 
 **Mensagens**
 
 | Mensagem | Significado | Origem |
 | --- | --- | --- |
 | Segmento TCP | com ACK e retransmissão | cliente |
-| Datagrama UDP | sem confirmação | cliente |
+| Datagrama UDP | referência, sem confirmação | cliente |
 
-**Por que importa.** Não existe protocolo melhor em geral: transferência de arquivos precisa do TCP; voz e vídeo em tempo real preferem o UDP.
+**Por que importa.** Mostra o preço da confiabilidade: a garantia de entrega vem de confirmações e retransmissões, que custam tempo.
 
-#### 5.6.2 TCP x UDP: reordenação
+#### 5.3.2 TCP x UDP: reordenação
 
-*Pacotes atrasados: o TCP reordena, o UDP entrega fora de ordem.*
+*O TCP reordena os dados; a desordem pode gerar retransmissão desnecessária.*
 
 **Configuração aplicada:** Segmentos = 20; Perda (%) = 0; Descartar na 1ª transmissão (nº) = ; Janela inicial = 4; rwnd (seg.) = 16; ssthresh inicial = 64; Reordenação (%) = 15
 
-Sem perdas, mas com 15% dos pacotes atrasados na rede. O UDP entrega fora de ordem. O TCP reordena no buffer do receptor e pode até retransmitir sem necessidade, se a desordem gerar três ACKs duplicados.
+Sem perdas, mas com 15% dos pacotes atrasados na rede. O **TCP** reordena no buffer do receptor e pode até retransmitir sem necessidade, se a desordem gerar três ACKs duplicados. O UDP, de referência, entrega fora de ordem.
 
-**Conceito.** A **reordenação** acontece quando pacotes seguem caminhos diferentes ou esperam mais em alguma fila. O TCP guarda no buffer o que chega adiantado e entrega à aplicação na ordem certa; o UDP entrega na ordem em que os datagramas chegaram.
+**Conceito.** A **reordenação** acontece quando pacotes seguem caminhos diferentes ou esperam mais em alguma fila. O TCP guarda no buffer o que chega adiantado e entrega à aplicação na ordem certa. Cada segmento fora de ordem gera um ACK duplicado, e três deles disparam o fast retransmit, mesmo sem perda.
 
 **O que observar**
 
-- Na aba Resultados: quantos datagramas UDP chegaram fora de ordem.
 - No TCP: ACKs duplicados causados só pela desordem, sem nenhuma perda.
 - Se surgirem três ACKs duplicados, o TCP retransmite sem necessidade (retransmissão espúria).
+- Na aba Resultados: o UDP, de referência, entregou fora de ordem.
 
 ```mermaid
 sequenceDiagram
@@ -2451,7 +1656,7 @@ sequenceDiagram
   n_c ->> n_s: ACK=2
 ```
 
-*Figura 5.6.2 (Tipo B, sequência).* Mensagens do cenário "TCP x UDP: reordenação", na ordem do tempo, entre Cliente (TCP), Servidor (TCP), Cliente (UDP), Servidor (UDP): 67 mensagens, numeradas de 1 a 67 na ordem da comunicação (em 4 fases). Corresponde ao diagrama de sequência e à aba Captura, no modo "Comparação TCP x UDP", com a configuração aplicada acima.
+*Figura 5.3.2 (Tipo B, sequência).* Mensagens do cenário "TCP x UDP: reordenação", na ordem do tempo, entre Cliente (TCP), Servidor (TCP), Cliente (UDP), Servidor (UDP): 67 mensagens, numeradas de 1 a 67 na ordem da comunicação (em 4 fases). Corresponde ao diagrama de sequência e à aba Captura, no modo "Comparação TCP x UDP", com a configuração aplicada acima.
 
 **Mensagens**
 
@@ -2478,6 +1683,8 @@ O IP entrega pacotes entre **hosts**, sem garantias. A camada de transporte entr
 | Cabeçalho | 20 a 60 bytes | 8 bytes |
 | Usos típicos | Web (HTTP/1.1 e 2), SSH, e-mail, transferência de arquivos | DNS, voz e vídeo (RTP), DHCP, NTP, QUIC (HTTP/3) |
 
+O UDP, o DNS e o vídeo em streaming têm simulador próprio.
+
 ### 6.2 Conexão TCP
 
 - **Abertura:** SYN, SYN-ACK e ACK. Cada lado escolhe um número de sequência inicial (ISN). O Wireshark, assim como este simulador, mostra números **relativos** (o ISN aparece como 0).
@@ -2499,11 +1706,7 @@ O IP entrega pacotes entre **hosts**, sem garantias. A camada de transporte entr
 - **SACK ([RFC 2018](https://www.rfc-editor.org/rfc/rfc2018)):** opção negociada no SYN (SACK_PERM). Cada ACK duplicado leva até 4 blocos (3 quando a opção Timestamps está em uso) (SLE e SRE) com os bytes recebidos além da lacuna, e o emissor mantém um placar (scoreboard). Este simulador usa uma versão simplificada: dá como perdido todo buraco abaixo do maior byte confirmado (ideia do antigo FACK; o Linux atual usa RACK-TLP, [RFC 8985](https://www.rfc-editor.org/rfc/rfc8985), e o sysctl tcp_fack já não tem efeito), sem DSACK e sem os detalhes da [RFC 6675](https://www.rfc-editor.org/rfc/rfc6675).
 - O Linux usa **CUBIC** ([RFC 9438](https://www.rfc-editor.org/rfc/rfc9438)) por padrão. A lógica de crescer até perceber perda e então reduzir é a mesma mostrada aqui com Reno/NewReno.
 
-### 6.5 UDP na prática
-
-Quem usa UDP assume o que precisa. O **DNS** repete a consulta se a resposta não chegar no tempo limite. A **voz e o vídeo** preferem perder um pacote a esperar por ele, porque um áudio atrasado já não serve. O **QUIC** ([RFC 9000](https://www.rfc-editor.org/rfc/rfc9000)) implementa sobre o UDP a confiabilidade e o controle de congestionamento, com criptografia embutida.
-
-### 6.6 Download de arquivo com TCP
+### 6.5 Download de arquivo com TCP
 
 - **Custo da conexão:** o primeiro byte do arquivo só chega depois de 2 RTT (handshake mais pedido HTTP). Em arquivos pequenos, esse custo e o slow start dominam o tempo.
 - **Slow start e fila do roteador:** a janela dobra a cada RTT até a rede não aguentar. O que passa da capacidade do caminho (banda × RTT mais a fila do roteador) é descartado no fim da fila (tail drop), o TCP reduz a janela e volta a crescer: é o dente de serra da cwnd.
@@ -2512,45 +1715,32 @@ Quem usa UDP assume o que precisa. O **DNS** repete a consulta se a resposta nã
 - **Perdas no fim da janela:** sem segmentos depois da perda, não há ACKs duplicados. As pilhas atuais, com SACK, usam a sonda de cauda (TLP, [RFC 8985](https://www.rfc-editor.org/rfc/rfc8985)): cerca de 2 RTT depois, o emissor reenvia o último segmento, descobre o que falta e recupera sem esperar o RTO. Só a perda de uma janela inteira cai em timeout.
 - **Modelo desta tela:** o simulador trabalha por rodada (uma janela inteira por RTT) e desenha uma seta por rodada. Rodadas parecidas são omitidas do diagrama, mas entram no gráfico e nas métricas.
 
-### 6.7 Vídeo em streaming com UDP
-
-- **RTP sobre UDP** ([RFC 3550](https://www.rfc-editor.org/rfc/rfc3550)): cada pacote leva número de sequência e marca de tempo. O UDP não retransmite; o receptor usa esses campos para reordenar e para medir perdas e jitter.
-- **Quadros I e P:** o quadro I é completo e grande; os quadros P guardam só a diferença para o anterior. Por isso um pacote perdido num P estraga os quadros seguintes até o próximo I, e a perda num I congela a imagem até o próximo I.
-- **Buffer de reprodução (jitter buffer):** o player atrasa a exibição para esperar pacotes que atrasaram. O pacote que chega depois do prazo é descartado. Mais buffer protege melhor, mas aumenta o atraso, que em transmissão ao vivo conta como qualidade.
-- **Sem controle de congestionamento:** o UDP não reduz a taxa quando a fila enche. Na prática, as aplicações usam taxa adaptativa (vários bitrates, como no DASH e no HLS) ou controle de taxa no próprio RTP (RTCP e algoritmos como o GCC do WebRTC).
-- **Recuperação de perdas:** pode usar FEC (redundância enviada junto) ou retransmissão seletiva (NACK do RTCP) quando o atraso permite. O simulador mostra o caso sem nenhuma proteção.
-
-### 6.8 TCP, UDP e segurança
+### 6.6 Segurança do TCP
 
 - **SYN flood:** muitos SYN sem o ACK final esgotam a fila de conexões semiabertas do servidor. SYN cookies ([RFC 4987](https://www.rfc-editor.org/rfc/rfc4987)) evitam reservar estado antes do handshake terminar.
 - **Números de sequência:** um ISN previsível permite injetar segmentos ou derrubar conexões de fora do caminho. Pilhas modernas sorteiam o ISN ([RFC 9293](https://www.rfc-editor.org/rfc/rfc9293)) e só aceitam RST com a sequência exata ([RFC 5961](https://www.rfc-editor.org/rfc/rfc5961)).
-- **UDP sem conexão:** nada confirma a origem de um datagrama. Isso permite falsificação, reflexão e amplificação (DNS, NTP, memcached). A defesa começa na rede de origem ([BCP 38](https://www.rfc-editor.org/info/bcp38)) e no próprio serviço (sem recursão aberta, limite de respostas).
 - **Varreduras:** o TCP responde SYN-ACK em porta aberta e RST em porta fechada; o UDP só denuncia porta fechada com ICMP Port Unreachable. Política padrão de descarte e firewall stateful reduzem o que a varredura revela.
 - **Download:** o TCP entrega os bytes, mas não garante que são os bytes certos. Use HTTPS (TLS) e confira o hash do arquivo; sem TLS, um atacante no caminho pode alterar a transferência.
-- **Streaming:** o RTP simples vai em claro e sem autenticação; use SRTP ([RFC 3711](https://www.rfc-editor.org/rfc/rfc3711)) ou DTLS-SRTP. Servidores de mídia UDP expostos também podem ser usados em ataques de reflexão e inundação.
 - Para praticar a defesa contra esses ataques, use o Simulador de Ataques e Defesas TCP/UDP.
 
-### 6.9 Limitações do simulador
+### 6.7 Limitações do simulador
 
 - Cada segmento é confirmado por um ACK. Os ACKs atrasados (um ACK a cada dois segmentos, [RFC 1122](https://www.rfc-editor.org/rfc/rfc1122) e [RFC 5681](https://www.rfc-editor.org/rfc/rfc5681)) não são simulados; com eles, a cwnd cresceria cerca de 1,5 vez por RTT, e não 2.
 - O handshake não negocia Window Scale nem Timestamps ([RFC 7323](https://www.rfc-editor.org/rfc/rfc7323)). Por isso a rwnd de 256 e 1024 segmentos (acima de 64 kB) é um valor didático: na prática exigiria a opção Window Scale.
 - Não são simulados o algoritmo de Nagle, o TCP Fast Open, o ECN, o PMTUD nem o CUBIC; o controle de congestionamento é o Reno/NewReno.
+- O RTO mínimo de 200 ms é um valor didático.
 - O simulador trabalha por rodada (uma janela por RTT) e usa SACK simplificado, sem DSACK e sem os detalhes da [RFC 6675](https://www.rfc-editor.org/rfc/rfc6675).
-- No UDP, o tempo de repetição do DNS (1 s) e o RTO mínimo de 200 ms são valores didáticos.
 
-### 6.10 Roteiro de exercícios
+### 6.8 Roteiro de exercícios
 
 1. **Handshake e encerramento:** identifique na aba Captura os números de sequência e de confirmação de cada segmento. Por que o SYN e o FIN consomem um número de sequência?
 2. **Slow start:** acompanhe a aba Janela (cwnd) e mostre que a janela dobra a cada RTT. Em que momento o crescimento passa a ser linear?
 3. **Fast retransmit** e **Timeout (RTO):** compare o tempo total e a cwnd depois da perda nos dois cenários. Por que o timeout é tratado como sinal mais grave?
 4. **Várias perdas sem SACK** e **com SACK:** compare o tempo total, a aba Janela (cwnd) e os ACKs duplicados. O que os blocos SLE e SRE permitem ao emissor saber?
 5. **Janela do receptor:** quem limita a transmissão, a rede ou o receptor? Como você percebe isso na aba Janela (cwnd)?
-6. **DNS com repetição:** o que a aplicação precisa fazer por conta própria quando usa UDP e a resposta se perde?
-7. **TCP x UDP: 10% de perda:** compare o tempo e os dados entregues. Para voz em tempo real e para transferência de arquivos, qual protocolo você escolheria, e por quê?
-8. **Download de arquivo:** descubra em que rodada a fila do roteador estourou e como a cwnd reagiu. Quanto do tempo total foi slow start? Calcule banda × RTT e compare com a maior janela usada.
-9. **Download limitado pela janela:** calcule rwnd × 1000 bytes / RTT e compare com a vazão útil medida. O que muda com rwnd = 256?
-10. **Vídeo em streaming** e **Vídeo com perdas:** por que uma perda no quadro I pesa mais que uma no quadro P? O que aconteceria se o servidor retransmitisse os pacotes perdidos?
-11. **Jitter e buffer do player** e **Vídeo acima da capacidade:** qual o preço de aumentar o buffer? O UDP reduz a taxa quando o enlace congestiona? Que mecanismos uma aplicação real usaria?
+6. **TCP x UDP: 10% de perda:** compare o tempo e os dados entregues. Para voz em tempo real e para transferência de arquivos, qual protocolo você escolheria, e por quê?
+7. **Download de arquivo:** descubra em que rodada a fila do roteador estourou e como a cwnd reagiu. Quanto do tempo total foi slow start? Calcule banda × RTT e compare com a maior janela usada.
+8. **Download limitado pela janela:** calcule rwnd × 1000 bytes / RTT e compare com a vazão útil medida. O que muda com rwnd = 256?
 
 ## 7. Glossário
 
@@ -2560,17 +1750,12 @@ Significado e finalidade das siglas usadas neste documento.
 | --- | --- | --- |
 | **ACK** | Acknowledgment, confirmação | flag que confirma o recebimento de dados anteriores |
 | **BBR** | Bottleneck Bandwidth and Round-trip propagation time | controle de congestionamento que estima a banda e o RTT do caminho, em vez de reagir só à perda de pacotes |
-| **BCP** | Best Current Practice, melhor prática atual | série de RFCs com práticas recomendadas de operação, como a [BCP 38](https://www.rfc-editor.org/info/bcp38) (filtragem de endereços de origem forjados) |
-| **DASH** | Dynamic Adaptive Streaming over HTTP | vídeo sob demanda em pedaços sobre HTTP, com a qualidade ajustada à banda disponível |
 | **DHCP** | Dynamic Host Configuration Protocol, protocolo de configuração dinâmica de hosts | entrega ao cliente endereço IP, máscara, gateway e DNS, por empréstimo (lease) |
 | **DNS** | Domain Name System, sistema de nomes de domínio | traduz nomes (www.exemplo.org) em endereços IP e guarda outros registros do domínio |
 | **DSACK** | Duplicate SACK, SACK de duplicata | extensão do SACK em que o receptor avisa que recebeu dados em duplicidade |
 | **ECN** | Explicit Congestion Notification, notificação explícita de congestionamento | os roteadores marcam os pacotes quando há congestionamento, e o TCP reduz a taxa sem precisar de perda |
 | **FACK** | Forward Acknowledgment, confirmação adiante | algoritmo antigo de recuperação de perdas que usa o SACK para estimar os dados em trânsito |
-| **FEC** | Forward Error Correction, correção antecipada de erros | envia redundância junto com os dados para o receptor recuperar perdas sem retransmissão |
 | **FIN** | Finish | flag do TCP que encerra a conexão de forma ordenada |
-| **GCC** | Google Congestion Control, controle de congestionamento do Google | algoritmo do WebRTC que ajusta a taxa de envio de voz e vídeo conforme o atraso e a perda |
-| **HLS** | HTTP Live Streaming | transmissão de vídeo em pedaços sobre HTTP, criada pela Apple |
 | **HTTP** | Hypertext Transfer Protocol, protocolo de transferência de hipertexto | transporta páginas e dados entre navegador e servidor web |
 | **HTTP/1** | HTTP versão 1.1 | versão textual do HTTP, com uma requisição por vez em cada conexão |
 | **HTTP/2** | HTTP versão 2 | versão binária do HTTP que multiplexa vários fluxos em uma só conexão TCP |
@@ -2581,14 +1766,12 @@ Significado e finalidade das siglas usadas neste documento.
 | **ISN** | Initial Sequence Number, número de sequência inicial | primeiro número de sequência de uma conexão TCP, escolhido de forma imprevisível |
 | **MSL** | Maximum Segment Lifetime, tempo máximo de vida do segmento | tempo máximo que um segmento pode existir na rede; define a espera do estado TIME-WAIT |
 | **MSS** | Maximum Segment Size, tamanho máximo de segmento | maior quantidade de dados que o TCP aceita por segmento; negociada no SYN |
-| **NACK** | Negative Acknowledgment, confirmação negativa | o receptor pede o reenvio de um pacote específico que não chegou |
 | **NTP** | Network Time Protocol | sincroniza o relógio dos equipamentos com uma fonte de tempo confiável |
 | **PMTUD** | Path MTU Discovery, descoberta da MTU do caminho | descobre o maior pacote que passa pelo caminho sem fragmentar, usando mensagens ICMP |
 | **QUIC** | nome do protocolo, que não é uma sigla oficial | transporte sobre UDP com criptografia embutida e múltiplos fluxos independentes; base do HTTP/3 |
 | **RACK** | Recent Acknowledgment, confirmação recente | detecta perdas pelo tempo de chegada dos ACKs, no lugar de contar ACKs duplicados |
 | **RFC** | Request for Comments, pedido de comentários | documento numerado do IETF que define ou descreve um protocolo da Internet; cada documento do projeto cita as RFCs com link para o RFC Editor |
 | **RST** | Reset | flag do TCP que derruba a conexão de imediato, por exemplo ao receber segmento de uma conexão que não existe |
-| **RTCP** | RTP Control Protocol, protocolo de controle do RTP | leva estatísticas de qualidade da sessão RTP |
 | **RTO** | Retransmission Timeout, tempo limite de retransmissão | tempo que o TCP espera por um ACK antes de retransmitir |
 | **RTP** | Real-time Transport Protocol, protocolo de transporte em tempo real | leva voz e vídeo sobre UDP, com numeração e marcas de tempo |
 | **RTT** | Round-Trip Time, tempo de ida e volta | mede o tempo entre enviar um pacote e receber a resposta; base dos temporizadores e da latência |
@@ -2596,7 +1779,6 @@ Significado e finalidade das siglas usadas neste documento.
 | **SACK** | Selective Acknowledgment, confirmação seletiva | o receptor informa quais blocos chegaram fora de ordem, e o emissor reenvia só o que faltou |
 | **SLE** | SACK Left Edge, borda esquerda do bloco SACK | início de um bloco de bytes recebidos fora de ordem, na notação de ferramentas como o Wireshark |
 | **SRE** | SACK Right Edge, borda direita do bloco SACK | fim de um bloco de bytes recebidos fora de ordem, na notação de ferramentas como o Wireshark |
-| **SRTP** | Secure Real-time Transport Protocol | RTP com cifra e autenticação dos pacotes |
 | **SRTT** | Smoothed Round-Trip Time, RTT suavizado | média móvel do RTT medido, usada para calcular o RTO |
 | **SSH** | Secure Shell | acesso remoto e transferência de arquivos por um canal cifrado, com autenticação do servidor e do usuário |
 | **SYN** | Synchronize | flag do TCP que inicia uma conexão e sincroniza os números de sequência |
