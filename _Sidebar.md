@@ -20,6 +20,7 @@
 - [OSPF (estado de enlace)](simulador-ospf)
 - [RIP (vetor de distância)](simulador-rip)
 - [DHCP (DORA)](simulador-dhcp)
+- [IPv4 (encaminhamento e endereçamento)](simulador-ipv4)
 - [ICMP (ping e traceroute)](simulador-icmp)
 - [BGP (sessões e seleção de caminho)](simulador-bgp)
 - [MPLS (LDP e L3VPN)](simulador-mpls)
