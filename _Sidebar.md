@@ -34,6 +34,7 @@
 - [UDP](simulador-udp)
 - [Ataques e defesas TCP/UDP](simulador-ataques-tcp-udp)
 - [HTTP/1.1, HTTP/2 e HTTP/3](simulador-http-versoes)
+- [Controle de congestionamento (Reno, CUBIC e BBR)](simulador-congestionamento)
 
 **Protocolos de rede seguros**
 

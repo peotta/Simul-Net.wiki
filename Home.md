@@ -37,6 +37,7 @@ Simuladores visuais de redes e protocolos seguros, desenvolvidos para ensino e p
 - [ARP](simulador-arp) (nativo)
 - [NAT (SNAT, DNAT e NAPT)](simulador-nat) (nativo)
 - [HTTP/1.1, HTTP/2 e HTTP/3](simulador-http-versoes) (nativo)
+- [Controle de congestionamento (Reno, CUBIC e BBR)](simulador-congestionamento) (nativo)
 - [802.1X e RADIUS (EAP)](simulador-802-1x) (nativo)
 
-São 25 simuladores disponíveis (25 nativos, com 422 cenários documentados) e 8 planejados.
+São 26 simuladores disponíveis (26 nativos, com 448 cenários documentados) e 7 planejados.
