@@ -30,14 +30,18 @@ Simuladores visuais de redes e protocolos seguros, desenvolvidos para ensino e p
 - [FTP, FTPS e SFTP](simulador-ftp) (nativo)
 - [DNS e DNSSEC](simulador-dns) (nativo)
 - [Firewall: filtragem e estado](simulador-firewall) (nativo)
+- [VPN (IPsec e WireGuard)](simulador-vpn) (nativo)
 - [Switching e aprendizado de MAC](simulador-switching) (nativo)
 - [STP, RSTP e MSTP](simulador-stp) (nativo)
 - [VLAN e trunking (802.1Q)](simulador-vlan) (nativo)
 - [Wi-Fi: operação (802.11)](simulador-wifi) (nativo)
+- [Wi-Fi: segurança (WPA2 e WPA3)](simulador-wifi-seguranca) (nativo)
 - [ARP](simulador-arp) (nativo)
 - [NAT (SNAT, DNAT e NAPT)](simulador-nat) (nativo)
 - [HTTP/1.1, HTTP/2 e HTTP/3](simulador-http-versoes) (nativo)
 - [Controle de congestionamento (Reno, CUBIC e BBR)](simulador-congestionamento) (nativo)
 - [802.1X e RADIUS (EAP)](simulador-802-1x) (nativo)
+- [Modem discado (V.90 e PPP)](simulador-modem) (nativo)
+- [Simulador Dial-up 56K](simulador-modem-dialup-56k) (legado)
 
-São 26 simuladores disponíveis (26 nativos, com 448 cenários documentados) e 7 planejados.
+São 30 simuladores disponíveis (29 nativos, com 502 cenários documentados) e 7 planejados.

@@ -43,4 +43,11 @@
 - [FTP, FTPS e SFTP](simulador-ftp)
 - [DNS e DNSSEC](simulador-dns)
 - [Firewall: filtragem e estado](simulador-firewall)
+- [VPN (IPsec e WireGuard)](simulador-vpn)
+- [Wi-Fi: segurança (WPA2 e WPA3)](simulador-wifi-seguranca)
 - [802.1X e RADIUS (EAP)](simulador-802-1x)
+
+**Modem**
+
+- [Modem discado (V.90 e PPP)](simulador-modem)
+- [Simulador Dial-up 56K](simulador-modem-dialup-56k)
